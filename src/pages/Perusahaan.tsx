@@ -1,161 +1,325 @@
+import React, { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { FeatureCard } from "@/components/shared/FeatureCard";
+import {
+  Building2,
+  Target,
+  Award,
+  Users,
+  ShieldCheck,
+  CheckCircle2,
+  HardHat,
+  Trophy,
+  Briefcase,
+  Compass,
+  FileBadge,
+  ArrowRight
+} from "lucide-react";
 
 const Perusahaan = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const element = document.querySelector(location.hash);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location]);
+
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-b from-primary/5 to-transparent">
+      {/* 1. Hero Section & Profil Perusahaan */}
+      <section id="profil" className="relative py-20 bg-gradient-to-b from-orange-50/70 via-white to-white border-b border-orange-100/60">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-primary mb-6">
-              Tentang Perusahaan Kami
+          <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100/80 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+              <Building2 className="w-3.5 h-3.5" />
+              Profil Perusahaan
+            </span>
+            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+              CV Modern Jaya Baru
             </h1>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Corporia adalah perusahaan solusi digital yang didirikan pada 2015.
-              Kami berkomitmen untuk membantu perusahaan modern mencapai tujuan
-              bisnis melalui teknologi yang inovatif dan berkelas dunia.
+            <p className="text-lg text-slate-600 mt-4 leading-relaxed">
+              Mitra terpercaya dalam bidang <strong>General Contractor, Renovasi Bangunan, Pengecatan Profesional,</strong> dan <strong>Leveransier Material</strong> dengan komitmen mutu, ketepatan waktu, dan kepuasan pelanggan di setiap proyek.
             </p>
+          </div>
+
+          {/* Profil Perusahaan Overview Grid */}
+          <div className="grid lg:grid-cols-12 gap-12 items-center bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-xl">
+            <div className="lg:col-span-6 space-y-6">
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 leading-snug">
+                Dedikasi dan Pengalaman Membangun Sejak Berdiri
+              </h2>
+              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+                <strong>CV Modern Jaya Baru</strong> didirikan dengan semangat untuk memberikan solusi konstruksi dan perbaikan fisik bangunan yang berstandar tinggi. Kami menangani berbagai jenis proyek mulai dari rumah tinggal, ruko, gedung perkantoran, fasilitas publik, hingga suplai material dan pengadaan alat teknik.
+              </p>
+              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+                Dengan didukung oleh tim arsitek, mandor berpengalaman, dan tenaga kerja bersertifikat, kami menjamin setiap tahapan pekerjaan terencana dengan rapi, efisien dalam anggaran (RAB), dan tepat mutu.
+              </p>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
+                <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-center">
+                  <div className="text-2xl sm:text-3xl font-black text-orange-600">10+</div>
+                  <div className="text-xs text-slate-600 font-medium mt-1">Tahun Pengalaman</div>
+                </div>
+                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-center">
+                  <div className="text-2xl sm:text-3xl font-black text-amber-600">150+</div>
+                  <div className="text-xs text-slate-600 font-medium mt-1">Proyek Selesai</div>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center col-span-2 sm:col-span-1">
+                  <div className="text-2xl sm:text-3xl font-black text-slate-800">100%</div>
+                  <div className="text-xs text-slate-600 font-medium mt-1">Garansi Mutu</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 space-y-4">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                <img
+                  src="https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?w=900&q=80"
+                  alt="Proyek Konstruksi CV Modern Jaya Baru"
+                  className="w-full h-80 sm:h-96 object-cover hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-900/90 via-slate-900/50 to-transparent p-6 text-white">
+                  <span className="text-xs text-orange-400 font-bold uppercase tracking-wider block">Legalitas Resmi</span>
+                  <p className="font-bold text-base sm:text-lg mt-0.5">Surat Izin Usaha Jasa Konstruksi & NIB Terverifikasi</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="py-20">
+      {/* 2. Visi & Misi */}
+      <section id="visi-misi" className="py-20 bg-slate-900 text-white scroll-mt-20">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-12">
-            <div className="rounded-xl p-8 bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
-              <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-6">
-                <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2L15 5h-1.37l-3.05 3.33L9 18h5.86l-1.22-2.06L3.74 7H1c-1.1 0-2 .9-2 2v10c0 1.1.89 2 2 2h2v2h10v-2h2v-2h-5.86l-1.06 1.83L15 23H9l-3.34-3.66H5c-1.1 0-2-.9-2 2V10h-2V7c0-1.1.89-2 2-2h1.37l3.05-3.33L12 2z" />
-                </svg>
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-600/30 border border-orange-500/50 text-orange-300 text-xs font-bold uppercase tracking-wider mb-4">
+              <Target className="w-3.5 h-3.5" />
+              Arah & Tujuan
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+              Visi & Misi Perusahaan
+            </h2>
+            <p className="text-slate-400 mt-3 text-sm sm:text-base">
+              Panduan utama bagi seluruh jajaran manajemen dan staf CV Modern Jaya Baru dalam berkarya.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Visi */}
+            <div className="bg-[#1e293b] border border-[#334155] rounded-2xl p-8 sm:p-10 relative overflow-hidden flex flex-col justify-between shadow-xl">
+              <div className="absolute top-0 right-0 w-40 h-40 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+              <div>
+                <div className="w-14 h-14 rounded-2xl bg-orange-500/20 border border-orange-400/30 flex items-center justify-center text-orange-400 mb-6">
+                  <Compass className="w-7 h-7" />
+                </div>
+                <h3 className="text-2xl font-black text-white mb-4">Visi Kami</h3>
+                <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
+                  "Menjadi perusahaan kontraktor umum, renovasi, dan leveransier yang unggul, terpercaya, dan berdaya saing tinggi di tingkat regional maupun nasional melalui inovasi metode konstruksi, efisiensi kerja, dan integritas tanpa kompromi."
+                </p>
               </div>
-              <h3 className="text-2xl font-bold text-primary mb-4">Misi Kami</h3>
-              <p className="text-gray-600">
-                Menyediakan solusi digital yang inovatif, andal, dan berkelas
-                untuk membantu klien kami mencapai keunggulan kompetitif di era
-                digital. Kami selalu menempatkan kebutuhan klien di pusat
-                setiap keputusan yang kami ambil.
-              </p>
+              <div className="mt-8 pt-6 border-t border-slate-700/60 flex items-center gap-2 text-xs font-semibold text-orange-400">
+                <ShieldCheck className="w-4 h-4" />
+                <span>Standar Kualitas & K3 Teruji</span>
+              </div>
             </div>
-            <div className="rounded-xl p-8 bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
-              <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-6">
-                <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
-                </svg>
+
+            {/* Misi */}
+            <div className="bg-[#1e293b] border border-[#334155] rounded-2xl p-8 sm:p-10 relative overflow-hidden flex flex-col justify-between shadow-xl">
+              <div className="absolute top-0 right-0 w-40 h-40 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+              <div>
+                <div className="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-6">
+                  <Target className="w-7 h-7" />
+                </div>
+                <h3 className="text-2xl font-black text-white mb-4">Misi Kami</h3>
+                <ul className="space-y-3.5 text-slate-300 text-sm sm:text-base">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
+                    <span>Memberikan hasil pekerjaan konstruksi dan pengecatan yang bermutu tinggi sesuai spesifikasi teknis dan harapan klien.</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
+                    <span>Menyediakan material dan peralatan bangunan berkualitas dengan rantai pasok leveransier yang cepat dan harga kompetitif.</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
+                    <span>Menerapkan keselamatan dan kesehatan kerja (K3) serta pelestarian lingkungan di setiap proyek.</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
+                    <span>Membangun kemitraan yang berkelanjutan dengan klien, sub-kontraktor, dan supplier secara profesional.</span>
+                  </li>
+                </ul>
               </div>
-              <h3 className="text-2xl font-bold text-primary mb-4">Visi Kami</h3>
-              <p className="text-gray-600">
-                Menjadi perusahaan solusi digital terkemuka yang menginspirasi
-                inovasi dan transformasi digital di seluruh industri, dengan
-                menggabungkan teknologi mutakhir dan pemahaman mendalam tentang
-                kebutuhan bisnis.
-              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="py-20 bg-gray-50">
+      {/* 3. Nilai Perusahaan */}
+      <section id="nilai" className="py-20 bg-gray-50 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold tracking-tight text-primary mb-4">Nilai-Nilai Kami</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Nilai-nilai ini adalah fondasi dari segala sesuatu yang kami lakukan.
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+              <Award className="w-3.5 h-3.5" />
+              Budaya & Prinsip Kerja
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+              Nilai-Nilai Perusahaan
+            </h2>
+            <p className="text-slate-600 mt-3 text-sm sm:text-base">
+              Fondasi kokoh yang mendasari setiap keputusan, komunikasi, dan pelaksanaan pekerjaan kami di lapangan.
             </p>
           </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <FeatureCard
-              icon={
-                <svg className="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.21L7 14.14 2 9.27l6.91-1.02L12 2z" />
-                </svg>
-              }
-              title="Integritas"
-              description="Kami bertindak dengan jujur, transparan, dan etis dalam setiap interaksi."
+              icon={<ShieldCheck className="w-6 h-6 text-orange-600" />}
+              title="Integritas & Kejujuran"
+              description="Kami menjunjung transparansi dalam penggunaan anggaran material, pelaporan progres proyek, dan komitmen kontrak kerja."
             />
             <FeatureCard
-              icon={
-                <svg className="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
-                </svg>
-              }
-              title="Inovasi"
-              description="Kami terus mendorong batasan untuk menciptakan solusi yang menakjubkan."
+              icon={<Trophy className="w-6 h-6 text-orange-600" />}
+              title="Kualitas Tanpa Kompromi"
+              description="Memilih bahan bangunan terbaik dan menerapkan teknik pertukangan yang teruji untuk ketahanan konstruksi jangka panjang."
             />
             <FeatureCard
-              icon={
-                <svg className="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2L15 5h-1.37l-3.05 3.33L9 18h5.86l-1.22-2.06L3.74 7H1c-1.1 0-2 .9-2 2v10c0 1.1.89 2 2 2h2v2h10v-2h2v-2h-5.86l-1.06 1.83L15 23H9l-3.34-3.66H5c-1.1 0-2-.9-2 2V10h-2V7c0-1.1.89-2 2-2h1.37l3.05-3.33L12 2z" />
-                </svg>
-              }
-              title="Kolaborasi"
-              description="Kami percaya pada kekuatan tim untuk mencapai hasil yang luar biasa."
+              icon={<Clock className="w-6 h-6 text-orange-600" />}
+              title="Ketepatan Waktu (On-Time)"
+              description="Manajemen jadwal proyek yang ketat dengan pengawasan harian agar serah terima proyek tepat sesuai target waktu."
+            />
+            <FeatureCard
+              icon={<HardHat className="w-6 h-6 text-orange-600" />}
+              title="Keselamatan Kerja (K3)"
+              description="Memprioritaskan keamanan pekerja dan lingkungan sekitar proyek dengan standar perlindungan keselamatan yang memadai."
+            />
+            <FeatureCard
+              icon={<Users className="w-6 h-6 text-orange-600" />}
+              title="Kolaborasi & Solutif"
+              description="Mendengarkan aspirasi klien, memberikan saran desain yang fungsional dan estetis, serta siap mengatasi tantangan lapangan."
+            />
+            <FeatureCard
+              icon={<FileBadge className="w-6 h-6 text-orange-600" />}
+              title="Garansi & Layanan Purnajual"
+              description="Memberikan garansi pemeliharaan dan perbaikan untuk memastikan ketenangan pikiran klien pasca serah terima."
             />
           </div>
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold tracking-tight text-primary mb-4">
-              Perjalanan Kami
+      {/* 4. Struktur Organisasi */}
+      <section id="struktur" className="py-20 bg-white scroll-mt-20 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+              <Users className="w-3.5 h-3.5" />
+              Hierarki & Tim Manajemen
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+              Struktur Organisasi
             </h2>
-            <p className="text-gray-600">
-              Sejarah perusahaan kami yang telah membentuk masa kini.
+            <p className="text-slate-600 mt-3 text-sm sm:text-base">
+              Susunan manajemen yang terorganisir rapi memastikan operasional proyek berjalan sistematis dan akuntabel.
             </p>
           </div>
-          <div className="relative">
-            <div className="absolute left-1/2 -translate-x-px h-full w-px bg-gray-300" />
-            <div className="space-y-12">
-              <div className="relative flex items-center">
-                <div className="absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white" />
-                <div className="ml-auto mr-12 md:mr-0 md:ml-0 md:w-1/2 md:pr-12">
-                  <div className="md:text-right">
-                    <span className="text-primary font-bold">2015</span>
-                    <h3 className="text-lg font-semibold text-gray-900">Didirikan</h3>
-                    <p className="text-gray-600 text-sm">
-                      Corporia didirikan dengan visi menjadi pemimpin solusi digital.
-                    </p>
-                  </div>
+
+          {/* Org Chart Visualization */}
+          <div className="max-w-4xl mx-auto">
+            {/* Direktur Utama */}
+            <div className="flex justify-center mb-10">
+              <div className="w-72 bg-gradient-to-r from-orange-600 to-amber-600 text-white rounded-2xl p-5 shadow-xl text-center border border-orange-400">
+                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                  <Briefcase className="w-6 h-6 text-white" />
                 </div>
-              </div>
-              <div className="relative flex items-center">
-                <div className="absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white" />
-                <div className="ml-auto md:ml-0 md:w-1/2 md:pl-12">
-                  <span className="text-primary font-bold">2018</span>
-                  <h3 className="text-lg font-semibold text-gray-900">Ekspansi</h3>
-                  <p className="text-gray-600 text-sm">
-                    Memperluas jangkauan ke pasar internasional.
-                  </p>
-                </div>
-              </div>
-              <div className="relative flex items-center">
-                <div className="absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white" />
-                <div className="ml-auto md:mr-0 md:ml-0 md:w-1/2 md:pr-12">
-                  <div className="md:text-right">
-                    <span className="text-primary font-bold">2021</span>
-                    <h3 className="text-lg font-semibold text-gray-900">Inovasi</h3>
-                    <p className="text-gray-600 text-sm">
-                      Peluncuran platform AI kami untuk otomatisasi bisnis.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative flex items-center">
-                <div className="absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white" />
-                <div className="ml-auto md:ml-0 md:w-1/2 md:pl-12">
-                  <span className="text-primary font-bold">2024</span>
-                  <h3 className="text-lg font-semibold text-gray-900">Hari Ini</h3>
-                  <p className="text-gray-600 text-sm">
-                    Melayani lebih dari 150 klien di seluruh dunia.
-                  </p>
-                </div>
+                <h4 className="font-bold text-lg">Direktur Utama</h4>
+                <p className="text-xs text-orange-100 uppercase tracking-wider mt-0.5">Pimpinan Eksekutif</p>
               </div>
             </div>
+
+            {/* Connecting line */}
+            <div className="w-0.5 h-8 bg-orange-300 mx-auto -mt-6 mb-4"></div>
+
+            {/* Level 2: Project Manager & Finance */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-10">
+              <div className="bg-slate-900 text-white rounded-xl p-5 shadow-md text-center border border-slate-800">
+                <div className="w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-2 text-orange-400">
+                  <HardHat className="w-5 h-5" />
+                </div>
+                <h4 className="font-bold text-base">Project Manager / Teknik</h4>
+                <p className="text-xs text-slate-400 uppercase tracking-wider mt-0.5">Kepala Divisi Operasional</p>
+              </div>
+
+              <div className="bg-slate-900 text-white rounded-xl p-5 shadow-md text-center border border-slate-800">
+                <div className="w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-2 text-orange-400">
+                  <FileBadge className="w-5 h-5" />
+                </div>
+                <h4 className="font-bold text-base">Finance & Administration</h4>
+                <p className="text-xs text-slate-400 uppercase tracking-wider mt-0.5">Keuangan & Legalitas</p>
+              </div>
+            </div>
+
+            {/* Connecting line */}
+            <div className="w-0.5 h-8 bg-orange-300 mx-auto -mt-6 mb-4"></div>
+
+            {/* Level 3: Department Heads */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div className="bg-white rounded-xl p-5 shadow-md text-center border border-orange-200 hover:border-orange-500 transition-colors">
+                <div className="w-9 h-9 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-2 text-orange-600">
+                  <HardHat className="w-4 h-4" />
+                </div>
+                <h5 className="font-bold text-slate-900 text-sm">Site Manager & Mandor</h5>
+                <p className="text-[11px] text-slate-500 mt-0.5">Pelaksana Lapangan</p>
+              </div>
+
+              <div className="bg-white rounded-xl p-5 shadow-md text-center border border-orange-200 hover:border-orange-500 transition-colors">
+                <div className="w-9 h-9 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-2 text-orange-600">
+                  <Truck className="w-4 h-4" />
+                </div>
+                <h5 className="font-bold text-slate-900 text-sm">Divisi Leveransier & Logistik</h5>
+                <p className="text-[11px] text-slate-500 mt-0.5">Pengadaan & Pengiriman Material</p>
+              </div>
+
+              <div className="bg-white rounded-xl p-5 shadow-md text-center border border-orange-200 hover:border-orange-500 transition-colors">
+                <div className="w-9 h-9 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-2 text-orange-600">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <h5 className="font-bold text-slate-900 text-sm">Quality Control & K3</h5>
+                <p className="text-[11px] text-slate-500 mt-0.5">Pengawasan Mutu & Keselamatan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-gradient-to-r from-orange-600 to-amber-600 text-white">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-3xl sm:text-4xl font-black mb-4">
+            Bekerja Sama dengan CV Modern Jaya Baru
+          </h2>
+          <p className="text-orange-100 text-sm sm:text-base mb-8 max-w-2xl mx-auto">
+            Kami siap menjadi mitra konstruksi dan leveransier terbaik untuk proyek komersial maupun hunian pribadi Anda.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <a
+              href="mailto:modernjayabaru@gmail.com"
+              className="inline-flex items-center gap-2 bg-white text-orange-600 hover:bg-orange-50 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
+            >
+              Kirim Surat Penawaran
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href="https://wa.me/6281234567890"
+              className="inline-flex items-center gap-2 bg-[#0f172a] hover:bg-black text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide border border-slate-700"
+            >
+              Hubungi WhatsApp
+            </a>
           </div>
         </div>
       </section>

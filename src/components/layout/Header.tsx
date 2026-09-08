@@ -16,8 +16,10 @@ import {
   X,
   ShieldCheck,
   Award,
-  Paintbrush,
-  Phone
+  Phone,
+  Target,
+  Sparkles,
+  Network
 } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { cn } from "@/lib/utils";
@@ -49,11 +51,10 @@ export const Header = () => {
       hasDropdown: true,
       isActive: location.pathname.startsWith("/perusahaan"),
       dropdownItems: [
-        { label: "Tentang Perusahaan", href: "/perusahaan#tentang", icon: Building2 },
-        { label: "Visi & Misi", href: "/perusahaan#visi-misi", icon: ShieldCheck },
-        { label: "Spesialisasi & Keahlian", href: "/perusahaan#spesialisasi", icon: Paintbrush },
-        { label: "Legalitas & Sertifikasi", href: "/perusahaan#legalitas", icon: Award },
-        { label: "Struktur Organisasi", href: "/perusahaan#struktur", icon: Users },
+        { label: "Profil Perusahaan", href: "/perusahaan#profil", icon: Building2 },
+        { label: "Visi & Misi", href: "/perusahaan#visi-misi", icon: Target },
+        { label: "Nilai Perusahaan", href: "/perusahaan#nilai", icon: Award },
+        { label: "Struktur Organisasi", href: "/perusahaan#struktur", icon: Network },
       ],
     },
     {
@@ -220,7 +221,7 @@ export const Header = () => {
                               className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-orange-600 transition-colors"
                             >
                               <DropIcon className="w-4 h-4 text-orange-400" />
-                              <span>{drop.label}</span>
+                              <span className="font-medium">{drop.label}</span>
                             </Link>
                           );
                         })}
