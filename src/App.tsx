@@ -10,6 +10,7 @@ import Pelayanan from "./pages/Pelayanan";
 import Karir from "./pages/Karir";
 import News from "./pages/News";
 import NotFound from "./pages/NotFound";
+import AdminLogin from "./pages/AdminLogin";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/pelayanan" element={<Pelayanan />} />
           <Route path="/karir" element={<Karir />} />
           <Route path="/news" element={<News />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
