@@ -16,8 +16,10 @@ import {
   X,
   ShieldCheck,
   Award,
-  FileText
+  Paintbrush,
+  Phone
 } from "lucide-react";
+import { Logo } from "@/components/shared/Logo";
 import { cn } from "@/lib/utils";
 
 export const Header = () => {
@@ -49,6 +51,7 @@ export const Header = () => {
       dropdownItems: [
         { label: "Tentang Perusahaan", href: "/perusahaan#tentang", icon: Building2 },
         { label: "Visi & Misi", href: "/perusahaan#visi-misi", icon: ShieldCheck },
+        { label: "Spesialisasi & Keahlian", href: "/perusahaan#spesialisasi", icon: Paintbrush },
         { label: "Legalitas & Sertifikasi", href: "/perusahaan#legalitas", icon: Award },
         { label: "Struktur Organisasi", href: "/perusahaan#struktur", icon: Users },
       ],
@@ -81,119 +84,63 @@ export const Header = () => {
 
   return (
     <header className="w-full sticky top-0 z-50 shadow-md font-sans">
-      {/* 1. TOP TIER: Dark Navy Announcement Bar */}
-      <div className="bg-[#04192b] text-white py-1.5 px-4 sm:px-6 lg:px-8 border-b border-[#0f2c4a]">
+      {/* 1. TOP TIER: Dark Charcoal / Slate Announcement Bar */}
+      <div className="bg-[#0f172a] text-white py-1.5 px-4 sm:px-6 lg:px-8 border-b border-[#1e293b]">
         <div className="max-w-7xl mx-auto flex items-center justify-between text-xs">
           <div className="flex items-center flex-wrap gap-2">
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#00b4d8] animate-pulse"></span>
-            <span className="bg-[#0096c7] text-white font-bold px-2.5 py-0.5 rounded text-[11px] tracking-wide uppercase shadow-sm">
-              CV HANYA SATU KATA
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse"></span>
+            <span className="bg-gradient-to-r from-orange-600 to-amber-500 text-white font-black px-2.5 py-0.5 rounded text-[11px] tracking-wide uppercase shadow-sm">
+              CV MODERN JAYA BARU
             </span>
-            <span className="text-[#00b4d8] font-bold">|</span>
-            <span className="bg-[#0077b6] text-white font-medium px-2 py-0.5 rounded text-[11px] tracking-wide">
-              General Contractor & Leveransier Berpengalaman
+            <span className="text-orange-400 font-bold">|</span>
+            <span className="bg-[#1e293b] border border-orange-500/40 text-orange-200 font-medium px-2 py-0.5 rounded text-[11px] tracking-wide">
+              General Contractor, Renovasi, Pengecatan & Leveransier
             </span>
           </div>
 
           <div className="hidden md:flex items-center gap-4 text-slate-300 text-[11px]">
-            <span className="flex items-center gap-1">
-              <span className="text-[#00b4d8] font-semibold">Hotline:</span> +62 812-3456-7890
+            <span className="flex items-center gap-1.5">
+              <Phone className="w-3.5 h-3.5 text-orange-400" />
+              <span className="text-orange-400 font-semibold">Hotline:</span> +62 812-3456-7890
             </span>
-            <span className="text-slate-500">|</span>
-            <span className="text-[#90e0ef]">Konstruksi Sipil • Pengadaan Material • Alat Berat</span>
+            <span className="text-slate-600">|</span>
+            <span className="text-amber-300 font-medium">Konstruksi Bangunan • Renovasi • Pengecatan Interior & Eksterior</span>
           </div>
         </div>
       </div>
 
-      {/* 2. MIDDLE TIER: White Header with Logo & Contact Details */}
-      <div className="bg-white py-3 px-4 sm:px-6 lg:px-8 border-b border-gray-100">
+      {/* 2. MIDDLE TIER: Crisp White Header with Logo & Contact Details */}
+      <div className="bg-white py-2 sm:py-3 px-4 sm:px-6 lg:px-8 border-b border-orange-100">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          {/* Logo & Company Title */}
-          <Link to="/" className="flex items-center gap-3.5 group">
-            {/* Hexagonal HK Emblem */}
-            <div className="relative flex-shrink-0 flex flex-col items-center">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 relative flex items-center justify-center">
-                <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-sm">
-                  {/* Hexagon Outline */}
-                  <polygon
-                    points="50,3 93,25 93,75 50,97 7,75 7,25"
-                    fill="#f0f7ff"
-                    stroke="#0077b6"
-                    strokeWidth="5"
-                    strokeLinejoin="round"
-                  />
-                  <polygon
-                    points="50,9 88,28 88,72 50,91 12,72 12,28"
-                    fill="none"
-                    stroke="#023e8a"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                  />
-                  {/* Letters H K */}
-                  <text
-                    x="35"
-                    y="60"
-                    fill="#03045e"
-                    fontSize="32"
-                    fontWeight="900"
-                    fontFamily="Arial, sans-serif"
-                    textAnchor="middle"
-                  >
-                    H
-                  </text>
-                  <text
-                    x="65"
-                    y="60"
-                    fill="#0077b6"
-                    fontSize="32"
-                    fontWeight="900"
-                    fontFamily="Arial, sans-serif"
-                    textAnchor="middle"
-                  >
-                    K
-                  </text>
-                </svg>
-              </div>
-              <span className="text-[7.5px] font-bold text-[#03045e] tracking-tighter uppercase -mt-0.5">
-                CV HANYA SATU KATA
-              </span>
-            </div>
-
-            {/* Brand Text */}
-            <div className="flex flex-col">
-              <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0a192f] leading-none uppercase">
-                CV HANYA SATU KATA
-              </h1>
-              <span className="text-[11px] sm:text-xs font-bold text-[#0077b6] tracking-[0.22em] uppercase mt-1">
-                CONTRACTOR & LEVERANSIER
-              </span>
-            </div>
+          {/* Official CV Modern Jaya Baru Logo */}
+          <Link to="/" className="flex items-center gap-3">
+            <Logo size="md" />
           </Link>
 
           {/* Right Info Cards (Desktop) */}
           <div className="hidden lg:flex items-center gap-6 xl:gap-8">
             {/* Email info */}
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#f0f9ff] border border-[#bae6fd] flex items-center justify-center text-[#0284c7] shadow-sm">
-                <Mail className="w-5 h-5 stroke-[1.8]" />
+              <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 shadow-sm">
+                <Mail className="w-5 h-5 stroke-[2]" />
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-[11px] font-bold text-gray-900 tracking-wider uppercase">
                   EMAIL KAMI
                 </span>
                 <a
-                  href="mailto:hanyasatukata@gmail.com"
-                  className="text-xs text-gray-600 hover:text-[#0077b6] transition-colors"
+                  href="mailto:modernjayabaru@gmail.com"
+                  className="text-xs text-gray-600 hover:text-orange-600 transition-colors font-medium"
                 >
-                  hanyasatukata@gmail.com
+                  modernjayabaru@gmail.com
                 </a>
               </div>
             </div>
 
             {/* Kode Pos info */}
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#f0f9ff] border border-[#bae6fd] flex items-center justify-center text-[#0284c7] shadow-sm">
-                <MapPin className="w-5 h-5 stroke-[1.8]" />
+              <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 shadow-sm">
+                <MapPin className="w-5 h-5 stroke-[2]" />
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-[11px] font-bold text-gray-900 tracking-wider uppercase">
@@ -205,14 +152,14 @@ export const Header = () => {
 
             {/* Jam Kerja info */}
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#f0f9ff] border border-[#bae6fd] flex items-center justify-center text-[#0284c7] shadow-sm">
-                <Clock className="w-5 h-5 stroke-[1.8]" />
+              <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 shadow-sm">
+                <Clock className="w-5 h-5 stroke-[2]" />
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-[11px] font-bold text-gray-900 tracking-wider uppercase">
                   JAM KERJA
                 </span>
-                <span className="text-xs text-gray-600">Senin - Sabtu: 08.00 - 17.30</span>
+                <span className="text-xs text-gray-600 font-medium">Senin - Sabtu: 08.00 - 17.30</span>
               </div>
             </div>
           </div>
@@ -220,7 +167,7 @@ export const Header = () => {
           {/* Mobile hamburger toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
+            className="lg:hidden p-2 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 transition"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -228,8 +175,8 @@ export const Header = () => {
         </div>
       </div>
 
-      {/* 3. BOTTOM TIER: Dark Navy Main Navigation Bar with Icons & Search Bar */}
-      <div className="bg-[#07192f] text-white border-t border-[#112a45]">
+      {/* 3. BOTTOM TIER: Dark Slate Main Navigation Bar with Orange Accents */}
+      <div className="bg-[#0f172a] text-white border-t border-[#1e293b]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-12">
           {/* Nav links */}
           <nav className="hidden md:flex items-center gap-1 sm:gap-2 h-full">
@@ -245,16 +192,16 @@ export const Header = () => {
                     <button
                       onClick={() => navigate(item.href)}
                       className={cn(
-                        "flex items-center gap-1.5 px-3 py-2 text-xs font-bold tracking-wider transition-colors duration-200 h-full border-b-2 uppercase",
+                        "flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold tracking-wider transition-all duration-200 h-full border-b-2 uppercase",
                         item.isActive
-                          ? "text-[#00b4d8] border-[#00b4d8] bg-[#0d233e]"
-                          : "text-slate-200 hover:text-[#38bdf8] border-transparent hover:bg-[#0c2340]"
+                          ? "text-orange-400 border-orange-500 bg-[#1e293b]"
+                          : "text-slate-200 hover:text-orange-400 border-transparent hover:bg-[#1e293b]/70"
                       )}
                     >
                       {item.label}
                       <ChevronDown
                         className={cn(
-                          "w-3.5 h-3.5 transition-transform duration-200 text-[#38bdf8]",
+                          "w-3.5 h-3.5 transition-transform duration-200 text-orange-400",
                           companyDropdownOpen ? "rotate-180" : ""
                         )}
                       />
@@ -262,7 +209,7 @@ export const Header = () => {
 
                     {/* Dropdown Menu */}
                     {companyDropdownOpen && (
-                      <div className="absolute top-full left-0 w-60 bg-[#06182c] border border-[#1e3a5f] rounded-b-lg shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                      <div className="absolute top-full left-0 w-64 bg-[#0f172a] border border-[#334155] rounded-b-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                         {item.dropdownItems?.map((drop) => {
                           const DropIcon = drop.icon;
                           return (
@@ -270,9 +217,9 @@ export const Header = () => {
                               key={drop.label}
                               to={drop.href}
                               onClick={() => setCompanyDropdownOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-[#0077b6] transition-colors"
+                              className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-orange-600 transition-colors"
                             >
-                              <DropIcon className="w-4 h-4 text-[#38bdf8]" />
+                              <DropIcon className="w-4 h-4 text-orange-400" />
                               <span>{drop.label}</span>
                             </Link>
                           );
@@ -289,13 +236,13 @@ export const Header = () => {
                   key={item.label}
                   to={item.href}
                   className={cn(
-                    "flex items-center gap-1.5 px-3 py-2 text-xs font-bold tracking-wider transition-colors duration-200 h-full border-b-2 uppercase",
+                    "flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold tracking-wider transition-all duration-200 h-full border-b-2 uppercase",
                     item.isActive
-                      ? "text-[#00b4d8] border-[#00b4d8] bg-[#0d233e]"
-                      : "text-slate-200 hover:text-[#38bdf8] border-transparent hover:bg-[#0c2340]"
+                      ? "text-orange-400 border-orange-500 bg-[#1e293b]"
+                      : "text-slate-200 hover:text-orange-400 border-transparent hover:bg-[#1e293b]/70"
                   )}
                 >
-                  {Icon && <Icon className="w-4 h-4 text-[#38bdf8]" />}
+                  {Icon && <Icon className="w-4 h-4 text-orange-400" />}
                   <span>{item.label}</span>
                 </Link>
               );
@@ -310,24 +257,24 @@ export const Header = () => {
             <div className="relative flex items-center">
               <input
                 type="text"
-                placeholder="Cari layanan, material..."
+                placeholder="Cari layanan, material, proyek..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-56 md:w-64 lg:w-72 bg-[#0d233e]/90 text-xs text-white placeholder-slate-400 pl-3.5 pr-8 py-1.5 rounded border border-[#1e3a5f] focus:outline-none focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-all"
+                className="w-56 md:w-64 lg:w-72 bg-[#1e293b] text-xs text-white placeholder-slate-400 pl-3.5 pr-8 py-1.5 rounded-lg border border-[#334155] focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all"
               />
               <button
                 type="submit"
                 aria-label="Cari"
-                className="absolute right-2 text-slate-400 hover:text-[#00b4d8] transition"
+                className="absolute right-2 text-slate-400 hover:text-orange-400 transition"
               >
                 <Search className="w-4 h-4" />
               </button>
             </div>
           </form>
 
-          {/* Mobile active indicator or title if navbar items hidden on tiny screens */}
+          {/* Mobile active indicator */}
           <div className="md:hidden flex items-center justify-between w-full">
-            <span className="text-xs font-semibold text-[#38bdf8] tracking-wider uppercase">
+            <span className="text-xs font-semibold text-orange-400 tracking-wider uppercase">
               {navItems.find((i) => i.isActive)?.label || "MENU UTAMA"}
             </span>
             <form onSubmit={handleSearch} className="relative flex items-center">
@@ -336,7 +283,7 @@ export const Header = () => {
                 placeholder="Cari..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-36 bg-[#0d233e] text-[11px] text-white placeholder-slate-400 pl-2.5 pr-7 py-1 rounded border border-[#1e3a5f]"
+                className="w-36 bg-[#1e293b] text-[11px] text-white placeholder-slate-400 pl-2.5 pr-7 py-1 rounded-lg border border-[#334155]"
               />
               <button type="submit" className="absolute right-2 text-slate-400">
                 <Search className="w-3.5 h-3.5" />
@@ -348,7 +295,7 @@ export const Header = () => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#07192f] border-t border-[#112a45] text-white px-4 py-4 space-y-2 shadow-2xl animate-in slide-in-from-top duration-200">
+        <div className="lg:hidden bg-[#0f172a] border-t border-[#1e293b] text-white px-4 py-4 space-y-2 shadow-2xl animate-in slide-in-from-top duration-200">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -357,13 +304,13 @@ export const Header = () => {
                   to={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    "flex items-center gap-2.5 px-3 py-2.5 rounded-md text-xs font-bold uppercase transition",
+                    "flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-bold uppercase transition",
                     item.isActive
-                      ? "bg-[#0077b6] text-white"
-                      : "text-slate-200 hover:bg-[#0c2340]"
+                      ? "bg-orange-600 text-white"
+                      : "text-slate-200 hover:bg-[#1e293b]"
                   )}
                 >
-                  {Icon && <Icon className="w-4 h-4 text-[#38bdf8]" />}
+                  {Icon && <Icon className="w-4 h-4 text-orange-400" />}
                   {item.label}
                 </Link>
                 {item.hasDropdown && (
@@ -373,7 +320,7 @@ export const Header = () => {
                         key={drop.label}
                         to={drop.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="block py-1.5 text-xs text-slate-300 hover:text-white"
+                        className="block py-1.5 text-xs text-slate-300 hover:text-orange-400"
                       >
                         • {drop.label}
                       </Link>
@@ -384,17 +331,17 @@ export const Header = () => {
             );
           })}
 
-          <div className="pt-4 mt-4 border-t border-[#1e3a5f] text-xs text-slate-300 space-y-2">
+          <div className="pt-4 mt-4 border-t border-[#1e293b] text-xs text-slate-300 space-y-2">
             <div className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-[#38bdf8]" />
-              <span>hanyasatukata@gmail.com</span>
+              <Mail className="w-4 h-4 text-orange-400" />
+              <span>modernjayabaru@gmail.com</span>
             </div>
             <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#38bdf8]" />
+              <MapPin className="w-4 h-4 text-orange-400" />
               <span>Kode Pos: 23320</span>
             </div>
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#38bdf8]" />
+              <Clock className="w-4 h-4 text-orange-400" />
               <span>Senin - Sabtu: 08.00 - 17.30</span>
             </div>
           </div>
