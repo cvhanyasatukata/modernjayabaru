@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
+import { AdminNavigation } from "@/components/layout/AdminNavigation";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -71,29 +72,15 @@ const AdminDashboard = () => {
             <span className="text-xl font-black text-slate-900">Panel Admin</span>
           </div>
           <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => navigate("/admin/public-login")}
-              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg border-orange-200 text-orange-600 hover:bg-orange-50"
-            >
-              <Globe className="w-4 h-4" />
-              <span className="text-sm font-medium">Panel Publik</span>
-            </Button>
             <span className="text-sm text-slate-500 hidden lg:block">
               {new Date().toLocaleDateString("id-ID", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
             </span>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => navigate("/admin/login")}
-              className="p-1.5 rounded-lg hover:bg-orange-50"
-            >
-              <LogOut className="w-4 h-4" />
-            </Button>
           </div>
         </div>
       </div>
+
+      {/* Navigation */}
+      <AdminNavigation />
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto p-6 sm:p-8 lg:p-8">
