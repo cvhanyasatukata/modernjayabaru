@@ -11,6 +11,12 @@ import Karir from "./pages/Karir";
 import News from "./pages/News";
 import NotFound from "./pages/NotFound";
 import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminPerusahaan from "./pages/AdminPerusahaan";
+import AdminProyek from "./pages/AdminProyek";
+import AdminPelayanan from "./pages/AdminPelayanan";
+import AdminKarir from "./pages/AdminKarir";
+import AdminNews from "./pages/AdminNews";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +34,12 @@ const App = () => (
           <Route path="/karir" element={<Karir />} />
           <Route path="/news" element={<News />} />
           <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/perusahaan" element={<AdminPerusahaan />} />
+          <Route path="/admin/proyek" element={<AdminProyek />} />
+          <Route path="/admin/pelayanan" element={<AdminPelayanan />} />
+          <Route path="/admin/karir" element={<AdminKarir />} />
+          <Route path="/admin/news" element={<AdminNews />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
