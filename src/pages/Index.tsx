@@ -154,9 +154,59 @@ const Index = () => {
   ];
 
   return (
-    <Layout>
-      {/* 1. Hero Section */}
-      <Hero />
+      <Layout>
+        {/* 0. Company Profile Section - MODEN JAYA BARU */}
+        <section className="py-16 bg-gradient-to-r from-orange-600 to-amber-600 text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-4xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-6">
+                MODEN JAYA BARU
+              </h2>
+              <div className="space-y-4 text-sm text-orange-100 leading-relaxed">
+                <p>
+                  <strong>Deskripsi Singkat & Legalitas:</strong> Didirikan berdasarkan Akta No. 19 pada 17 April 2017 dan diperbarui melalui Akta No. 10 pada 08 Juli 2026. Perusahaan bergerak di bidang kontraktor pelaksana, rekayasa sipil, serta pengadaan dengan pendekatan inovatif dan adaptif terhadap perkembangan teknologi konstruksi.
+                </p>
+                <p>
+                  <strong>Susunan Pengurus:</strong> Direktur (Afifuddin), Wakil Direktur I (Mansur, S), Wakil Direktur II (Wahyudi El Syanuri), Wakil Direktur III (Rieja Alfath Ramadhan), Komanditer (Bob Rotama).
+                </p>
+              </div>
+              
+              <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20">
+                  <h3 className="font-bold text-lg mb-3 text-white">Filosofi Nama:</h3>
+                  <div className="space-y-2 text-xs">
+                    <p><strong>Moden:</strong> Mengadaptasi konsep modernitas (modernity), keterbaruan metode, dan efisiensi teknologi kerja.</p>
+                    <p><strong>Jaya:</strong> Melambangkan kejayaan, keberhasilan, keberlanjutan usaha, dan kemakmuran bersama bagi seluruh mitra maupun pekerja.</p>
+                    <p><strong>Baru:</strong> Menyimbolkan semangat regenerasi, keterbukaan terhadap inovasi, kesegaran ide, dan kesiapan bertransformasi mengikuti tuntutan zaman.</p>
+                  </div>
+                </div>
+                
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20">
+                  <h3 className="font-bold text-lg mb-3 text-white">Filosofi Penanggalan:</h3>
+                  <div className="space-y-2 text-xs">
+                    <p><strong>17 April 2017 (Pendirian):</strong> Angka 17 identik dengan semangat kemandirian dan keberanian mengambil inisiatif terobosan usaha di tengah dinamika industri jasa konstruksi.</p>
+                    <p><strong>08 Juli 2026 (Perubahan):</strong> Transformasi struktur manajerial yang lebih komprehensif guna memperluas kapasitas kerja dan mengoptimalkan pembagian fungsi eksekutif.</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="mt-8 bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                <h3 className="font-bold text-lg mb-3 text-white">Visi:</h3>
+                <p className="text-sm mb-4">Menjadi perusahaan konstruksi yang modern, inovatif, dan berdaya saing unggul dengan mengedepankan efisiensi metode pelaksanaan serta mutu berkelanjutan.</p>
+                
+                <h3 className="font-bold text-lg mb-3 text-white">Misi:</h3>
+                <ul className="text-xs space-y-2 text-left">
+                  <li>○ Mengintegrasikan teknologi dan metode konstruksi terkini guna meningkatkan efisiensi serta ketepatan pengerjaan proyek.</li>
+                  <li>○ Menghasilkan infrastruktur berkualitas tinggi melalui manajemen proyek yang profesional dan sistematis.</li>
+                  <li>○ Mendorong pertumbuhan organisasi yang adaptif, dinamis, dan memberikan nilai tambah bagi sektor pembangunan daerah maupun nasional.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+  
+        {/* 1. Hero Section */}
+        <Hero />
 
       {/* 2. Stats Bar */}
       <section className="py-12 bg-[#0f172a] text-white border-y border-[#1e293b]">
