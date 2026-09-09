@@ -27,9 +27,9 @@ export const AdminNavigation = () => {
   const navItems = [
     {
       label: "HOME",
-      href: "/",
+      href: "/admin/dashboard",
       icon: Home,
-      isActive: location.pathname === "/",
+      isActive: location.pathname === "/admin/dashboard",
     },
     {
       label: "PERUSAHAAN",
