@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Lock,
@@ -19,6 +19,12 @@ const AdminLogin = () => {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  // Auto-fill credentials for testing
+  useEffect(() => {
+    setUsername("admin");
+    setPassword("admin123");
+  }, []);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
