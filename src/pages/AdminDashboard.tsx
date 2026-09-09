@@ -14,6 +14,8 @@ import {
   Mail,
   MapPin,
   LogOut,
+  Globe,
+  ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -69,7 +71,16 @@ const AdminDashboard = () => {
             <span className="text-xl font-black text-slate-900">Panel Admin</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-sm text-slate-500">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => navigate("/admin/public-login")}
+              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg border-orange-200 text-orange-600 hover:bg-orange-50"
+            >
+              <Globe className="w-4 h-4" />
+              <span className="text-sm font-medium">Panel Publik</span>
+            </Button>
+            <span className="text-sm text-slate-500 hidden lg:block">
               {new Date().toLocaleDateString("id-ID", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
             </span>
             <Button
@@ -228,6 +239,32 @@ const AdminDashboard = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Public Panel Login Card */}
+          <Card className="bg-white rounded-2xl shadow-sm border border-border hover:shadow-lg transition-all cursor-pointer group"
+            onClick={() => navigate("/admin/public-login")}
+          >
+            <CardHeader className="px-6 py-4 border-b border-border">
+              <CardTitle className="font-black text-slate-900 flex items-center gap-2">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center">
+                  <Globe className="w-5 h-5" />
+                </div>
+                Panel Publik
+              </CardTitle>
+              <CardDescription className="text-slate-500 text-sm">
+                Login ke halaman publik yang tersinkronisasi dengan data admin
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="px-6 py-4">
+              <div className="flex items-center justify-between">
+                <div className="space-y-1">
+                  <p className="text-sm font-medium text-slate-900">Akses Halaman Publik</p>
+                  <p className="text-xs text-slate-500">Lihat tampilan publik dengan data terbaru</p>
+                </div>
+                <ArrowRight className="w-5 h-5 text-orange-500 group-hover:translate-x-1 transition-transform" />
               </div>
             </CardContent>
           </Card>
