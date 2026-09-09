@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { FeatureCard } from "@/components/shared/FeatureCard";
@@ -14,11 +14,58 @@ import {
   Briefcase,
   Compass,
   FileBadge,
-  ArrowRight
+  ArrowRight,
+  RefreshCw,
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+
+interface CompanyProfile {
+  company_name: string;
+  founded_date: string;
+  akta_no: string;
+  akta_update: string;
+  description: string;
+  visi: string;
+  misi: string;
+}
+
+interface Philosophy {
+  philosophy_key: string;
+  philosophy_value: string;
+}
 
 const Perusahaan = () => {
   const location = useLocation();
+
+  const [companyProfile, setCompanyProfile] = useState<CompanyProfile | null>(null);
+  const [philosophies, setPhilosophies] = useState<Record<string, string>>({});
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      const [profileRes, philosophyRes] = await Promise.all([
+        supabase.from("company_profile").select("*").single(),
+        supabase.from("company_philosophy").select("*"),
+      ]);
+
+      if (profileRes.data) setCompanyProfile(profileRes.data);
+      if (philosophyRes.data) {
+        const philosophyMap: Record<string, string> = {};
+        philosophyRes.data.forEach((item: Philosophy) => {
+          philosophyMap[item.philosophy_key] = item.philosophy_value;
+        });
+        setPhilosophies(philosophyMap);
+      }
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
     if (location.hash) {
@@ -31,6 +78,17 @@ const Perusahaan = () => {
     }
   }, [location]);
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <RefreshCw className="w-8 h-8 animate-spin text-orange-500 mx-auto mb-4" />
+          <p className="text-slate-600">Memuat data dari Supabase...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <Layout>
       {/* 1. Hero Section & Profil Perusahaan */}
@@ -38,14 +96,13 @@ const Perusahaan = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100/80 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Building2 className="w-3.5 h-3.5" />
-              Profil Perusahaan
+              <Building2 className="w-3.5 h-3.5" /> Profil Perusahaan
             </span>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
-              CV Modern Jaya Baru
+              {companyProfile?.company_name || "CV Modern Jaya Baru"}
             </h1>
             <p className="text-lg text-slate-600 mt-4 leading-relaxed">
-              Mitra terpercaya dalam bidang <strong>General Contractor, Renovasi Bangunan, Pengecatan Profesional,</strong> dan <strong>Leveransier Material</strong> dengan komitmen mutu, ketepatan waktu, dan kepuasan pelanggan di setiap proyek.
+              {companyProfile?.description || "Mitra terpercaya dalam bidang General Contractor, Renovasi Bangunan, Pengecatan Profesional, dan Leveransier Material dengan komitmen mutu, ketepatan waktu, dan kepuasan pelanggan di setiap proyek."}
             </p>
           </div>
 
@@ -56,7 +113,7 @@ const Perusahaan = () => {
                 Dedikasi dan Pengalaman Membangun Sejak Berdiri
               </h2>
               <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                <strong>CV Modern Jaya Baru</strong> didirikan dengan semangat untuk memberikan solusi konstruksi dan perbaikan fisik bangunan yang berstandar tinggi. Kami menangani berbagai jenis proyek mulai dari rumah tinggal, ruko, gedung perkantoran, fasilitas publik, hingga suplai material dan pengadaan alat teknik.
+                {companyProfile?.founded_date || "Didirikan"} dengan semangat untuk memberikan solusi konstruksi dan perbaikan fisik bangunan yang berstandar tinggi. Kami menangani berbagai jenis proyek mulai dari rumah tinggal, ruko, gedung perkantoran, fasilitas publik, hingga suplai material dan pengadaan alat teknik.
               </p>
               <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
                 Dengan didukung oleh tim arsitek, mandor berpengalaman, dan tenaga kerja bersertifikat, kami menjamin setiap tahapan pekerjaan terencana dengan rapi, efisien dalam anggaran (RAB), dan tepat mutu.
@@ -64,15 +121,15 @@ const Perusahaan = () => {
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
                 <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-center">
-                  <div className="text-2xl sm:text-3xl font-black text-orange-600">10+</div>
+                  <div className="text-2xl sm:text-3xl font-black text-orange-600">{companyProfile?.founded_date ? "10+" : "10+"}</div>
                   <div className="text-xs text-slate-600 font-medium mt-1">Tahun Pengalaman</div>
                 </div>
                 <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-center">
-                  <div className="text-2xl sm:text-3xl font-black text-amber-600">150+</div>
+                  <div className="text-2xl sm:text-3xl font-black text-amber-600">{companyProfile?.founded_date ? "150+" : "150+"}</div>
                   <div className="text-xs text-slate-600 font-medium mt-1">Proyek Selesai</div>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center col-span-2 sm:col-span-1">
-                  <div className="text-2xl sm:text-3xl font-black text-slate-800">100%</div>
+                  <div className="text-2xl sm:text-3xl font-black text-slate-800">{companyProfile?.founded_date ? "100%" : "100%"}</div>
                   <div className="text-xs text-slate-600 font-medium mt-1">Garansi Mutu</div>
                 </div>
               </div>
@@ -100,8 +157,7 @@ const Perusahaan = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-600/30 border border-orange-500/50 text-orange-300 text-xs font-bold uppercase tracking-wider mb-4">
-              <Target className="w-3.5 h-3.5" />
-              Arah & Tujuan
+              <Target className="w-3.5 h-3.5" /> Arah & Tujuan
             </span>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
               Visi & Misi Perusahaan
@@ -121,12 +177,11 @@ const Perusahaan = () => {
                 </div>
                 <h3 className="text-2xl font-black text-white mb-4">Visi Kami</h3>
                 <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
-                  "Menjadi perusahaan kontraktor umum, renovasi, dan leveransier yang unggul, terpercaya, dan berdaya saing tinggi di tingkat regional maupun nasional melalui inovasi metode konstruksi, efisiensi kerja, dan integritas tanpa kompromi."
+                  "{companyProfile?.visi || 'Menjadi perusahaan kontraktor umum, renovasi, dan leveransier yang unggul, terpercaya, dan berdaya saing tinggi di tingkat regional maupun nasional melalui inovasi metode konstruksi, efisiensi kerja, dan integritas tanpa kompromi.'}"
                 </p>
               </div>
               <div className="mt-8 pt-6 border-t border-slate-700/60 flex items-center gap-2 text-xs font-semibold text-orange-400">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Standar Kualitas & K3 Teruji</span>
+                <ShieldCheck className="w-4 h-4" /> Standar Kualitas & K3 Teruji
               </div>
             </div>
 
@@ -163,12 +218,11 @@ const Perusahaan = () => {
       </section>
 
       {/* 3. Nilai Perusahaan */}
-      <section id="nilai" className="py-20 bg-gray-50 scroll-mt-20">
+      <section id="nilai" className="py-20 bg-gray-50 scroll-mt-20 border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Award className="w-3.5 h-3.5" />
-              Budaya & Prinsip Kerja
+              <Award className="w-3.5 h-3.5" /> Budaya & Prinsip Kerja
             </span>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
               Nilai-Nilai Perusahaan
@@ -218,8 +272,7 @@ const Perusahaan = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Users className="w-3.5 h-3.5" />
-              Hierarki & Tim Manajemen
+              <Users className="w-3.5 h-3.5" /> Hierarki & Tim Manajemen
             </span>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
               Struktur Organisasi

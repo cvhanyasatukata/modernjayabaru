@@ -1,43 +1,34 @@
+import { useEffect, useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { ServiceCard } from "@/components/shared/ServiceCard";
+import { supabase } from "@/integrations/supabase/client";
+
+interface Service {
+  id: string;
+  title: string;
+  description: string;
+  price: string;
+  tag: string;
+}
 
 const Pelayanan = () => {
-  const services = [
-    {
-      title: "Desain UI/UX",
-      description: "Membuat pengalaman pengguna yang intuitif dan menarik dengan desain modern.",
-      features: [
-        "User Research & Analisis",
-        "Wireframing & Prototyping",
-        "Desain Responsif",
-        "User Testing",
-      ],
-      price: "Mulai dari Rp 15.000.000",
-      popular: true,
-    },
-    {
-      title: "Pengembangan Web",
-      description: "Membangun website dan aplikasi web modern, responsif, dan performa tinggi.",
-      features: [
-        "Frontend Development",
-        "Backend Development",
-        "API Integration",
-        "Performance Optimization",
-      ],
-      price: "Mulai dari Rp 25.000.000",
-    },
-    {
-      title: "Pemasaran Digital",
-      description: "Mendorong pertumbuhan bisnis melalui strategi pemasaran digital yang efektif.",
-      features: [
-        "SEO & Content Marketing",
-        "Social Media Management",
-        "PPC Advertising",
-        "Analytics & Reporting",
-      ],
-      price: "Mulai dari Rp 10.000.000",
-    },
-  ];
+  const [services, setServices] = useState<Service[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const { data } = await supabase.from("services").select("*").order("created_at");
+        if (data) setServices(data);
+      } catch (error) {
+        console.error("Error fetching services:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   return (
     <Layout>
@@ -60,26 +51,36 @@ const Pelayanan = () => {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((service, index) => (
-              <ServiceCard
-                key={index}
-                icon={
-                  <svg
-                    className="w-6 h-6 text-primary"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 2L15 5h-1.37l-3.05 3.33L9 18h5.86l-1.22-2.06L3.74 7H1c-1.1 0-2 .9-2 2v10c0 1.1.89 2 2 2h2v2h10v-2h2v-2h-5.86l-1.06 1.83L15 23H9l-3.34-3.66H5c-1.1 0-2-.9-2 2V10h-2V7c0-1.1.89-2 2-2h1.37l3.05-3.33L12 2z" />
-                  </svg>
-                }
-                title={service.title}
-                description={service.description}
-                features={service.features}
-                price={service.price}
-                popular={service.popular}
-              />
-            ))}
+            {loading ? (
+              <div className="col-span-full text-center text-gray-500 py-12">
+                Memuat layanan...
+              </div>
+            ) : services.length === 0 ? (
+              <div className="col-span-full text-center text-gray-500 py-12">
+                Belum ada layanan tersedia.
+              </div>
+            ) : (
+              services.map((service) => (
+                <ServiceCard
+                  key={service.id}
+                  icon={
+                    <svg
+                      className="w-6 h-6 text-primary"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 2L15 5h-1.37l-3.05 3.33L9 18h5.86l-1.22-2.06L3.74 7H1c-1.1 0-2 .9-2 2v10c0 1.1.89 2 2 2h2v2h10v-2h2v-2h-5.86l-1.06 1.83L15 23H9l-3.34-3.66H5c-1.1 0-2-.9-2 2V10h-2V7c0-1.1.89-2 2-2h1.37l3.05-3.33L12 2z" />
+                    </svg>
+                  }
+                  title={service.title}
+                  description={service.description}
+                  features={[service.tag]}
+                  price={service.price}
+                  popular={service.tag === "Spesialisasi Kami"}
+                />
+              ))
+            )}
           </div>
         </div>
       </section>

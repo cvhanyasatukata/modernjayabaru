@@ -1,31 +1,109 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Building2, ArrowLeft, Save, ShieldCheck } from "lucide-react";
+import { Building2, ArrowLeft, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+
+interface CompanyProfile {
+  id: string;
+  company_name: string;
+  founded_date: string;
+  akta_no: string;
+  akta_update: string;
+  description: string;
+  visi: string;
+  misi: string;
+}
 
 const AdminPerusahaan = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const [companyName, setCompanyName] = React.useState("CV MODERN JAYA BARU");
-  const [foundedDate, setFoundedDate] = React.useState("17 April 2017");
-  const [aktaNo, setAktaNo] = React.useState("No. 19");
-  const [aktaUpdate, setAktaUpdate] = React.useState("No. 10, 08 Juli 2026");
-  const [description, setDescription] = React.useState("Perusahaan bergerak di bidang kontraktor pelaksana, rekayasa sipil, serta pengadaan dengan pendekatan inovatif dan adaptif terhadap perkembangan teknologi konstruksi.");
-  const [visi, setVisi] = React.useState("Menjadi perusahaan konstruksi yang modern, inovatif, dan berdaya saing unggul dengan mengedepankan efisiensi metode pelaksanaan serta mutu berkelanjutan.");
-  const [misi, setMisi] = React.useState("Mengintegrasikan teknologi dan metode konstruksi terkini guna meningkatkan efisiensi serta ketepatan pengerjaan proyek.");
+  const [companyName, setCompanyName] = useState("");
+  const [foundedDate, setFoundedDate] = useState("");
+  const [aktaNo, setAktaNo] = useState("");
+  const [aktaUpdate, setAktaUpdate] = useState("");
+  const [description, setDescription] = useState("");
+  const [visi, setVisi] = useState("");
+  const [misi, setMisi] = useState("");
+  const [loading, setLoading] = useState(true);
 
-  const handleSave = () => {
-    toast({
-      title: "Berhasil!",
-      description: "Data perusahaan berhasil disimpan.",
-    });
+  useEffect(() => {
+    fetchCompanyProfile();
+  }, []);
+
+  const fetchCompanyProfile = async () => {
+    try {
+      const { data } = await supabase.from("company_profile").select("*").single();
+      if (data) {
+        setCompanyName(data.company_name);
+        setFoundedDate(data.founded_date);
+        setAktaNo(data.akta_no);
+        setAktaUpdate(data.akta_update);
+        setDescription(data.description);
+        setVisi(data.visi);
+        setMisi(data.misi);
+      }
+    } catch (error) {
+      console.error("Error fetching company profile:", error);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  const handleSave = async () => {
+    try {
+      const { data: existing } = await supabase.from("company_profile").select("id").single();
+      
+      if (existing) {
+        await supabase.from("company_profile").update({
+          company_name: companyName,
+          founded_date: foundedDate,
+          akta_no: aktaNo,
+          akta_update: aktaUpdate,
+          description: description,
+          visi: visi,
+          misi: misi,
+          updated_at: new Date().toISOString(),
+        }).eq("id", existing.id);
+      } else {
+        await supabase.from("company_profile").insert({
+          company_name: companyName,
+          founded_date: foundedDate,
+          akta_no: aktaNo,
+          akta_update: aktaUpdate,
+          description: description,
+          visi: visi,
+          misi: misi,
+        });
+      }
+
+      toast({
+        title: "Berhasil!",
+        description: "Data perusahaan berhasil disimpan.",
+      });
+    } catch (error) {
+      console.error("Error saving company profile:", error);
+      toast({
+        title: "Error",
+        description: "Gagal menyimpan data perusahaan.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-slate-500">Memuat data...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">

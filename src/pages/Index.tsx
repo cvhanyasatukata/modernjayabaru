@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Hero } from "@/components/layout/Hero";
 import { Layout } from "@/components/layout/Layout";
@@ -17,10 +17,57 @@ import {
   Ruler,
   Layers,
   Wrench,
-  Award
+  Award,
+  RefreshCw,
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+
+interface CompanyProfile {
+  company_name: string;
+  founded_date: string;
+  akta_no: string;
+  akta_update: string;
+  description: string;
+  visi: string;
+  misi: string;
+}
+
+interface Philosophy {
+  philosophy_key: string;
+  philosophy_value: string;
+}
 
 const Index = () => {
+  const [companyProfile, setCompanyProfile] = useState<CompanyProfile | null>(null);
+  const [philosophies, setPhilosophies] = useState<Record<string, string>>({});
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      const [profileRes, philosophyRes] = await Promise.all([
+        supabase.from("company_profile").select("*").single(),
+        supabase.from("company_philosophy").select("*"),
+      ]);
+
+      if (profileRes.data) setCompanyProfile(profileRes.data);
+      if (philosophyRes.data) {
+        const philosophyMap: Record<string, string> = {};
+        philosophyRes.data.forEach((item: Philosophy) => {
+          philosophyMap[item.philosophy_key] = item.philosophy_value;
+        });
+        setPhilosophies(philosophyMap);
+      }
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const stats = [
     { number: "250+", label: "Proyek Selesai", sub: "Hunian, Ruko & Gedung" },
     { number: "100%", label: "Kualitas Bergaransi", sub: "Material & Finishing Prima" },
@@ -205,7 +252,7 @@ const Index = () => {
                     </div>
                     <div>
                       <h4 className="font-extrabold text-sm text-slate-900">
-                        CV MODERN JAYA BARU
+                        {companyProfile?.company_name || "CV MODERN JAYA BARU"}
                       </h4>
                       <p className="text-xs text-orange-600 font-semibold">
                         General Contractor & Leveransier
@@ -224,7 +271,7 @@ const Index = () => {
                 Dedikasi Penuh Menghadirkan Konstruksi Kokoh & Estetika Cat Sempurna
               </h2>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                <strong>CV Modern Jaya Baru</strong> telah bertumbuh menjadi pilihan utama masyarakat dan korporasi untuk kebutuhan pembangunan gedung, renovasi perumahan, pengecatan arsitektural, dan pasokan material konstruksi terpercaya.
+                <strong>{companyProfile?.company_name || "CV Modern Jaya Baru"}</strong> telah bertumbuh menjadi pilihan utama masyarakat dan korporasi untuk kebutuhan pembangunan gedung, renovasi perumahan, pengecatan arsitektural, dan pasokan material konstruksi terpercaya.
               </p>
 
               <div className="space-y-3 pt-2">
@@ -377,7 +424,7 @@ const Index = () => {
             Siap Mewujudkan Bangunan Kokoh & Pengecatan Elegan?
           </h2>
           <p className="text-orange-100 text-base sm:text-lg max-w-2xl mx-auto font-normal">
-            Hubungi tim CV Modern Jaya Baru sekarang. Kami siap membantu mulai dari perhitungan estimasi biaya (RAB), pemilihan warna cat, hingga pengerjaan tuntas bergaransi.
+            Hubungi tim {companyProfile?.company_name || "CV Modern Jaya Baru"} sekarang. Kami siap membantu mulai dari perhitungan estimasi biaya (RAB), pemilihan warna cat, hingga pengerjaan tuntas bergaransi.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
             <a

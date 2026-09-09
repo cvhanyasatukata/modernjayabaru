@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Building2, Folder, ArrowLeft, Save, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,47 +7,82 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+
+interface Project {
+  id: string;
+  title: string;
+  category: string;
+  location: string;
+  year: string;
+  image: string;
+  description: string;
+}
 
 const AdminProyek = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Sample projects data
-  const [projects, setProjects] = React.useState([
-    {
-      id: 1,
-      title: "Pengecatan & Finishing Fasad Gedung Perkantoran",
-      category: "Pengecatan Eksterior",
-      location: "Kawasan Komersial Pusat",
-      year: "2024",
-      image: "https://images.unsplash.com/photo-1541888946425-d0fbb186156f?w=800&q=80",
-      description: "Pengecatan dinding interior, eksterior tahan cuaca, cat lantai epoxy, motif dekoratif, serta waterproofing berkualitas tinggi.",
-    },
-    {
-      id: 2,
-      title: "Pembangunan Rumah Tinggal Mewah 2 Lantai",
-      category: "General Contractor",
-      location: "Residental Estate",
-      year: "2024",
-      image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
-      description: "Konstruksi menyeluruh untuk rumah tinggal, ruko, perkantoran, dan fasilitas umum dengan struktur kokoh bersertifikasi.",
-    },
-  ]);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const handleSave = () => {
-    toast({
-      title: "Berhasil!",
-      description: "Proyek berhasil disimpan.",
-    });
+  useEffect(() => {
+    fetchProjects();
+  }, []);
+
+  const fetchProjects = async () => {
+    try {
+      const { data } = await supabase.from("projects").select("*").order("created_at");
+      if (data) setProjects(data);
+    } catch (error) {
+      console.error("Error fetching projects:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleDelete = (id: number) => {
-    setProjects(projects.filter((p) => p.id !== id));
-    toast({
-      title: "Dihapus",
-      description: "Proyek berhasil dihapus.",
-    });
+  const handleSave = async () => {
+    try {
+      await supabase.from("projects").upsert(projects);
+      toast({
+        title: "Berhasil!",
+        description: "Proyek berhasil disimpan.",
+      });
+    } catch (error) {
+      console.error("Error saving projects:", error);
+      toast({
+        title: "Error",
+        description: "Gagal menyimpan proyek.",
+        variant: "destructive",
+      });
+    }
   };
+
+  const handleDelete = async (id: string) => {
+    try {
+      await supabase.from("projects").delete().eq("id", id);
+      setProjects(projects.filter((p) => p.id !== id));
+      toast({
+        title: "Dihapus",
+        description: "Proyek berhasil dihapus.",
+      });
+    } catch (error) {
+      console.error("Error deleting project:", error);
+      toast({
+        title: "Error",
+        description: "Gagal menghapus proyek.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-slate-500">Memuat data...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
