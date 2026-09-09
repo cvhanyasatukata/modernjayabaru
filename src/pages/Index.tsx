@@ -155,68 +155,6 @@ const Index = () => {
 
   return (
       <Layout>
-        {/* 0. Company Profile Section - MODEN JAYA BARU */}
-                <section
-                  className="py-20 relative overflow-hidden text-white"
-                  style={{
-                    backgroundImage: `url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80')`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                  }}
-                >
-                  <div className="absolute inset-0 bg-black/60 z-0"></div>
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="text-center max-w-4xl mx-auto">
-                      <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-4">
-                        MODEN JAYA BARU
-                      </h2>
-                      <p className="text-lg text-orange-100 mb-8 max-w-2xl mx-auto">
-                        Modern, Jaya, Baru - Membangun Masa Depan dengan Konstruksi Berkualitas
-                      </p>
-                      
-                      <div className="space-y-4 text-sm text-orange-100 leading-relaxed">
-                        <p>
-                          <strong>Legalitas:</strong> Didirikan berdasarkan Akta No. 19 pada 17 April 2017, diperbarui melalui Akta No. 10 pada 08 Juli 2026. Perusahaan bergerak di bidang kontraktor pelaksana, rekayasa sipil, serta pengadaan.
-                        </p>
-                        <p>
-                          <strong>Pengurus:</strong> Direktur (Afifuddin), Wakil Direktur I (Mansur, S), Wakil Direktur II (Wahyudi El Syanuri), Wakil Direktur III (Rieja Alfath Ramadhan), Komanditer (Bob Rotama).
-                        </p>
-                      </div>
-                      
-                      <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
-                        <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20">
-                          <h3 className="font-bold text-lg mb-3 text-white">Filosofi Nama:</h3>
-                          <div className="space-y-2 text-xs">
-                            <p><strong>Moden:</strong> Modernitas & efisiensi teknologi.</p>
-                            <p><strong>Jaya:</strong> Kejayaan & keberlanjutan usaha.</p>
-                            <p><strong>Baru:</strong> Inovasi & regenerasi.</p>
-                          </div>
-                        </div>
-                        
-                        <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20">
-                          <h3 className="font-bold text-lg mb-3 text-white">Filosofi Penanggalan:</h3>
-                          <div className="space-y-2 text-xs">
-                            <p><strong>17 April 2017:</strong> Semangat kemandirian & keberanian.</p>
-                            <p><strong>08 Juli 2026:</strong> Transformasi struktur manajerial.</p>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      <div className="mt-8 bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                        <h3 className="font-bold text-lg mb-3 text-white">Visi:</h3>
-                        <p className="text-sm mb-4">Menjadi perusahaan konstruksi modern, inovatif, dan berdaya saing unggul.</p>
-                        
-                        <h3 className="font-bold text-lg mb-3 text-white">Misi:</h3>
-                        <ul className="text-xs space-y-2 text-left">
-                          <li>○ Mengintegrasikan teknologi terkini untuk efisiensi proyek.</li>
-                          <li>○ Menghasilkan infrastruktur berkualitas tinggi.</li>
-                          <li>○ Mendorong pertumbuhan organisasi adaptif & dinamis.</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-  
         {/* 1. Hero Section */}
         <Hero />
 
