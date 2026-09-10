@@ -22,14 +22,6 @@ export const Hero = () => {
               <span>KONTRAKTOR UMUM, RENOVASI & PENGECATAN PROFESIONAL</span>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15]">
-              Wujudkan Bangunan Impian & Finishing Berkualitas Bersama{" "}
-              <span className="bg-gradient-to-r from-orange-400 via-amber-400 to-red-400 bg-clip-text text-transparent">
-                CV Modern Jaya Baru
-              </span>
-            </h1>
-
             {/* Description */}
             <p className="text-base sm:text-lg text-gray-200 leading-relaxed font-normal">
               Mitra terpercaya untuk proyek konstruksi sipil, renovasi hunian & komersial, pengecatan premium bergaransi, serta pengadaan material dan leveransier dengan standar pengerjaan presisi dan tepat waktu.
@@ -56,35 +48,6 @@ export const Hero = () => {
             </div>
           </div>
 
-          {/* Right Hero Image Card - Logo & Tagline Overlay */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 backdrop-blur-sm">
-              <div className="bg-gradient-to-br from-orange-600/90 to-amber-600/90 p-8 flex flex-col items-center justify-center text-center h-full min-h-[400px]">
-                <div className="w-24 h-24 mb-6 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm">
-                  <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-amber-400 rounded-xl flex items-center justify-center">
-                    <span className="text-3xl font-black text-white">MJB</span>
-                  </div>
-                </div>
-                <h2 className="text-3xl font-black text-white mb-2">CV Modern Jaya Baru</h2>
-                <p className="text-orange-100 text-sm mb-6">Solusi Konstruksi Terbaik untuk Masa Depan Anda</p>
-                
-                <div className="w-full max-w-xs mx-auto space-y-3">
-                  <div className="flex items-center justify-center gap-2 text-white text-sm">
-                    <span className="w-2 h-2 bg-orange-300 rounded-full"></span>
-                    <span>Konstruksi Berkualitas</span>
-                  </div>
-                  <div className="flex items-center justify-center gap-2 text-white text-sm">
-                    <span className="w-2 h-2 bg-orange-300 rounded-full"></span>
-                    <span>Pengecatan Profesional</span>
-                  </div>
-                  <div className="flex items-center justify-center gap-2 text-white text-sm">
-                    <span className="w-2 h-2 bg-orange-300 rounded-full"></span>
-                    <span>Material & Leveransier</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
