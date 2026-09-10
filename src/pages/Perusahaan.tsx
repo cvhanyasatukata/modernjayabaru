@@ -137,6 +137,22 @@ const Perusahaan = () => {
               </div>
             </div>
 
+            {/* Logo CV Modern Jaya Baru */}
+            <div className="lg:col-span-6 flex justify-center">
+              <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-orange-50 to-amber-50 border-2 border-orange-200 p-8 sm:p-12 shadow-lg w-full max-w-md">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(251,146,60,0.15),transparent_60%)]"></div>
+                <div className="relative flex flex-col items-center justify-center space-y-6 text-center">
+                  <img
+                    src="/logo-cv-modern-jaya-baru.png"
+                    alt="Logo CV Modern Jaya Baru"
+                    className="w-full h-auto max-h-64 object-contain drop-shadow-lg"
+                  />
+                  <p className="text-sm text-slate-600 font-medium">
+                    General Contractor & Leveransier
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
