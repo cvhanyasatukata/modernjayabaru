@@ -4,16 +4,17 @@ import { ArrowRight, PhoneCall } from "lucide-react";
 
 export const Hero = () => {
   return (
-    <section className="relative overflow-hidden py-16 lg:py-24 font-sans">
-      {/* Background Image with Overlay */}
-      <div
-              className="absolute inset-0 bg-contain bg-center bg-no-repeat bg-slate-900"
-              style={{
-                backgroundImage: `url('/hero-bg.png')`,
-              }}
-            ></div>
+    <section className="relative w-full font-sans">
+      {/* Full Image - No Cropping */}
+      <div className="w-full">
+        <img
+          src="/hero-bg.png"
+          alt="CV Modern Jaya Baru - Solusi Konstruksi Terbaik"
+          className="w-full h-auto block"
+        />
+      </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           {/* Left Hero Content */}
           <div className="lg:col-span-7 space-y-6 text-left text-white">
