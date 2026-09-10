@@ -137,19 +137,6 @@ const Perusahaan = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-4">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-                <img
-                  src="https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?w=900&q=80"
-                  alt="Proyek Konstruksi CV Modern Jaya Baru"
-                  className="w-full h-80 sm:h-96 object-cover hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-900/90 via-slate-900/50 to-transparent p-6 text-white">
-                  <span className="text-xs text-orange-400 font-bold uppercase tracking-wider block">Legalitas Resmi</span>
-                  <p className="font-bold text-base sm:text-lg mt-0.5">Surat Izin Usaha Jasa Konstruksi & NIB Terverifikasi</p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
