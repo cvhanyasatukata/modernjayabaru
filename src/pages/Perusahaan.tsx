@@ -91,6 +91,49 @@ const Perusahaan = () => {
     );
   }
 
+  const organization = [
+    {
+      name: "Afifuddin",
+      role: "Direktur",
+      icon: Briefcase,
+      color: "from-orange-600 to-amber-600",
+      border: "border-orange-400",
+      bg: "bg-white/20",
+    },
+    {
+      name: "Mansur, S",
+      role: "Wakil Direktur I",
+      icon: HardHat,
+      color: "from-orange-600 to-amber-600",
+      border: "border-orange-400",
+      bg: "bg-white/20",
+    },
+    {
+      name: "Wahyudi El Syanuri",
+      role: "Wakil Direktur II",
+      icon: FileBadge,
+      color: "from-orange-600 to-amber-600",
+      border: "border-orange-400",
+      bg: "bg-white/20",
+    },
+    {
+      name: "Rieja Alfath Ramadhan",
+      role: "Wakil Direktur III",
+      icon: Trophy,
+      color: "from-orange-600 to-amber-600",
+      border: "border-orange-400",
+      bg: "bg-white/20",
+    },
+    {
+      name: "Bob Rotama",
+      role: "Komanditer",
+      icon: ShieldCheck,
+      color: "from-orange-600 to-amber-600",
+      border: "border-orange-400",
+      bg: "bg-white/20",
+    },
+  ];
+
   return (
     <Layout>
       {/* 1. Hero Section & Profil Perusahaan */}
@@ -120,21 +163,6 @@ const Perusahaan = () => {
               <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
                 Dengan didukung oleh tim arsitek, mandor berpengalaman, dan tenaga kerja bersertifikat, kami menjamin setiap tahapan pekerjaan terencana dengan rapi, efisien dalam anggaran (RAB), dan tepat mutu.
               </p>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
-                <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 text-center">
-                  <div className="text-2xl sm:text-3xl font-black text-orange-600">{companyProfile?.founded_date ? "10+" : "10+"}</div>
-                  <div className="text-xs text-slate-600 font-medium mt-1">Tahun Pengalaman</div>
-                </div>
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-center">
-                  <div className="text-2xl sm:text-3xl font-black text-amber-600">{companyProfile?.founded_date ? "150+" : "150+"}</div>
-                  <div className="text-xs text-slate-600 font-medium mt-1">Proyek Selesai</div>
-                </div>
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center col-span-2 sm:col-span-1">
-                  <div className="text-2xl sm:text-3xl font-black text-slate-800">{companyProfile?.founded_date ? "100%" : "100%"}</div>
-                  <div className="text-xs text-slate-600 font-medium mt-1">Garansi Mutu</div>
-                </div>
-              </div>
             </div>
 
             {/* Logo CV Modern Jaya Baru */}
@@ -289,67 +317,24 @@ const Perusahaan = () => {
 
           {/* Org Chart Visualization */}
           <div className="max-w-4xl mx-auto">
-            {/* Direktur Utama */}
-            <div className="flex justify-center mb-10">
-              <div className="w-72 bg-gradient-to-r from-orange-600 to-amber-600 text-white rounded-2xl p-5 shadow-xl text-center border border-orange-400">
-                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2">
-                  <Briefcase className="w-6 h-6 text-white" />
-                </div>
-                <h4 className="font-bold text-lg">Direktur Utama</h4>
-                <p className="text-xs text-orange-100 uppercase tracking-wider mt-0.5">Pimpinan Eksekutif</p>
-              </div>
-            </div>
-
-            {/* Connecting line */}
-            <div className="w-0.5 h-8 bg-orange-300 mx-auto -mt-6 mb-4"></div>
-
-            {/* Level 2: Project Manager & Finance */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-10">
-              <div className="bg-slate-900 text-white rounded-xl p-5 shadow-md text-center border border-slate-800">
-                <div className="w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-2 text-orange-400">
-                  <HardHat className="w-5 h-5" />
-                </div>
-                <h4 className="font-bold text-base">Project Manager / Teknik</h4>
-                <p className="text-xs text-slate-400 uppercase tracking-wider mt-0.5">Kepala Divisi Operasional</p>
-              </div>
-
-              <div className="bg-slate-900 text-white rounded-xl p-5 shadow-md text-center border border-slate-800">
-                <div className="w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-2 text-orange-400">
-                  <FileBadge className="w-5 h-5" />
-                </div>
-                <h4 className="font-bold text-base">Finance & Administration</h4>
-                <p className="text-xs text-slate-400 uppercase tracking-wider mt-0.5">Keuangan & Legalitas</p>
-              </div>
-            </div>
-
-            {/* Connecting line */}
-            <div className="w-0.5 h-8 bg-orange-300 mx-auto -mt-6 mb-4"></div>
-
-            {/* Level 3: Department Heads */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <div className="bg-white rounded-xl p-5 shadow-md text-center border border-orange-200 hover:border-orange-500 transition-colors">
-                <div className="w-9 h-9 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-2 text-orange-600">
-                  <HardHat className="w-4 h-4" />
-                </div>
-                <h5 className="font-bold text-slate-900 text-sm">Site Manager & Mandor</h5>
-                <p className="text-[11px] text-slate-500 mt-0.5">Pelaksana Lapangan</p>
-              </div>
-
-              <div className="bg-white rounded-xl p-5 shadow-md text-center border border-orange-200 hover:border-orange-500 transition-colors">
-                <div className="w-9 h-9 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-2 text-orange-600">
-                  <Truck className="w-4 h-4" />
-                </div>
-                <h5 className="font-bold text-slate-900 text-sm">Divisi Leveransier & Logistik</h5>
-                <p className="text-[11px] text-slate-500 mt-0.5">Pengadaan & Pengiriman Material</p>
-              </div>
-
-              <div className="bg-white rounded-xl p-5 shadow-md text-center border border-orange-200 hover:border-orange-500 transition-colors">
-                <div className="w-9 h-9 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-2 text-orange-600">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
-                <h5 className="font-bold text-slate-900 text-sm">Quality Control & K3</h5>
-                <p className="text-[11px] text-slate-500 mt-0.5">Pengawasan Mutu & Keselamatan</p>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+              {organization.map((member, index) => {
+                const MemberIcon = member.icon;
+                return (
+                  <div
+                    key={index}
+                    className="bg-white rounded-2xl p-5 shadow-md text-center border border-orange-200 hover:border-orange-500 transition-colors flex flex-col items-center justify-center space-y-3"
+                  >
+                    <div className={`w-12 h-12 rounded-full ${member.bg} border ${member.border} flex items-center justify-center`}>
+                      <MemberIcon className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-sm leading-tight">{member.name}</h4>
+                      <p className="text-xs text-orange-600 font-semibold mt-1">{member.role}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -366,7 +351,7 @@ const Perusahaan = () => {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
-              href="mailto:modernjayabaru@gmail.com"
+              href="mailto:cv.modernjaya@gmail.com"
               className="inline-flex items-center gap-2 bg-white text-orange-600 hover:bg-orange-50 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
             >
               Kirim Surat Penawaran
