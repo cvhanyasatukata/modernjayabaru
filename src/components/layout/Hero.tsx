@@ -7,11 +7,11 @@ export const Hero = () => {
     <section className="relative overflow-hidden py-16 lg:py-24 font-sans">
       {/* Background Image with Overlay */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('/hero-bg.png')`,
-        }}
-      ></div>
+              className="absolute inset-0 bg-contain bg-center bg-no-repeat bg-slate-900"
+              style={{
+                backgroundImage: `url('/hero-bg.png')`,
+              }}
+            ></div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
