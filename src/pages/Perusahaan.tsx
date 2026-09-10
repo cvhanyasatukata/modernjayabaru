@@ -229,19 +229,15 @@ const Perusahaan = () => {
                 <ul className="space-y-3.5 text-slate-300 text-sm sm:text-base">
                   <li className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
-                    <span>Memberikan hasil pekerjaan konstruksi dan pengecatan yang bermutu tinggi sesuai spesifikasi teknis dan harapan klien.</span>
+                    <span>Mengintegrasikan teknologi dan metode konstruksi terkini guna meningkatkan efisiensi serta ketepatan pengerjaan proyek.</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
-                    <span>Menyediakan material dan peralatan bangunan berkualitas dengan rantai pasok leveransier yang cepat dan harga kompetitif.</span>
+                    <span>Menghasilkan infrastruktur berkualitas tinggi melalui manajemen proyek yang profesional dan sistematis.</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
-                    <span>Menerapkan keselamatan dan kesehatan kerja (K3) serta pelestarian lingkungan di setiap proyek.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
-                    <span>Membangun kemitraan yang berkelanjutan dengan klien, sub-kontraktor, dan supplier secara profesional.</span>
+                    <span>Mendorong pertumbuhan organisasi yang adaptif, dinamis, dan memberikan nilai tambah bagi sektor pembangunan daerah maupun nasional.</span>
                   </li>
                 </ul>
               </div>
