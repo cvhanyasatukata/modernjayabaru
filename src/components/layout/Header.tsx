@@ -130,11 +130,11 @@ export const Header = () => {
                   EMAIL KAMI
                 </span>
                 <a
-                  href="mailto:modernjayabaru@gmail.com"
-                  className="text-xs text-gray-600 hover:text-orange-600 transition-colors font-medium"
-                >
-                  modernjayabaru@gmail.com
-                </a>
+                                  href="mailto:cv.modernjaya@gmail.com"
+                                  className="text-xs text-gray-600 hover:text-orange-600 transition-colors font-medium"
+                                >
+                                  cv.modernjaya@gmail.com
+                                </a>
               </div>
             </div>
 
@@ -354,7 +354,7 @@ export const Header = () => {
           <div className="pt-4 mt-4 border-t border-[#1e293b] text-xs text-slate-300 space-y-2">
             <div className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-orange-400" />
-              <span>modernjayabaru@gmail.com</span>
+              <span>cv.modernjaya@gmail.com</span>
             </div>
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-orange-400" />
