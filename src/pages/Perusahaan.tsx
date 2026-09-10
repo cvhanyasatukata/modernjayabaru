@@ -14,6 +14,11 @@ import {
   FileBadge,
   ArrowRight,
   RefreshCw,
+  Star,
+  MessageSquareText,
+  Send,
+  UserRound,
+  MapPin,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -32,38 +37,75 @@ interface Philosophy {
   philosophy_value: string;
 }
 
+interface GoogleReview {
+  id: string;
+  name: string;
+  location: string;
+  rating: number;
+  review_text: string;
+  created_at: string;
+}
+
 const Perusahaan = () => {
   const location = useLocation();
 
   const [companyProfile, setCompanyProfile] = useState<CompanyProfile | null>(null);
-  const [philosophies, setPhilosophies] = useState<Record<string, string>>({});
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const fetchData = async () => {
-    try {
-      const [profileRes, philosophyRes] = await Promise.all([
-        supabase.from("company_profile").select("*").single(),
-        supabase.from("company_philosophy").select("*"),
-      ]);
-
-      if (profileRes.data) setCompanyProfile(profileRes.data);
-      if (philosophyRes.data) {
-        const philosophyMap: Record<string, string> = {};
-        philosophyRes.data.forEach((item: Philosophy) => {
-          philosophyMap[item.philosophy_key] = item.philosophy_value;
+    const [philosophies, setPhilosophies] = useState<Record<string, string>>({});
+    const [googleReviews, setGoogleReviews] = useState<GoogleReview[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [reviewForm, setReviewForm] = useState({ name: "", location: "", rating: 5, review_text: "" });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+  
+    useEffect(() => {
+      fetchData();
+    }, []);
+  
+    const handleReviewSubmit = async (e: React.FormEvent) => {
+      e.preventDefault();
+      setIsSubmitting(true);
+  
+      try {
+        const { error } = await supabase.from("google_reviews").insert({
+          name: reviewForm.name,
+          location: reviewForm.location,
+          rating: reviewForm.rating,
+          review_text: reviewForm.review_text,
         });
-        setPhilosophies(philosophyMap);
+  
+        if (error) throw error;
+  
+        setReviewForm({ name: "", location: "", rating: 5, review_text: "" });
+        await fetchData();
+      } catch (error) {
+        console.error("Error submitting review:", error);
+      } finally {
+        setIsSubmitting(false);
       }
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
+  
+    const fetchData = async () => {
+      try {
+        const [profileRes, philosophyRes, reviewsRes] = await Promise.all([
+          supabase.from("company_profile").select("*").single(),
+          supabase.from("company_philosophy").select("*"),
+          supabase.from("google_reviews").select("*").order("created_at", { ascending: false }).limit(10),
+        ]);
+  
+        if (profileRes.data) setCompanyProfile(profileRes.data);
+        if (philosophyRes.data) {
+          const philosophyMap: Record<string, string> = {};
+          philosophyRes.data.forEach((item: Philosophy) => {
+            philosophyMap[item.philosophy_key] = item.philosophy_value;
+          });
+          setPhilosophies(philosophyMap);
+        }
+        if (reviewsRes.data) setGoogleReviews(reviewsRes.data as GoogleReview[]);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
   useEffect(() => {
     if (location.hash) {
@@ -243,87 +285,194 @@ const Perusahaan = () => {
       </section>
 
       {/* 3. Google Reviews */}
-            <section id="google-reviews" className="py-20 bg-gradient-to-b from-orange-50/50 to-white scroll-mt-20">
-              <div className="max-w-7xl mx-auto px-6">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 2L15.09 8.26L21.5 9.27L16.5 14.47L18.37 20.73L12 17.77L5.63 20.73L7.5 14.47L2.5 9.27L8.91 8.26L12 2Z"></path>
-                    </svg> Google Reviews
-                  </span>
-                  <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
-                    Apa Kata Pelanggan?
-                  </h2>
-                  <p className="text-slate-600 mt-3 text-sm sm:text-base">
-                    Rating 4.9/5 dari Google Maps. Silakan cek halaman Google Maps kami untuk testimoni asli pelanggan kami.
-                  </p>
-                </div>
-      
-                <div className="grid md:grid-cols-2 gap-8 mb-12">
-                  {/* Customer Review Card */}
-                  <div className="bg-white rounded-2xl p-8 border border-orange-100 shadow-lg hover:shadow-xl transition-shadow">
-                    <div className="flex items-start gap-4">
-                      <div className="w-14 h-14 rounded-full overflow-hidden bg-slate-200 flex-shrink-0">
-                        <img src="https://ui-avatars.com/api/name=John+Doe&background=random" alt="Customer" className="w-full h-full object-cover" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between mb-2">
-                          <h4 className="font-bold text-slate-900">John Doe</h4>
-                          <div className="flex items-center gap-1 text-orange-500">
-                            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                              <path d="M12 2L15.09 8.26L21.5 9.27L16.5 14.47L18.37 20.73L12 17.77L5.63 20.73L7.5 14.47L2.5 9.27L8.91 8.26L12 2Z"></path>
-                            </svg>
-                            <span className="text-sm font-semibold">5.0</span>
-                          </div>
-                        </div>
-                        <p className="text-xs text-slate-500 mb-3">Jakarta, 2024</p>
-                        <p className="text-slate-600 text-sm leading-relaxed">
-                          "Layanan renovasi rumah yang sangat profesional! Timnya tepat waktu, hasil kerja berkualitas, dan harga yang kompetitif. Rumah saya terlihat baru kembali!"
+                  <section id="google-reviews" className="py-20 bg-gradient-to-b from-orange-50/50 to-white scroll-mt-20">
+                    <div className="max-w-7xl mx-auto px-6">
+                      <div className="text-center max-w-3xl mx-auto mb-16">
+                        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M12 2L15.09 8.26L21.5 9.27L16.5 14.47L18.37 20.73L12 17.77L5.63 20.73L7.5 14.47L2.5 9.27L8.91 8.26L12 2Z"></path>
+                          </svg> Google Reviews
+                        </span>
+                        <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+                          Apa Kata Pelanggan?
+                        </h2>
+                        <p className="text-slate-600 mt-3 text-sm sm:text-base">
+                          Rating 4.9/5 dari Google Maps. Silakan cek halaman Google Maps kami untuk testimoni asli pelanggan kami.
                         </p>
                       </div>
-                    </div>
-                  </div>
       
-                  {/* Customer Review Card */}
-                  <div className="bg-white rounded-2xl p-8 border border-orange-100 shadow-lg hover:shadow-xl transition-shadow">
-                    <div className="flex items-start gap-4">
-                      <div className="w-14 h-14 rounded-full overflow-hidden bg-slate-200 flex-shrink-0">
-                        <img src="https://ui-avatars.com/api/name=Sarah+Smith&background=random" alt="Customer" className="w-full h-full object-cover" />
+                      <div className="grid md:grid-cols-2 gap-8 mb-12">
+                        {googleReviews.length > 0 ? (
+                          googleReviews.map((review, index) => (
+                            <div key={index} className="bg-white rounded-2xl p-8 border border-orange-100 shadow-lg hover:shadow-xl transition-shadow">
+                              <div className="flex items-start gap-4">
+                                <div className="w-14 h-14 rounded-full overflow-hidden bg-slate-200 flex-shrink-0">
+                                  <img src={`https://ui-avatars.com/api/name=${encodeURIComponent(review.name)}&background=random`} alt={review.name} className="w-full h-full object-cover" />
+                                </div>
+                                <div className="flex-1">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h4 className="font-bold text-slate-900">{review.name}</h4>
+                                    <div className="flex items-center gap-1 text-orange-500">
+                                      <Star className="w-4 h-4" />
+                                      <span className="text-sm font-semibold">{review.rating}.0</span>
+                                    </div>
+                                  </div>
+                                  <p className="text-xs text-slate-500 mb-3">
+                                    {review.location}, {new Date(review.created_at).toLocaleDateString('id-ID', { year: 'numeric' })}
+                                  </p>
+                                  <p className="text-slate-600 text-sm leading-relaxed">
+                                    "{review.review_text}"
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          ))
+                        ) : (
+                          <>
+                            {/* Customer Review Card */}
+                            <div className="bg-white rounded-2xl p-8 border border-orange-100 shadow-lg hover:shadow-xl transition-shadow">
+                              <div className="flex items-start gap-4">
+                                <div className="w-14 h-14 rounded-full overflow-hidden bg-slate-200 flex-shrink-0">
+                                  <img src="https://ui-avatars.com/api/name=John+Doe&background=random" alt="Customer" className="w-full h-full object-cover" />
+                                </div>
+                                <div className="flex-1">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h4 className="font-bold text-slate-900">John Doe</h4>
+                                    <div className="flex items-center gap-1 text-orange-500">
+                                      <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M12 2L15.09 8.26L21.5 9.27L16.5 14.47L18.37 20.73L12 17.77L5.63 20.73L7.5 14.47L2.5 9.27L8.91 8.26L12 2Z"></path>
+                                      </svg>
+                                      <span className="text-sm font-semibold">5.0</span>
+                                    </div>
+                                  </div>
+                                  <p className="text-xs text-slate-500 mb-3">Jakarta, 2024</p>
+                                  <p className="text-slate-600 text-sm leading-relaxed">
+                                    "Layanan renovasi rumah yang sangat profesional! Timnya tepat waktu, hasil kerja berkualitas, dan harga yang kompetitif. Rumah saya terlihat baru kembali!"
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+      
+                            {/* Customer Review Card */}
+                            <div className="bg-white rounded-2xl p-8 border border-orange-100 shadow-lg hover:shadow-xl transition-shadow">
+                              <div className="flex items-start gap-4">
+                                <div className="w-14 h-14 rounded-full overflow-hidden bg-slate-200 flex-shrink-0">
+                                  <img src="https://ui-avatars.com/api/name=Sarah+Smith&background=random" alt="Customer" className="w-full h-full object-cover" />
+                                </div>
+                                <div className="flex-1">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h4 className="font-bold text-slate-900">Sarah Smith</h4>
+                                    <div className="flex items-center gap-1 text-orange-500">
+                                      <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M12 2L15.09 8.26L21.5 9.27L16.5 14.47L18.37 20.73L12 17.77L5.63 20.73L7.5 14.47L2.5 9.27L8.91 8.26L12 2Z"></path>
+                                      </svg>
+                                      <span className="text-sm font-semibold">5.0</span>
+                                    </div>
+                                  </div>
+                                  <p className="text-xs text-slate-500 mb-3">Bandung, 2024</p>
+                                  <p className="text-slate-600 text-sm leading-relaxed">
+                                    "Pengecatan profesional! Hasilnya luar biasa, tukang catnya ramah dan teliti. Sangat merekomendasikan jasa pengecatan mereka!"
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </>
+                        )}
                       </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between mb-2">
-                          <h4 className="font-bold text-slate-900">Sarah Smith</h4>
-                          <div className="flex items-center gap-1 text-orange-500">
-                            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                              <path d="M12 2L15.09 8.26L21.5 9.27L16.5 14.47L18.37 20.73L12 17.77L5.63 20.73L7.5 14.47L2.5 9.27L8.91 8.26L12 2Z"></path>
-                            </svg>
-                            <span className="text-sm font-semibold">5.0</span>
+      
+                      {/* Add New Review Form */}
+                      <div className="max-w-2xl mx-auto bg-white rounded-2xl p-8 border border-orange-100 shadow-lg">
+                        <h3 className="text-2xl font-black text-slate-900 mb-6">Tambahkan Review Anda</h3>
+                        <form onSubmit={handleReviewSubmit} className="space-y-5">
+                          <div className="grid sm:grid-cols-2 gap-5">
+                            <div>
+                              <label htmlFor="review-name" className="block text-sm font-semibold text-slate-700 mb-2">Nama</label>
+                              <div className="relative">
+                                <UserRound className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-orange-400" />
+                                <input
+                                  id="review-name"
+                                  type="text"
+                                  value={reviewForm.name}
+                                  onChange={(e) => setReviewForm({ ...reviewForm, name: e.target.value })}
+                                  placeholder="Masukkan nama Anda"
+                                  className="w-full rounded-xl border border-slate-200 pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
+                                  required
+                                />
+                              </div>
+                            </div>
+                            <div>
+                              <label htmlFor="review-location" className="block text-sm font-semibold text-slate-700 mb-2">Lokasi</label>
+                              <div className="relative">
+                                <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-orange-400" />
+                                <input
+                                  id="review-location"
+                                  type="text"
+                                  value={reviewForm.location}
+                                  onChange={(e) => setReviewForm({ ...reviewForm, location: e.target.value })}
+                                  placeholder="Contoh: Jakarta"
+                                  className="w-full rounded-xl border border-slate-200 pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
+                                  required
+                                />
+                              </div>
+                            </div>
                           </div>
-                        </div>
-                        <p className="text-xs text-slate-500 mb-3">Bandung, 2024</p>
-                        <p className="text-slate-600 text-sm leading-relaxed">
-                          "Pengecatan profesional! Hasilnya luar biasa, tukang catnya ramah dan teliti. Sangat merekomendasikan jasa pengecatan mereka!"
-                        </p>
+      
+                          <div>
+                            <label htmlFor="review-rating" className="block text-sm font-semibold text-slate-700 mb-2">Rating</label>
+                            <select
+                              id="review-rating"
+                              value={reviewForm.rating}
+                              onChange={(e) => setReviewForm({ ...reviewForm, rating: Number(e.target.value) })}
+                              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
+                            >
+                              {[5, 4, 3, 2, 1].map((rating) => (
+                                <option key={rating} value={rating}>{rating} Bintang</option>
+                              ))}
+                            </select>
+                          </div>
+      
+                          <div>
+                            <label htmlFor="review-text" className="block text-sm font-semibold text-slate-700 mb-2">Pesan Review</label>
+                            <div className="relative">
+                              <MessageSquareText className="absolute left-4 top-4 w-4 h-4 text-orange-400" />
+                              <textarea
+                                id="review-text"
+                                value={reviewForm.review_text}
+                                onChange={(e) => setReviewForm({ ...reviewForm, review_text: e.target.value })}
+                                placeholder="Ceritakan pengalaman Anda bekerja sama dengan CV Modern Jaya Baru..."
+                                rows={4}
+                                className="w-full rounded-xl border border-slate-200 pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all resize-none"
+                                required
+                              />
+                            </div>
+                          </div>
+      
+                          <button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide disabled:opacity-60 disabled:cursor-not-allowed"
+                          >
+                            <Send className="w-4 h-4" />
+                            {isSubmitting ? "Mengirim..." : "Kirim Review"}
+                          </button>
+                        </form>
+                      </div>
+      
+                      <div className="text-center">
+                        <a
+                          href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 bg-white text-orange-600 hover:bg-orange-50 border border-orange-300 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
+                        >
+                          Lihat Review Lengkap di Google Maps
+                          <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"></path>
+                          </svg>
+                        </a>
                       </div>
                     </div>
-                  </div>
-                </div>
-      
-                <div className="text-center">
-                  <a
-                    href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white text-orange-600 hover:bg-orange-50 border border-orange-300 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
-                  >
-                    Lihat Review Lengkap di Google Maps
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M7 17L17 7M17 7H7M17 7V17"></path>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </section>
+                  </section>
 
       {/* 4. Struktur Organisasi */}
       <section id="struktur" className="py-20 bg-white scroll-mt-20 border-t border-slate-100">
