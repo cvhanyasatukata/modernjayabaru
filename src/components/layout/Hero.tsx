@@ -6,12 +6,12 @@ export const Hero = () => {
   return (
     <section className="relative overflow-hidden py-16 lg:py-24 font-sans">
       {/* Background Image with Overlay */}
-            <div
-              className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-              style={{
-                backgroundImage: `url('/hero-bg.png')`,
-              }}
-            ></div>
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url('/hero-bg.png')`,
+        }}
+      ></div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
@@ -21,11 +21,6 @@ export const Hero = () => {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/30 border border-orange-400/50 text-white text-xs font-bold tracking-wide shadow-sm backdrop-blur-sm">
               <span>KONTRAKTOR UMUM, RENOVASI & PENGECATAN PROFESIONAL</span>
             </div>
-
-            {/* Description */}
-            <p className="text-base sm:text-lg text-gray-200 leading-relaxed font-normal">
-              Mitra terpercaya untuk proyek konstruksi sipil, renovasi hunian & komersial, pengecatan premium bergaransi, serta pengadaan material dan leveransier dengan standar pengerjaan presisi dan tepat waktu.
-            </p>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-3.5 pt-4">
@@ -47,7 +42,6 @@ export const Hero = () => {
               </a>
             </div>
           </div>
-
         </div>
       </div>
     </section>
