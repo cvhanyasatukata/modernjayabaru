@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
-import { FeatureCard } from "@/components/shared/FeatureCard";
 import {
   Building2,
   Target,
-  Award,
   Users,
   ShieldCheck,
   CheckCircle2,
@@ -16,8 +14,6 @@ import {
   FileBadge,
   ArrowRight,
   RefreshCw,
-  Clock,
-  Truck,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -246,55 +242,88 @@ const Perusahaan = () => {
         </div>
       </section>
 
-      {/* 3. Nilai Perusahaan */}
-      <section id="nilai" className="py-20 bg-gray-50 scroll-mt-20 border-t border-slate-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Award className="w-3.5 h-3.5" /> Budaya & Prinsip Kerja
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
-              Nilai-Nilai Perusahaan
-            </h2>
-            <p className="text-slate-600 mt-3 text-sm sm:text-base">
-              Fondasi kokoh yang mendasari setiap keputusan, komunikasi, dan pelaksanaan pekerjaan kami di lapangan.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <FeatureCard
-              icon={<ShieldCheck className="w-6 h-6 text-orange-600" />}
-              title="Integritas & Kejujuran"
-              description="Kami menjunjung transparansi dalam penggunaan anggaran material, pelaporan progres proyek, dan komitmen kontrak kerja."
-            />
-            <FeatureCard
-              icon={<Trophy className="w-6 h-6 text-orange-600" />}
-              title="Kualitas Tanpa Kompromi"
-              description="Memilih bahan bangunan terbaik dan menerapkan teknik pertukangan yang teruji untuk ketahanan konstruksi jangka panjang."
-            />
-            <FeatureCard
-              icon={<Clock className="w-6 h-6 text-orange-600" />}
-              title="Ketepatan Waktu (On-Time)"
-              description="Manajemen jadwal proyek yang ketat dengan pengawasan harian agar serah terima proyek tepat sesuai target waktu."
-            />
-            <FeatureCard
-              icon={<HardHat className="w-6 h-6 text-orange-600" />}
-              title="Keselamatan Kerja (K3)"
-              description="Memprioritaskan keamanan pekerja dan lingkungan sekitar proyek dengan standar perlindungan keselamatan yang memadai."
-            />
-            <FeatureCard
-              icon={<Users className="w-6 h-6 text-orange-600" />}
-              title="Kolaborasi & Solutif"
-              description="Mendengarkan aspirasi klien, memberikan saran desain yang fungsional dan estetis, serta siap mengatasi tantangan lapangan."
-            />
-            <FeatureCard
-              icon={<FileBadge className="w-6 h-6 text-orange-600" />}
-              title="Garansi & Layanan Purnajual"
-              description="Memberikan garansi pemeliharaan dan perbaikan untuk memastikan ketenangan pikiran klien pasca serah terima."
-            />
-          </div>
-        </div>
-      </section>
+      {/* 3. Google Reviews */}
+            <section id="google-reviews" className="py-20 bg-gradient-to-b from-orange-50/50 to-white scroll-mt-20">
+              <div className="max-w-7xl mx-auto px-6">
+                <div className="text-center max-w-3xl mx-auto mb-16">
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 2L15.09 8.26L21.5 9.27L16.5 14.47L18.37 20.73L12 17.77L5.63 20.73L7.5 14.47L2.5 9.27L8.91 8.26L12 2Z"></path>
+                    </svg> Google Reviews
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+                    Apa Kata Pelanggan?
+                  </h2>
+                  <p className="text-slate-600 mt-3 text-sm sm:text-base">
+                    Rating 4.9/5 dari Google Maps. Silakan cek halaman Google Maps kami untuk testimoni asli pelanggan kami.
+                  </p>
+                </div>
+      
+                <div className="grid md:grid-cols-2 gap-8 mb-12">
+                  {/* Customer Review Card */}
+                  <div className="bg-white rounded-2xl p-8 border border-orange-100 shadow-lg hover:shadow-xl transition-shadow">
+                    <div className="flex items-start gap-4">
+                      <div className="w-14 h-14 rounded-full overflow-hidden bg-slate-200 flex-shrink-0">
+                        <img src="https://ui-avatars.com/api/name=John+Doe&background=random" alt="Customer" className="w-full h-full object-cover" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-bold text-slate-900">John Doe</h4>
+                          <div className="flex items-center gap-1 text-orange-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                              <path d="M12 2L15.09 8.26L21.5 9.27L16.5 14.47L18.37 20.73L12 17.77L5.63 20.73L7.5 14.47L2.5 9.27L8.91 8.26L12 2Z"></path>
+                            </svg>
+                            <span className="text-sm font-semibold">5.0</span>
+                          </div>
+                        </div>
+                        <p className="text-xs text-slate-500 mb-3">Jakarta, 2024</p>
+                        <p className="text-slate-600 text-sm leading-relaxed">
+                          "Layanan renovasi rumah yang sangat profesional! Timnya tepat waktu, hasil kerja berkualitas, dan harga yang kompetitif. Rumah saya terlihat baru kembali!"
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+      
+                  {/* Customer Review Card */}
+                  <div className="bg-white rounded-2xl p-8 border border-orange-100 shadow-lg hover:shadow-xl transition-shadow">
+                    <div className="flex items-start gap-4">
+                      <div className="w-14 h-14 rounded-full overflow-hidden bg-slate-200 flex-shrink-0">
+                        <img src="https://ui-avatars.com/api/name=Sarah+Smith&background=random" alt="Customer" className="w-full h-full object-cover" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-bold text-slate-900">Sarah Smith</h4>
+                          <div className="flex items-center gap-1 text-orange-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                              <path d="M12 2L15.09 8.26L21.5 9.27L16.5 14.47L18.37 20.73L12 17.77L5.63 20.73L7.5 14.47L2.5 9.27L8.91 8.26L12 2Z"></path>
+                            </svg>
+                            <span className="text-sm font-semibold">5.0</span>
+                          </div>
+                        </div>
+                        <p className="text-xs text-slate-500 mb-3">Bandung, 2024</p>
+                        <p className="text-slate-600 text-sm leading-relaxed">
+                          "Pengecatan profesional! Hasilnya luar biasa, tukang catnya ramah dan teliti. Sangat merekomendasikan jasa pengecatan mereka!"
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+      
+                <div className="text-center">
+                  <a
+                    href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-white text-orange-600 hover:bg-orange-50 border border-orange-300 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
+                  >
+                    Lihat Review Lengkap di Google Maps
+                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M7 17L17 7M17 7H7M17 7V17"></path>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </section>
 
       {/* 4. Struktur Organisasi */}
       <section id="struktur" className="py-20 bg-white scroll-mt-20 border-t border-slate-100">
