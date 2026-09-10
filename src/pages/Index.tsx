@@ -158,29 +158,7 @@ const Index = () => {
         {/* 1. Hero Section */}
         <Hero />
 
-      {/* 2. Stats Bar */}
-      <section className="py-12 bg-[#0f172a] text-white border-y border-[#1e293b]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-            {stats.map((stat, idx) => (
-              <div
-                key={idx}
-                className="p-4 rounded-2xl bg-[#1e293b]/60 border border-slate-700/60 hover:border-orange-500/50 transition-all group"
-              >
-                <div className="text-3xl sm:text-4xl font-black text-transparent bg-gradient-to-r from-orange-400 via-amber-400 to-red-400 bg-clip-text mb-1 group-hover:scale-105 transition-transform">
-                  {stat.number}
-                </div>
-                <div className="text-sm font-bold text-white uppercase tracking-wider mb-0.5">
-                  {stat.label}
-                </div>
-                <div className="text-xs text-slate-400">{stat.sub}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Core Services Grid */}
+      {/* 2. Core Services Grid */}
       <section className="py-20 bg-orange-50/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
