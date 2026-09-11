@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Lock,
@@ -6,7 +6,6 @@ import {
   Shield,
   ArrowRight,
   Building2,
-  Mail,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -160,26 +159,22 @@ const AdminLogin = () => {
             </form>
 
             {/* Divider */}
-            <div className="relative my-6">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-slate-200"></div>
-              </div>
-              <div className="relative flex justify-center text-xs">
-                <span className="bg-white px-2 text-slate-400">Informasi Login</span>
-              </div>
-            </div>
-
-            {/* Default Credentials */}
-                        <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
-                          <p className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                            <Mail className="w-3.5 h-3.5 text-slate-500" />
-                            Kredensial Default:
-                          </p>
-                          <p className="text-xs text-slate-500">Username: <span className="font-mono font-bold text-slate-700">cvmodernjayabaru@gmail.com</span></p>
-                          <p className="text-xs text-slate-500">Password: <span className="font-mono font-bold text-slate-700">cvmodernjayabaru@2026</span></p>
+                        <div className="relative my-6">
+                          <div className="absolute inset-0 flex items-center">
+                            <div className="w-full border-t border-slate-200"></div>
+                          </div>
+                          <div className="relative flex justify-center text-xs">
+                            <span className="bg-white px-2 text-slate-400">Informasi Login</span>
+                          </div>
                         </div>
-          </CardContent>
-        </Card>
+            
+                        <div className="p-4 rounded-lg bg-slate-50 border border-slate-200">
+                          <p className="text-xs text-slate-500 text-center">
+                            Hubungi administrator untuk mendapatkan kredensial login.
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
 
         {/* Footer */}
         <div className="text-center mt-6 text-slate-500 text-xs">
