@@ -15,6 +15,7 @@ import {
   Menu,
   X,
   Award,
+  Phone,
   Target,
   Sparkles,
   Network
@@ -82,8 +83,33 @@ export const Header = () => {
   ];
 
   return (
-      <header className="w-full sticky top-0 z-50 shadow-md font-sans">
-        {/* 1. HEADER: Logo & Contact Details */}
+    <header className="w-full sticky top-0 z-50 shadow-md font-sans">
+      {/* 1. TOP TIER: Dark Charcoal / Slate Announcement Bar */}
+      <div className="bg-[#0f172a] text-white py-1.5 px-4 sm:px-6 lg:px-8 border-b border-[#1e293b]">
+        <div className="max-w-7xl mx-auto flex items-center justify-between text-xs">
+          <div className="flex items-center flex-wrap gap-2">
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse"></span>
+            <span className="bg-gradient-to-r from-orange-600 to-amber-500 text-white font-black px-2.5 py-0.5 rounded text-[11px] tracking-wide uppercase shadow-sm">
+              CV MODERN JAYA BARU
+            </span>
+            <span className="text-orange-400 font-bold">|</span>
+            <span className="bg-[#1e293b] border border-orange-500/40 text-orange-200 font-medium px-2 py-0.5 rounded text-[11px] tracking-wide">
+              General Contractor, Renovasi, Pengecatan & Leveransier
+            </span>
+          </div>
+
+          <div className="hidden md:flex items-center gap-4 text-slate-300 text-[11px]">
+            <span className="flex items-center gap-1.5">
+              <Phone className="w-3.5 h-3.5 text-orange-400" />
+              <span className="text-orange-400 font-semibold">Hotline:</span> +62 812-3456-7890
+            </span>
+            <span className="text-slate-600">|</span>
+            <span className="text-amber-300 font-medium">Konstruksi Bangunan • Renovasi • Pengecatan Interior & Eksterior</span>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. MIDDLE TIER: Crisp White Header with Logo & Contact Details */}
       <div className="bg-white py-2 sm:py-3 px-4 sm:px-6 lg:px-8 border-b border-orange-100">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           {/* Official CV Modern Jaya Baru Logo */}
