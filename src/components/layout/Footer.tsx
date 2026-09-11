@@ -131,12 +131,6 @@ export const Footer = () => {
                             +62 812-3456-7890
                           </a>
                         </li>
-                        <li className="flex items-center gap-2.5">
-                          <Lock className="w-4 h-4 text-orange-400 flex-shrink-0" />
-                          <Link to="/admin/login" className="hover:text-orange-400 transition-colors">
-                            Login Admin
-                          </Link>
-                        </li>
                         <li className="flex items-start gap-2.5">
                           <Clock className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
                           <div>
@@ -149,14 +143,19 @@ export const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-10 mt-10 border-t border-[#1e293b] flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
-          <p>© {new Date().getFullYear()} <strong>CV MODERN JAYA BARU</strong>. Hak Cipta Dilindungi Undang-Undang.</p>
-          <div className="flex gap-6">
-            <span className="hover:text-orange-400 cursor-pointer transition-colors">Kebijakan Privasi</span>
-            <span className="hover:text-orange-400 cursor-pointer transition-colors">Syarat & Ketentuan</span>
-            <span className="hover:text-orange-400 cursor-pointer transition-colors">Sertifikasi & K3</span>
-          </div>
-        </div>
+                <div className="pt-10 mt-10 border-t border-[#1e293b] flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                  <div className="flex flex-col md:flex-row items-center justify-between w-full gap-4">
+                    <p>© {new Date().getFullYear()} <strong>CV MODERN JAYA BARU</strong>. Hak Cipta Dilindungi Undang-Undang.</p>
+                    <div className="flex gap-6">
+                      <span className="hover:text-orange-400 cursor-pointer transition-colors">Kebijakan Privasi</span>
+                      <span className="hover:text-orange-400 cursor-pointer transition-colors">Syarat & Ketentuan</span>
+                      <span className="hover:text-orange-400 cursor-pointer transition-colors">Sertifikasi & K3</span>
+                      <Link to="/admin/login" className="hover:text-orange-400 transition-colors flex items-center gap-2">
+                        <Lock className="w-4 h-4 text-orange-400" /> Login Admin
+                      </Link>
+                    </div>
+                  </div>
+                </div>
       </div>
     </footer>
   );
