@@ -12,7 +12,6 @@ import {
   Briefcase,
   Compass,
   FileBadge,
-  ArrowRight,
   RefreshCw,
   Star,
   MessageSquareText,
@@ -479,20 +478,13 @@ const Perusahaan = () => {
             Kami siap menjadi mitra konstruksi dan leveransier terbaik untuk proyek komersial maupun hunian pribadi Anda.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="mailto:cv.modernjaya@gmail.com"
-              className="inline-flex items-center gap-2 bg-white text-orange-600 hover:bg-orange-50 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
-            >
-              Kirim Surat Penawaran
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href="https://wa.me/6281234567890"
-              className="inline-flex items-center gap-2 bg-[#0f172a] hover:bg-black text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide border border-slate-700"
-            >
-              Hubungi WhatsApp
-            </a>
-          </div>
+                      <a
+                        href="https://wa.me/6281234567890"
+                        className="inline-flex items-center gap-2 bg-[#0f172a] hover:bg-black text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide border border-slate-700"
+                      >
+                        Hubungi WhatsApp
+                      </a>
+                    </div>
         </div>
       </section>
     </Layout>

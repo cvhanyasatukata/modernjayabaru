@@ -17,33 +17,6 @@ import {
 export const Footer = () => {
   return (
     <footer className="border-t border-[#1e293b] bg-[#090d16] text-slate-300 font-sans">
-      {/* Top Banner Callout */}
-      <div className="bg-gradient-to-r from-orange-600 via-amber-600 to-red-600 text-white py-8 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <span className="bg-white/20 text-white font-bold text-xs uppercase px-3 py-1 rounded-full inline-block mb-2 backdrop-blur-sm">
-              Konsultasi Proyek & Estimasi Gratis
-            </span>
-            <h3 className="text-2xl md:text-3xl font-black tracking-tight">
-              Ingin Memulai Proyek Konstruksi atau Renovasi?
-            </h3>
-            <p className="text-orange-100 text-sm mt-1">
-              Hubungi tim ahli CV Modern Jaya Baru untuk survei lokasi dan rancangan anggaran biaya (RAB).
-            </p>
-          </div>
-          <a
-            href="https://wa.me/6281234567890"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-white text-orange-600 hover:bg-orange-50 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 text-sm uppercase tracking-wide flex-shrink-0"
-          >
-            <Phone className="w-4 h-4 text-orange-600" />
-            Hubungi Kami Sekarang
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-      </div>
-
       {/* Main Footer Links */}
       <div className="max-w-7xl mx-auto px-6 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
