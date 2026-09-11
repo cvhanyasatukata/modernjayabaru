@@ -20,34 +20,28 @@ const AdminLogin = () => {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  // Auto-fill credentials for testing
-  useEffect(() => {
-    setUsername("admin");
-    setPassword("admin123");
-  }, []);
-
   const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setIsLoading(true);
-
-    // Simple validation
-    if (!username || !password) {
-      setError("Mohon isi semua field");
-      setIsLoading(false);
-      return;
-    }
-
-    // Simulate login check
-    setTimeout(() => {
-      if (username === "admin" && password === "admin123") {
-        navigate("/admin/dashboard");
-      } else {
-        setError("Username atau password salah");
+      e.preventDefault();
+      setError("");
+      setIsLoading(true);
+  
+      // Simple validation
+      if (!username || !password) {
+        setError("Mohon isi semua field");
         setIsLoading(false);
+        return;
       }
-    }, 1000);
-  };
+  
+      // Simulate login check
+      setTimeout(() => {
+        if (username === "cvmodernjayabaru@gmail.com" && password === "cvmodernjayabaru@2026") {
+          navigate("/admin/dashboard");
+        } else {
+          setError("Username atau password salah");
+          setIsLoading(false);
+        }
+      }, 1000);
+    };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
@@ -176,14 +170,14 @@ const AdminLogin = () => {
             </div>
 
             {/* Default Credentials */}
-            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
-              <p className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5 text-slate-500" />
-                Kredensial Default:
-              </p>
-              <p className="text-xs text-slate-500">Username: <span className="font-mono font-bold text-slate-700">admin</span></p>
-              <p className="text-xs text-slate-500">Password: <span className="font-mono font-bold text-slate-700">admin123</span></p>
-            </div>
+                        <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+                          <p className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                            <Mail className="w-3.5 h-3.5 text-slate-500" />
+                            Kredensial Default:
+                          </p>
+                          <p className="text-xs text-slate-500">Username: <span className="font-mono font-bold text-slate-700">cvmodernjayabaru@gmail.com</span></p>
+                          <p className="text-xs text-slate-500">Password: <span className="font-mono font-bold text-slate-700">cvmodernjayabaru@2026</span></p>
+                        </div>
           </CardContent>
         </Card>
 
