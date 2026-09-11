@@ -2,6 +2,20 @@ import { useEffect, useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  Hospital,
+  School,
+  Building2,
+  Home,
+  Wrench,
+  Hammer,
+  Shield,
+  Truck,
+  Paintbrush,
+  Compass,
+  FileText,
+  MapPin,
+} from "lucide-react";
 
 interface Project {
   id: string;
@@ -12,6 +26,27 @@ interface Project {
   image: string;
   description: string;
 }
+
+const getIconForCategory = (category: string) => {
+  switch (category) {
+    case "Kesehatan":
+      return <Hospital className="w-10 h-10 text-orange-500" />;
+    case "Pendidikan":
+      return <School className="w-10 h-10 text-orange-500" />;
+    case "General Contractor":
+      return <Building2 className="w-10 h-10 text-orange-500" />;
+    case "Perumahan":
+      return <Home className="w-10 h-10 text-orange-500" />;
+    case "Pengecatan Eksterior":
+      return <Paintbrush className="w-10 h-10 text-orange-500" />;
+    case "Renovasi":
+      return <Wrench className="w-10 h-10 text-orange-500" />;
+    case "Leveransier":
+      return <Truck className="w-10 h-10 text-orange-500" />;
+    default:
+      return <Compass className="w-10 h-10 text-orange-500" />;
+  }
+};
 
 const Proyek = () => {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -68,8 +103,8 @@ const Proyek = () => {
                   title={project.title}
                   category={project.category}
                   description={project.description}
-                  image={project.image}
                   year={project.year}
+                  icon={getIconForCategory(project.category)}
                 />
               ))
             )}

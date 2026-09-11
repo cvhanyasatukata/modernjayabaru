@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { ReactNode } from "react";
 
 interface ProjectCardProps {
   title: string;
@@ -6,10 +7,11 @@ interface ProjectCardProps {
   description: string;
   image: string;
   year: string;
+  icon: ReactNode;
   className?: string;
 }
 
-export const ProjectCard = ({ title, category, description, image, year, className }: ProjectCardProps) => {
+export const ProjectCard = ({ title, category, description, year, icon, className }: ProjectCardProps) => {
   return (
     <div
       className={cn(
@@ -17,17 +19,9 @@ export const ProjectCard = ({ title, category, description, image, year, classNa
         className
       )}
     >
-      <div className="relative h-56 overflow-hidden">
-        <img
-          src={image}
-          alt={title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-          <div>
-            <span className="text-white text-sm font-medium">{category}</span>
-            <h3 className="text-white text-lg font-semibold">{title}</h3>
-          </div>
+      <div className="relative h-56 overflow-hidden bg-gradient-to-br from-orange-50 to-amber-50 flex items-center justify-center">
+        <div className="w-24 h-24 rounded-2xl bg-white/80 border border-orange-200 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+          {icon}
         </div>
       </div>
       <div className="p-6">
