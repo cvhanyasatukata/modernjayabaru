@@ -5,7 +5,6 @@ import {
   Mail,
   MapPin,
   Clock,
-  Phone,
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
@@ -123,12 +122,6 @@ export const Footer = () => {
                           <Mail className="w-4 h-4 text-orange-400 flex-shrink-0" />
                           <a href="mailto:modernjayabaru@gmail.com" className="hover:text-orange-400 transition-colors">
                             modernjayabaru@gmail.com
-                          </a>
-                        </li>
-                        <li className="flex items-center gap-2.5">
-                          <Phone className="w-4 h-4 text-orange-400 flex-shrink-0" />
-                          <a href="tel:+6281234567890" className="hover:text-orange-400 transition-colors">
-                            +62 812-3456-7890
                           </a>
                         </li>
                         <li className="flex items-start gap-2.5">
