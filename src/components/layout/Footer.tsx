@@ -11,7 +11,8 @@ import {
   CheckCircle2,
   Paintbrush,
   Building,
-  Truck
+  Truck,
+  Lock
 } from "lucide-react";
 
 export const Footer = () => {
@@ -109,36 +110,42 @@ export const Footer = () => {
           </div>
 
           {/* Kontak & Lokasi */}
-          <div>
-            <h4 className="text-white font-bold text-sm tracking-wider uppercase mb-4 border-l-2 border-orange-500 pl-2.5">
-              Kantor & Kontak
-            </h4>
-            <ul className="space-y-3 text-sm text-slate-400">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-orange-400 mt-1 flex-shrink-0" />
-                <span>Jl. Raya Utama No. 88, Kode Pos 23320, Indonesia</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-orange-400 flex-shrink-0" />
-                <a href="mailto:modernjayabaru@gmail.com" className="hover:text-orange-400 transition-colors">
-                  modernjayabaru@gmail.com
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-orange-400 flex-shrink-0" />
-                <a href="tel:+6281234567890" className="hover:text-orange-400 transition-colors">
-                  +62 812-3456-7890
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
-                <div>
-                  <span className="block text-slate-300 font-medium">Jam Operasional:</span>
-                  <span>Senin - Sabtu: 08.00 - 17.30 WIB</span>
-                </div>
-              </li>
-            </ul>
-          </div>
+                    <div>
+                      <h4 className="text-white font-bold text-sm tracking-wider uppercase mb-4 border-l-2 border-orange-500 pl-2.5">
+                        Kantor & Kontak
+                      </h4>
+                      <ul className="space-y-3 text-sm text-slate-400">
+                        <li className="flex items-start gap-2.5">
+                          <MapPin className="w-4 h-4 text-orange-400 mt-1 flex-shrink-0" />
+                          <span>Jl. Raya Utama No. 88, Kode Pos 23320, Indonesia</span>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <Mail className="w-4 h-4 text-orange-400 flex-shrink-0" />
+                          <a href="mailto:modernjayabaru@gmail.com" className="hover:text-orange-400 transition-colors">
+                            modernjayabaru@gmail.com
+                          </a>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <Phone className="w-4 h-4 text-orange-400 flex-shrink-0" />
+                          <a href="tel:+6281234567890" className="hover:text-orange-400 transition-colors">
+                            +62 812-3456-7890
+                          </a>
+                        </li>
+                        <li className="flex items-center gap-2.5">
+                          <Lock className="w-4 h-4 text-orange-400 flex-shrink-0" />
+                          <Link to="/admin/login" className="hover:text-orange-400 transition-colors">
+                            Login Admin
+                          </Link>
+                        </li>
+                        <li className="flex items-start gap-2.5">
+                          <Clock className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
+                          <div>
+                            <span className="block text-slate-300 font-medium">Jam Operasional:</span>
+                            <span>Senin - Sabtu: 08.00 - 17.30 WIB</span>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
         </div>
 
         {/* Bottom Bar */}

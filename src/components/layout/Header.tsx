@@ -14,7 +14,6 @@ import {
   Clock,
   Menu,
   X,
-  ShieldCheck,
   Award,
   Phone,
   Target,
@@ -249,14 +248,6 @@ export const Header = () => {
               );
             })}
 
-            {/* Login Button */}
-            <Link
-              to="/admin/login"
-              className="flex items-center gap-2 px-4 py-2 text-xs font-bold tracking-wider transition-all duration-200 h-full border-b-2 uppercase text-orange-400 hover:text-white hover:bg-orange-600/20"
-            >
-              <ShieldCheck className="w-4 h-4" />
-              <span>Login Admin</span>
-            </Link>
           </nav>
 
           {/* Right Search Input */}
@@ -340,16 +331,6 @@ export const Header = () => {
               </div>
             );
           })}
-
-          {/* Login Button in Mobile Menu */}
-          <Link
-            to="/admin/login"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-xs font-bold uppercase transition text-orange-400 hover:text-white hover:bg-[#1e293b]"
-          >
-            <ShieldCheck className="w-4 h-4" />
-            Login Admin
-          </Link>
 
           <div className="pt-4 mt-4 border-t border-[#1e293b] text-xs text-slate-300 space-y-2">
             <div className="flex items-center gap-2">
