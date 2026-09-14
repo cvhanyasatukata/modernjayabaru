@@ -29,6 +29,25 @@ const Karir = () => {
     fetchJobs();
   }, []);
 
+  // Group jobs by category
+  const groupedJobs = jobs.reduce((acc, job) => {
+    const department = job.department;
+    if (!acc[department]) {
+      acc[department] = [];
+    }
+    acc[department].push(job);
+    return acc;
+  }, {});
+
+  // Define categories and their order
+  const categories = [
+    { name: "Manajemen Proyek", icon: "🏗️", color: "bg-blue-50 text-blue-700" },
+    { name: "Teknis & Engineering", icon: "⚙️", color: "bg-gray-50 text-gray-700" },
+    { name: "Keselamatan & Kualitas", icon: "🛡️", color: "bg-green-50 text-green-700" },
+    { name: "Dukungan Operasional", icon: "🚚", color: "bg-orange-50 text-orange-700" },
+    { name: "Pengembangan Bisnis", icon: "📈", color: "bg-purple-50 text-purple-700" },
+  ];
+
   return (
     <Layout>
       {/* Hero Section */}
@@ -123,17 +142,35 @@ const Karir = () => {
               <p className="text-gray-600">Saat ini tidak ada lowongan pekerjaan yang tersedia.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {jobs.map((job) => (
-                              <JobCard
-                                key={job.id}
-                                title={job.title}
-                                department={job.department}
-                                location={job.location}
-                                type={job.type}
-                                description="Belum tersedia"
-                              />
-                            ))}
+            <div className="space-y-12">
+              {categories.map((category) => {
+                const categoryJobs = groupedJobs[category.name];
+                if (!categoryJobs || categoryJobs.length === 0) return null;
+                
+                return (
+                  <div key={category.name}>
+                    <div className="flex items-center gap-4 mb-8">
+                      <div className={`w-12 h-12 rounded-lg ${category.color} flex items-center justify-center text-xl`}
+                           aria-hidden="true">
+                        {category.icon}
+                      </div>
+                      <h3 className="text-2xl font-bold text-primary">{category.name}</h3>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {categoryJobs.map((job) => (
+                        <JobCard
+                          key={job.id}
+                          title={job.title}
+                          department={job.department}
+                          location={job.location}
+                          type={job.type}
+                          description="Belum tersedia"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
