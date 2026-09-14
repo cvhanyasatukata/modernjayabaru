@@ -125,7 +125,7 @@ export const Footer = () => {
                           <Clock className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
                           <div>
                             <span className="block text-slate-300 font-medium">Jam Operasional:</span>
-                            <span>Senin - Sabtu: 08.00 - 17.30 WIB</span>
+                            <span>Senin - Sabtu: 08.30 - 17.30 WIB</span>
                           </div>
                         </li>
                       </ul>
