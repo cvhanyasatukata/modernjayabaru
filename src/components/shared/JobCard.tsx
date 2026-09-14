@@ -5,10 +5,11 @@ interface JobCardProps {
   department: string;
   location: string;
   type: string;
+  description?: string;
   className?: string;
 }
 
-export const JobCard = ({ title, department, location, type, className }: JobCardProps) => {
+export const JobCard = ({ title, department, location, type, description, className }: JobCardProps) => {
   return (
     <div
       className={cn(
@@ -33,6 +34,9 @@ export const JobCard = ({ title, department, location, type, className }: JobCar
           {location}
         </span>
       </div>
+      {description && (
+        <p className="text-sm text-gray-500 mb-4">{description}</p>
+      )}
       <a href="#" className="inline-flex items-center gap-2 text-primary text-sm font-medium hover:underline">
         Lamar Sekarang
         <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
