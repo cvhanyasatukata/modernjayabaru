@@ -85,51 +85,6 @@ const Karir = () => {
         </div>
       </section>
 
-      {/* Visi & Misi Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-4xl font-bold tracking-tight text-primary mb-6">
-                Visi & Misi Perusahaan
-              </h2>
-              <p className="text-lg text-gray-600 mb-6">
-                CV Modern Jaya Baru berkomitmen untuk memberikan layanan konstruksi
-                berkualitas tinggi dengan standar keselamatan, kesehatan, dan lingkungan
-                yang baik.
-              </p>
-              <ul className="space-y-3 text-gray-600 text-sm">
-                <li className="flex items-start gap-3">
-                  <svg className="w-5 h-5 text-primary flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                  </svg>
-                  <span>Proyek berkualitas dengan standar internasional</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-5 h-5 text-primary flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                  </svg>
-                  <span>Tim profesional dan berpengalaman</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-5 h-5 text-primary flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                  </svg>
-                  <span>Komitmen pada keselamatan dan lingkungan</span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <img
-                src="https://images.unsplash.com/photo-1581091856441-26454e449e4e?w=800&q=80"
-                alt="Construction site"
-                className="w-full h-64 rounded-2xl object-cover shadow-lg"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Benefits Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
