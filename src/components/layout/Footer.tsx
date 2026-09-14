@@ -54,27 +54,27 @@ export const Footer = () => {
               </li>
               <li>
                 <Link to="/perusahaan" className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> Profil Perusahaan
+                  <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> Perusahaan
                 </Link>
               </li>
               <li>
                 <Link to="/proyek" className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> Portofolio Proyek
+                  <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> Proyek
                 </Link>
               </li>
               <li>
                 <Link to="/pelayanan" className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> Layanan & Jasa
+                  <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> Pelayanan
                 </Link>
               </li>
               <li>
                 <Link to="/karir" className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> Karir & Mitra
+                  <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> Karir
                 </Link>
               </li>
               <li>
                 <Link to="/news" className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> Berita & Artikel
+                  <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> News
                 </Link>
               </li>
             </ul>
