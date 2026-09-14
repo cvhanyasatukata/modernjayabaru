@@ -159,7 +159,7 @@ export const Header = () => {
                 <span className="text-[11px] font-bold text-gray-900 tracking-wider uppercase">
                   JAM KERJA
                 </span>
-                <span className="text-xs text-gray-600 font-medium">Senin - Sabtu: 08.00 - 17.30</span>
+                <span className="text-xs text-gray-600 font-medium">Senin - Sabtu: 08.30 - 17.30 WIB</span>
               </div>
             </div>
           </div>
@@ -343,7 +343,7 @@ export const Header = () => {
             </div>
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-orange-400" />
-              <span>Senin - Sabtu: 08.00 - 17.30</span>
+              <span>Senin - Sabtu: 08.30 - 17.30 WIB</span>
             </div>
           </div>
         </div>
