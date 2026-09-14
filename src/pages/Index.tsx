@@ -3,22 +3,17 @@ import { Link } from "react-router-dom";
 import { Hero } from "@/components/layout/Hero";
 import { Layout } from "@/components/layout/Layout";
 import {
-  Paintbrush,
-  Building,
-  Home,
-  Truck,
   ShieldCheck,
-  CheckCircle2,
-  HardHat,
-  ArrowRight,
-  Clock,
-  Sparkles,
-  Phone,
-  Ruler,
-  Layers,
-  Wrench,
-  Award,
-  RefreshCw,
+    CheckCircle2,
+    HardHat,
+    ArrowRight,
+    Clock,
+    Sparkles,
+    Phone,
+    Ruler,
+    Layers,
+    Award,
+    RefreshCw,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -75,36 +70,6 @@ const Index = () => {
     { number: "99%", label: "Kepuasan Klien", sub: "Rekomendasi & Repeat Order" },
   ];
 
-  const mainServices = [
-    {
-      icon: Paintbrush,
-      title: "Pengecatan Modern & Premium",
-      desc: "Pengecatan dinding interior, eksterior tahan cuaca, cat lantai epoxy, motif dekoratif, serta waterproofing berkualitas tinggi.",
-      tag: "Spesialisasi Kami",
-      badgeColor: "bg-orange-100 text-orange-700",
-    },
-    {
-      icon: Building,
-      title: "General Contractor Bangunan",
-      desc: "Konstruksi menyeluruh untuk rumah tinggal, ruko, perkantoran, dan fasilitas umum dengan struktur kokoh bersertifikasi.",
-      tag: "Konstruksi Total",
-      badgeColor: "bg-amber-100 text-amber-700",
-    },
-    {
-      icon: Home,
-      title: "Renovasi Total & Parsial",
-      desc: "Peremajaan bangunan, perbaikan atap bocor, tata ulang denah ruang, upgrade fasad minimalis modern, hingga instalasi MEP.",
-      tag: "Renovasi Cepat",
-      badgeColor: "bg-red-100 text-red-700",
-    },
-    {
-      icon: Truck,
-      title: "Leveransier Material Konstruksi",
-      desc: "Pengadaan dan distribusi material pasir, semen, bata ringan, cat pabrikan, baja ringan, hingga sewa alat pendukung proyek.",
-      tag: "Supplier Terpercaya",
-      badgeColor: "bg-orange-100 text-orange-700",
-    },
-  ];
 
   const featuredProjects = [
     {
@@ -158,58 +123,6 @@ const Index = () => {
         {/* 1. Hero Section */}
         <Hero />
 
-      {/* 2. Core Services Grid */}
-      <section className="py-20 bg-orange-50/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-orange-700 font-bold text-xs uppercase tracking-wider mb-3">
-              <Wrench className="w-3.5 h-3.5" /> Pelayanan Kami
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              Solusi Konstruksi, Pengecatan & Leveransier Menyeluruh
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-3">
-              Dari tahap perancangan denah, pondasi, hingga sentuhan akhir pengecatan dekoratif, kami menangani proyek Anda dengan profesionalisme tertinggi.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {mainServices.map((service, index) => {
-              const ServiceIcon = service.icon;
-              return (
-                <div
-                  key={index}
-                  className="bg-white rounded-2xl p-6 border border-orange-100 shadow-sm hover:shadow-xl hover:border-orange-300 transition-all duration-300 flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 group-hover:bg-orange-500 group-hover:text-white transition-colors">
-                        <ServiceIcon className="w-6 h-6 stroke-[2]" />
-                      </div>
-                      <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider ${service.badgeColor}`}>
-                        {service.tag}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-orange-600 transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
-                      {service.desc}
-                    </p>
-                  </div>
-                  <Link
-                    to="/pelayanan"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700 uppercase tracking-wider pt-2 border-t border-slate-100"
-                  >
-                    <span>Selengkapnya</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
       {/* 4. About CV Modern Jaya Baru Highlight */}
       <section className="py-20 bg-white">
