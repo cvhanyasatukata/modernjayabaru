@@ -13,7 +13,7 @@ interface ServiceCardProps {
 
 export const ServiceCard = ({ icon, title, description, features, price, popular, className }: ServiceCardProps) => {
   return (
-    <div>
+    <>
       {popular && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-xs px-4 py-1 rounded-full">
           Paling Populer
@@ -24,6 +24,6 @@ export const ServiceCard = ({ icon, title, description, features, price, popular
       </div>
       <h3 className="text-xl font-semibold mb-2 text-gray-900">{title}</h3>
       <p className="text-gray-600 text-sm">{description}</p>
-    </div>
+    </>
   );
 };

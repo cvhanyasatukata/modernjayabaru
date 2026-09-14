@@ -75,9 +75,10 @@ const Pelayanan = () => {
                   }
                   title={service.title}
                   description={service.description}
-                  features={[service.tag]}
-                  price={service.price}
+                  features={[]}
+                  price=""
                   popular={service.tag === "Spesialisasi Kami"}
+                  className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-all duration-300"
                 />
               ))
             )}
