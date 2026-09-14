@@ -4,16 +4,17 @@ import { Hero } from "@/components/layout/Hero";
 import { Layout } from "@/components/layout/Layout";
 import {
   ShieldCheck,
-    CheckCircle2,
-    HardHat,
-    ArrowRight,
-    Clock,
-    Sparkles,
-    Phone,
-    Ruler,
-    Layers,
-    Award,
-    RefreshCw,
+  CheckCircle2,
+  HardHat,
+  ArrowRight,
+  Clock,
+  Sparkles,
+  Phone,
+  Ruler,
+  Layers,
+  Award,
+  RefreshCw,
+  Building,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
