@@ -1,22 +1,13 @@
-import { cn } from "@/lib/utils";
-
 interface JobCardProps {
   title: string;
   department: string;
   location: string;
   type: string;
   description?: string;
-  className?: string;
 }
 
-export const JobCard = ({ title, department, location, type, description, className }: JobCardProps) => {
+export const JobCard = ({ title, department, location, type, description }: JobCardProps) => {
   return (
-    <div
-      className={cn(
-        "p-6 rounded-xl border border-gray-200 bg-white shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-300",
-        className
-      )}
-    >
       <div className="flex items-start justify-between mb-4">
         <div>
           <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
@@ -43,6 +34,5 @@ export const JobCard = ({ title, department, location, type, description, classN
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.21L7 14.14 2 9.27l6.91-1.02L12 2z" />
         </svg>
       </a>
-    </div>
   );
 };
