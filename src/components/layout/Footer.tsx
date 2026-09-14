@@ -117,9 +117,9 @@ export const Footer = () => {
                         </li>
                         <li className="flex items-center gap-2.5">
                           <Mail className="w-4 h-4 text-orange-400 flex-shrink-0" />
-                          <a href="mailto:modernjayabaru@gmail.com" className="hover:text-orange-400 transition-colors">
-                            modernjayabaru@gmail.com
-                          </a>
+                          <a href="mailto:cv.modernjaya@gmail.com" className="hover:text-orange-400 transition-colors">
+                                                      cv.modernjaya@gmail.com
+                                                    </a>
                         </li>
                         <li className="flex items-start gap-2.5">
                           <Clock className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
