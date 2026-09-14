@@ -54,57 +54,88 @@ const Perusahaan = () => {
     const [loading, setLoading] = useState(true);
     const [reviewForm, setReviewForm] = useState({ name: "", location: "", rating: 5, review_text: "" });
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [userHasSubmitted, setUserHasSubmitted] = useState(false);
+    const [userEmail, setUserEmail] = useState<string | null>(null);
   
     useEffect(() => {
       fetchData();
     }, []);
   
     const handleReviewSubmit = async (e: React.FormEvent) => {
-      e.preventDefault();
-      setIsSubmitting(true);
-  
-      try {
-        const { error } = await supabase.from("google_reviews").insert({
-          name: reviewForm.name,
-          location: reviewForm.location,
-          rating: reviewForm.rating,
-          review_text: reviewForm.review_text,
-        });
-  
-        if (error) throw error;
-  
-        setReviewForm({ name: "", location: "", rating: 5, review_text: "" });
-        await fetchData();
-      } catch (error) {
-        console.error("Error submitting review:", error);
-      } finally {
-        setIsSubmitting(false);
-      }
-    };
+          e.preventDefault();
+          setIsSubmitting(true);
+      
+          try {
+            // Get current user
+            const { data: { user } } = await supabase.auth.getUser();
+            
+            if (!user) {
+              throw new Error("Anda harus login untuk memberikan review");
+            }
+            
+            // Check if user has already submitted a review
+            const { data: existingReview } = await supabase
+              .from("google_reviews")
+              .select("id")
+              .eq("user_id", user.id)
+              .single();
+              
+            if (existingReview) {
+              throw new Error("Anda sudah memberikan review. Terima kasih atas partisipasinya!");
+            }
+            
+            const { error } = await supabase.from("google_reviews").insert({
+              name: reviewForm.name,
+              location: reviewForm.location,
+              rating: reviewForm.rating,
+              review_text: reviewForm.review_text,
+              user_id: user.id,
+            });
+      
+            if (error) throw error;
+      
+            setReviewForm({ name: "", location: "", rating: 5, review_text: "" });
+            setUserHasSubmitted(true);
+            await fetchData();
+          } catch (error) {
+            console.error("Error submitting review:", error);
+            // Show error to user (could use toast notification)
+            alert(error instanceof Error ? error.message : "Terjadi kesalahan saat mengirim review");
+          } finally {
+            setIsSubmitting(false);
+          }
+        };
   
     const fetchData = async () => {
-      try {
-        const [profileRes, philosophyRes, reviewsRes] = await Promise.all([
-          supabase.from("company_profile").select("*").single(),
-          supabase.from("company_philosophy").select("*"),
-          supabase.from("google_reviews").select("*").order("created_at", { ascending: false }).limit(10),
-        ]);
-  
-        if (profileRes.data) setCompanyProfile(profileRes.data);
-        if (philosophyRes.data) {
-          const philosophyMap: Record<string, string> = {};
-          philosophyRes.data.forEach((item: Philosophy) => {
-            philosophyMap[item.philosophy_key] = item.philosophy_value;
-          });
-          setPhilosophies(philosophyMap);
-        }
-        if (reviewsRes.data) setGoogleReviews(reviewsRes.data as GoogleReview[]);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+          try {
+            const [profileRes, philosophyRes, reviewsRes, { data: { user } }] = await Promise.all([
+              supabase.from("company_profile").select("*").single(),
+              supabase.from("company_philosophy").select("*"),
+              supabase.from("google_reviews").select("*").order("created_at", { ascending: false }).limit(10),
+              supabase.auth.getUser(),
+            ]);
+      
+            if (profileRes.data) setCompanyProfile(profileRes.data);
+            if (philosophyRes.data) {
+              const philosophyMap: Record<string, string> = {};
+              philosophyRes.data.forEach((item: Philosophy) => {
+                philosophyMap[item.philosophy_key] = item.philosophy_value;
+              });
+              setPhilosophies(philosophyMap);
+            }
+            if (reviewsRes.data) setGoogleReviews(reviewsRes.data as GoogleReview[]);
+            
+            // Check if current user has already submitted a review
+            if (user) {
+              const userReview = reviewsRes.data?.find((review: any) => review.user_id === user.id);
+              setUserHasSubmitted(!!userReview);
+            }
+          } catch (error) {
+            console.error("Error fetching data:", error);
+          } finally {
+            setLoading(false);
+          }
+        };
 
   useEffect(() => {
     if (location.hash) {
