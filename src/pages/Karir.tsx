@@ -29,23 +29,43 @@ const Karir = () => {
     fetchJobs();
   }, []);
 
-  // Group jobs by category
-  const groupedJobs = jobs.reduce((acc, job) => {
-    const department = job.department;
-    if (!acc[department]) {
-      acc[department] = [];
+  // Define job categories with proper mapping
+  const jobCategories = [
+    {
+      key: "management",
+      title: "Manajemen & Supervisi",
+      icon: "🏢",
+      color: "bg-blue-50 text-blue-700",
+      jobs: ["Project Manager", "Site Manager", "Supervisor Lapangan"]
+    },
+    {
+      key: "technical",
+      title: "Teknis & Konstruksi",
+      icon: "🔧",
+      color: "bg-gray-50 text-gray-700",
+      jobs: ["Drafter / Juru Gambar", "Teknisi Listrik", "Mekanik Alat Berat", "Operator Alat Berat", "Tukang Batu", "Estimator / Quantity Surveyor"]
+    },
+    {
+      key: "quality",
+      title: "Keselamatan & Kualitas",
+      icon: "🛡️",
+      color: "bg-green-50 text-green-700",
+      jobs: ["HSE Officer", "Quality Control (QC)"]
+    },
+    {
+      key: "support",
+      title: "Dukungan & Administrasi",
+      icon: "📋",
+      color: "bg-orange-50 text-orange-700",
+      jobs: ["Admin Proyek", "Staff Finance", "Staff Logistik", "Driver / Sopir"]
+    },
+    {
+      key: "business",
+      title: "Pengembangan Bisnis",
+      icon: "📈",
+      color: "bg-purple-50 text-purple-700",
+      jobs: ["Marketing & Business Development", "Program Magang", "Security Proyek"]
     }
-    acc[department].push(job);
-    return acc;
-  }, {});
-
-  // Define categories and their order
-  const categories = [
-    { name: "Manajemen Proyek", icon: "🏗️", color: "bg-blue-50 text-blue-700" },
-    { name: "Teknis & Engineering", icon: "⚙️", color: "bg-gray-50 text-gray-700" },
-    { name: "Keselamatan & Kualitas", icon: "🛡️", color: "bg-green-50 text-green-700" },
-    { name: "Dukungan Operasional", icon: "🚚", color: "bg-orange-50 text-orange-700" },
-    { name: "Pengembangan Bisnis", icon: "📈", color: "bg-purple-50 text-purple-700" },
   ];
 
   return (
@@ -188,18 +208,18 @@ const Karir = () => {
             </div>
           ) : (
             <div className="space-y-12">
-              {categories.map((category) => {
-                const categoryJobs = groupedJobs[category.name];
-                if (!categoryJobs || categoryJobs.length === 0) return null;
+              {jobCategories.map((category) => {
+                const categoryJobs = jobs.filter(job => category.jobs.includes(job.title));
+                if (categoryJobs.length === 0) return null;
                 
                 return (
-                  <div key={category.name}>
+                  <div key={category.key}>
                     <div className="flex items-center gap-4 mb-8">
                       <div className={`w-12 h-12 rounded-lg ${category.color} flex items-center justify-center text-xl`}
                            aria-hidden="true">
                         {category.icon}
                       </div>
-                      <h3 className="text-2xl font-bold text-primary">{category.name}</h3>
+                      <h3 className="text-2xl font-bold text-primary">{category.title}</h3>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                       {categoryJobs.map((job) => (
