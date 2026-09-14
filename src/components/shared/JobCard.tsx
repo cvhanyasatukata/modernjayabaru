@@ -3,12 +3,11 @@ import { useState } from "react";
 interface JobCardProps {
   title: string;
   department: string;
-  location: string;
   type: string;
   description?: string;
 }
 
-export const JobCard = ({ title, department, location, type, description }: JobCardProps) => {
+export const JobCard = ({ title, department, type, description }: JobCardProps) => {
   const [showMessage, setShowMessage] = useState(false);
 
   const handleClick = () => {
@@ -25,14 +24,6 @@ export const JobCard = ({ title, department, location, type, description }: JobC
         </div>
         <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium whitespace-nowrap">
           {type}
-        </span>
-      </div>
-      <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
-        <span className="flex items-center gap-1">
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
-          </svg>
-          {location}
         </span>
       </div>
       {description && (
