@@ -88,23 +88,19 @@ export const Footer = () => {
             <ul className="space-y-2.5 text-sm">
               <li className="text-slate-400 flex items-start gap-2">
                 <Building className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
-                <span>Konstruksi Bangunan Baru</span>
-              </li>
-              <li className="text-slate-400 flex items-start gap-2">
-                <Paintbrush className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
-                <span>Pengecatan Interior & Eksterior</span>
+                <span>Kontraktor Gedung</span>
               </li>
               <li className="text-slate-400 flex items-start gap-2">
                 <Building className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
-                <span>Renovasi Rumah & Gedung</span>
+                <span>Rancang & Gedung</span>
               </li>
               <li className="text-slate-400 flex items-start gap-2">
-                <Truck className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
-                <span>Leveransier Material Bangunan</span>
+                <Building className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
+                <span>Pekerjaan Sipil</span>
               </li>
               <li className="text-slate-400 flex items-start gap-2">
-                <ShieldCheck className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
-                <span>Waterproofing & Atap Rumah</span>
+                <Building className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
+                <span>Program Magang</span>
               </li>
             </ul>
           </div>
