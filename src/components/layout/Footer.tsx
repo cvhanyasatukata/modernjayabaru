@@ -142,14 +142,14 @@ export const Footer = () => {
                     <p>© {new Date().getFullYear()} <strong>CV MODERN JAYA BARU</strong>. Hak Cipta Dilindungi Undang-Undang.</p>
                     <div className="flex flex-wrap items-center justify-center gap-6">
                       <a
-                        href="https://instagram.com/modernjayabaru"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Instagram"
-                        className="w-9 h-9 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all duration-300 flex items-center justify-center"
-                      >
-                        <Instagram className="w-5 h-5" />
-                      </a>
+                                              href="https://www.instagram.com/cv.modernjayabaru?stkn=cTg0MWthd2l2cTR6"
+                                              target="_blank"
+                                              rel="noopener noreferrer"
+                                              aria-label="Instagram"
+                                              className="w-9 h-9 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all duration-300 flex items-center justify-center"
+                                            >
+                                              <Instagram className="w-5 h-5" />
+                                            </a>
                       <a
                         href="https://tiktok.com/@modernjayabaru"
                         target="_blank"
