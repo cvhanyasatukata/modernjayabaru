@@ -92,7 +92,7 @@ export const Footer = () => {
               </li>
               <li className="text-slate-400 flex items-start gap-2">
                 <Building className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
-                <span>Rancang & Gedung</span>
+                <span>Rancang & Bangun</span>
               </li>
               <li className="text-slate-400 flex items-start gap-2">
                 <Building className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
