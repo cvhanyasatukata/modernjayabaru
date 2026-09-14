@@ -113,7 +113,7 @@ export const Footer = () => {
                       <ul className="space-y-3 text-sm text-slate-400">
                         <li className="flex items-start gap-2.5">
                           <MapPin className="w-4 h-4 text-orange-400 mt-1 flex-shrink-0" />
-                          <span>Jl. Raya Utama No. 88, Kode Pos 23320, Indonesia</span>
+                          <span>Jl. Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320</span>
                         </li>
                         <li className="flex items-center gap-2.5">
                           <Mail className="w-4 h-4 text-orange-400 flex-shrink-0" />
