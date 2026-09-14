@@ -4,17 +4,16 @@ import { Hero } from "@/components/layout/Hero";
 import { Layout } from "@/components/layout/Layout";
 import {
   ShieldCheck,
-    CheckCircle2,
-    HardHat,
-    ArrowRight,
-    Clock,
-    Sparkles,
-    Phone,
-    Ruler,
-    Award,
-    RefreshCw,
-    Building,
-  } from "lucide-react";
+      CheckCircle2,
+      HardHat,
+      ArrowRight,
+      Clock,
+      Sparkles,
+      Ruler,
+      Award,
+      RefreshCw,
+      Building,
+    } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 interface CompanyProfile {
@@ -230,25 +229,8 @@ const Index = () => {
             Siap Mewujudkan Bangunan Kokoh & Pengecatan Elegan?
           </h2>
           <p className="text-orange-100 text-base sm:text-lg max-w-2xl mx-auto font-normal">
-            Hubungi tim {companyProfile?.company_name || "CV Modern Jaya Baru"} sekarang. Kami siap membantu mulai dari perhitungan estimasi biaya (RAB), pemilihan warna cat, hingga pengerjaan tuntas bergaransi.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
-            <a
-              href="https://wa.me/6281234567890?text=Halo%20CV%20Modern%20Jaya%20Baru,%20saya%20ingin%20konsultasi%20proyek%20konstruksi/pengecatan"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-white text-orange-600 hover:bg-orange-50 font-bold px-8 py-4 rounded-xl shadow-xl text-sm uppercase tracking-wide transition-all transform hover:-translate-y-0.5"
-            >
-              <Phone className="w-5 h-5 text-orange-600" />
-              Chat WhatsApp (+62 812-3456-7890)
-            </a>
-            <Link
-              to="/pelayanan"
-              className="inline-flex items-center justify-center gap-2 border-2 border-white bg-transparent hover:bg-white/10 text-white font-bold px-8 py-4 rounded-xl text-sm uppercase tracking-wide transition-all"
-            >
-              Lihat Rincian Biaya & Paket
-            </Link>
-          </div>
+                      Hubungi tim {companyProfile?.company_name || "CV Modern Jaya Baru"} sekarang. Kami siap membantu mulai dari perhitungan estimasi biaya (RAB), pemilihan warna cat, hingga pengerjaan tuntas bergaransi.
+                    </p>
         </div>
       </section>
     </Layout>
