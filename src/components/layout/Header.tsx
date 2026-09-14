@@ -52,7 +52,7 @@ export const Header = () => {
       dropdownItems: [
         { label: "Profil Perusahaan", href: "/perusahaan#profil", icon: Building2 },
         { label: "Visi & Misi", href: "/perusahaan#visi-misi", icon: Target },
-        { label: "Nilai Perusahaan", href: "/perusahaan#nilai", icon: Award },
+        { label: "Nilai Perusahaan", href: "/perusahaan#google-reviews", icon: Award },
         { label: "Struktur Organisasi", href: "/perusahaan#struktur", icon: Network },
       ],
     },
