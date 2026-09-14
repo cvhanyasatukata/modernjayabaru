@@ -4,18 +4,17 @@ import { Hero } from "@/components/layout/Hero";
 import { Layout } from "@/components/layout/Layout";
 import {
   ShieldCheck,
-  CheckCircle2,
-  HardHat,
-  ArrowRight,
-  Clock,
-  Sparkles,
-  Phone,
-  Ruler,
-  Layers,
-  Award,
-  RefreshCw,
-  Building,
-} from "lucide-react";
+    CheckCircle2,
+    HardHat,
+    ArrowRight,
+    Clock,
+    Sparkles,
+    Phone,
+    Ruler,
+    Award,
+    RefreshCw,
+    Building,
+  } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 interface CompanyProfile {
@@ -72,29 +71,6 @@ const Index = () => {
   ];
 
 
-  const featuredProjects = [
-    {
-      title: "Pengecatan & Finishing Fasad Gedung Perkantoran",
-      category: "Pengecatan Eksterior",
-      location: "Kawasan Komersial Pusat",
-      image: "https://images.unsplash.com/photo-1541888946425-d0fbb186156f?w=800&q=80",
-      year: "2024",
-    },
-    {
-      title: "Pembangunan Rumah Tinggal Mewah 2 Lantai",
-      category: "General Contractor",
-      location: "Residental Estate",
-      image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
-      year: "2024",
-    },
-    {
-      title: "Renovasi & Redesain Fasad Ruko Modern",
-      category: "Renovasi Komersial",
-      location: "Pusat Niaga Bisnis",
-      image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=80",
-      year: "2023",
-    },
-  ];
 
   const advantages = [
     {
@@ -245,68 +221,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* 6. Featured Projects Showcase */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-orange-700 font-bold text-xs uppercase tracking-wider mb-2">
-                <Layers className="w-3.5 h-3.5" /> Portofolio Pekerjaan
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-                Proyek Unggulan Terbaru
-              </h2>
-            </div>
-            <Link
-              to="/proyek"
-              className="inline-flex items-center gap-2 text-sm font-bold text-orange-600 hover:text-orange-700 uppercase tracking-wider"
-            >
-              <span>Lihat Semua Proyek</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {featuredProjects.map((proj, idx) => (
-              <div
-                key={idx}
-                className="group rounded-2xl overflow-hidden border border-orange-100 bg-white shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
-              >
-                <div className="relative h-60 overflow-hidden">
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-4 left-4 bg-orange-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wide">
-                    {proj.category}
-                  </div>
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
-                      <span>{proj.location}</span>
-                      <span className="font-semibold text-orange-600">{proj.year}</span>
-                    </div>
-                    <h3 className="font-bold text-base text-slate-900 group-hover:text-orange-600 transition-colors">
-                      {proj.title}
-                    </h3>
-                  </div>
-                  <Link
-                    to="/proyek"
-                    className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-orange-600 uppercase tracking-wider"
-                  >
-                    <span>Detail Proyek</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Consultation & Contact Banner */}
       <section className="py-20 bg-gradient-to-r from-orange-600 via-amber-600 to-red-600 text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <span className="bg-white/20 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider backdrop-blur-sm">
