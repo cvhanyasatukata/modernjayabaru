@@ -2,9 +2,19 @@ import { Layout } from "@/components/layout/Layout";
 import { JobCard } from "@/components/shared/JobCard";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
+import { Briefcase, Loader2 } from "lucide-react";
+
+interface Job {
+  id: string;
+  title: string;
+  department: string;
+  location: string;
+  type: string;
+  created_at: string;
+}
 
 const Karir = () => {
-  const [jobs, setJobs] = useState([]);
+  const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -17,7 +27,7 @@ const Karir = () => {
           .order("created_at", { ascending: false });
 
         if (error) throw error;
-        setJobs(data);
+        setJobs(data || []);
       } catch (err) {
         setError(err instanceof Error ? err.message : "An error occurred");
         console.error("Error fetching jobs:", err);
@@ -29,44 +39,51 @@ const Karir = () => {
     fetchJobs();
   }, []);
 
-  // Define job categories with proper mapping
-  const jobCategories = [
-    {
-      key: "management",
-      title: "Manajemen & Supervisi",
-      icon: "🏢",
-      color: "bg-blue-50 text-blue-700",
-      jobs: ["Project Manager", "Site Manager", "Supervisor Lapangan"]
-    },
-    {
-      key: "technical",
-      title: "Teknis & Konstruksi",
-      icon: "🔧",
-      color: "bg-gray-50 text-gray-700",
-      jobs: ["Drafter / Juru Gambar", "Teknisi Listrik", "Mekanik Alat Berat", "Operator Alat Berat", "Tukang Batu", "Estimator / Quantity Surveyor"]
-    },
-    {
-      key: "quality",
-      title: "Keselamatan & Kualitas",
-      icon: "🛡️",
-      color: "bg-green-50 text-green-700",
-      jobs: ["HSE Officer", "Quality Control (QC)"]
-    },
-    {
-      key: "support",
-      title: "Dukungan & Administrasi",
-      icon: "📋",
-      color: "bg-orange-50 text-orange-700",
-      jobs: ["Admin Proyek", "Staff Finance", "Staff Logistik", "Driver / Sopir"]
-    },
-    {
-      key: "business",
-      title: "Pengembangan Bisnis",
-      icon: "📈",
-      color: "bg-purple-50 text-purple-700",
-      jobs: ["Marketing & Business Development", "Program Magang", "Security Proyek"]
-    }
-  ];
+  // Group jobs by department dynamically
+  const groupedJobs = jobs.reduce<Record<string, Job[]>>((acc, job) => {
+    const dept = job.department || "Lainnya";
+    if (!acc[dept]) acc[dept] = [];
+    acc[dept].push(job);
+    return acc;
+  }, {});
+
+  const departmentLabels: Record<string, string> = {
+    Manajemen: "Manajemen & Supervisi",
+    "Manajemen Proyek": "Manajemen Proyek",
+    Teknik: "Teknis & Konstruksi",
+    Keuangan: "Keuangan & Administrasi",
+    Keselamatan: "Keselamatan & Kualitas",
+    "Jaminan Mutu": "Keselamatan & Kualitas",
+    Administrasi: "Dukungan & Administrasi",
+    Pemasaran: "Pengembangan Bisnis",
+    Logistik: "Dukungan & Administrasi",
+    Operasional: "Operasional & Teknis",
+    Konstruksi: "Konstruksi & Teknis",
+    Supervisi: "Manajemen & Supervisi",
+    Maintenance: "Maintenance & Operasional",
+    Pendidikan: "Pendidikan & Magang",
+    Keamanan: "Keamanan & Keselamatan",
+    Transportasi: "Transportasi & Logistik",
+  };
+
+  const departmentIcons: Record<string, string> = {
+    Manajemen: "🏢",
+    "Manajemen Proyek": "🏗️",
+    Teknik: "🔧",
+    Keuangan: "💰",
+    Keselamatan: "🛡️",
+    "Jaminan Mutu": "✅",
+    Administrasi: "📋",
+    Pemasaran: "📈",
+    Logistik: "🚛",
+    Operasional: "⚙️",
+    Konstruksi: "🏗️",
+    Supervisi: "👔",
+    Maintenance: "🔧",
+    Pendidikan: "🎓",
+    Keamanan: "🔒",
+    Transportasi: "🚗",
+  };
 
   return (
     <Layout>
@@ -78,8 +95,8 @@ const Karir = () => {
               Karir di CV Modern Jaya Baru
             </h1>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Bergabunglah dengan tim kami yang profesional dan berpengalaman dalam
-              bidang konstruksi dan proyek bangunan.
+              Bergabunglah dengan tim kami yang profesional dan berpengalaman
+              dalam bidang konstruksi dan proyek bangunan.
             </p>
           </div>
         </div>
@@ -93,8 +110,8 @@ const Karir = () => {
               Manfaat Bergabung
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Kami menawarkan lingkungan kerja yang profesional dengan peluang
-              pengembangan karier yang baik.
+              Kami menawarkan lingkungan kerja yang profesional dengan
+              peluang pengembangan karier yang baik.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -143,14 +160,13 @@ const Karir = () => {
               Lowongan Pekerjaan
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Temukan posisi yang sesuai dengan keahlian dan minat Anda di
-              CV Modern Jaya Baru.
+              Temukan posisi yang sesuai dengan keahlian dan minat Anda di CV Modern Jaya Baru.
             </p>
           </div>
 
           {loading ? (
             <div className="text-center py-12">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+              <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto mb-4" />
               <p className="text-gray-600">Memuat data lowongan...</p>
             </div>
           ) : error ? (
@@ -163,28 +179,30 @@ const Karir = () => {
             </div>
           ) : (
             <div className="space-y-12">
-              {jobCategories.map((category) => {
-                const categoryJobs = jobs.filter(job => category.jobs.includes(job.title));
-                if (categoryJobs.length === 0) return null;
-                
+              {Object.entries(groupedJobs).map(([dept, deptJobs]) => {
+                const label = departmentLabels[dept] || dept;
+                const icon = departmentIcons[dept] || "💼";
+
                 return (
-                  <div key={category.key}>
+                  <div key={dept}>
                     <div className="flex items-center gap-4 mb-8">
-                      <div className={`w-12 h-12 rounded-lg ${category.color} flex items-center justify-center text-xl`}
-                           aria-hidden="true">
-                        {category.icon}
+                      <div className={`w-12 h-12 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center text-xl`}>
+                        {icon}
                       </div>
-                      <h3 className="text-2xl font-bold text-primary">{category.title}</h3>
+                      <h3 className="text-2xl font-bold text-primary">{label}</h3>
+                      <span className="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                        {deptJobs.length} lowongan
+                      </span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {categoryJobs.map((job) => (
+                      {deptJobs.map((job) => (
                         <JobCard
                           key={job.id}
                           title={job.title}
                           department={job.department}
                           location={job.location}
                           type={job.type}
-                          description="Belum tersedia"
+                          description="Klik untuk detail lowongan"
                         />
                       ))}
                     </div>
