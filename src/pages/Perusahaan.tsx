@@ -450,8 +450,11 @@ const Perusahaan = () => {
                       {isSubmitting ? "Mengirim..." : "Kirim Review"}
                     </button>
                   </form>
+                  </>
+                  )}
                 </div>
-      
+                )}
+     
                 <div className="text-center">
                   <a
                     href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
