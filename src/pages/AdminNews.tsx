@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Newspaper, ArrowLeft, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,34 +7,128 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+
+interface NewsItem {
+  id: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  category: string;
+}
+
+interface NewNewsForm {
+  title: string;
+  excerpt: string;
+  date: string;
+  category: string;
+}
 
 const AdminNews = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const [news, setNews] = React.useState([
-    {
-      id: 1,
-      title: "Corporia Raih Penghargaan Inovasi Digital 2024",
-      excerpt: "Kami bangga menerima penghargaan Inovasi Digital Terbaik dari Asosiasi Teknologi Indonesia",
-      date: "15 Januari 2024",
-      category: "Penghargaan",
-    },
-    {
-      id: 2,
-      title: "Peluncuran Platform AI Kami untuk Otomatisasi Bisnis",
-      excerpt: "Platform baru kami membantu perusahaan meningkatkan efisiensi hingga 40% dengan teknologi AI",
-      date: "3 Januari 2024",
-      category: "Produk",
-    },
-  ]);
+  const [news, setNews] = useState<NewsItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [newNews, setNewNews] = useState<NewNewsForm>({
+    title: "",
+    excerpt: "",
+    date: "",
+    category: "",
+  });
 
-  const handleSave = () => {
-    toast({
-      title: "Berhasil!",
-      description: "Berita telah disimpan.",
-    });
+  useEffect(() => {
+    fetchNews();
+  }, []);
+
+  const fetchNews = async () => {
+    try {
+      const { data, error } = await supabase.from("news").select("*").order("created_at", { ascending: false });
+      if (error) throw error;
+      if (data) setNews(data);
+    } catch (error) {
+      console.error("Error fetching news:", error);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  const handleSave = async () => {
+    try {
+      await supabase.from("news").upsert(news);
+      toast({
+        title: "Berhasil!",
+        description: "Berita berhasil disimpan dan tersinkronisasi dengan panel publik.",
+      });
+    } catch (error) {
+      console.error("Error saving news:", error);
+      toast({
+        title: "Error",
+        description: "Gagal menyimpan berita.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleAddNews = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("news")
+        .insert(newNews)
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      if (data) {
+        setNews([data as NewsItem, ...news]);
+        setNewNews({
+          title: "",
+          excerpt: "",
+          date: "",
+          category: "",
+        });
+        toast({
+          title: "Berhasil!",
+          description: "Berita baru berhasil ditambahkan dan tersinkronisasi dengan panel publik.",
+        });
+      }
+    } catch (error) {
+      console.error("Error adding news:", error);
+      toast({
+        title: "Error",
+        description: "Gagal menambahkan berita.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    try {
+      const { error } = await supabase.from("news").delete().eq("id", id);
+      if (error) throw error;
+      setNews(news.filter((n) => n.id !== id));
+      toast({
+        title: "Dihapus",
+        description: "Berita berhasil dihapus dari panel publik.",
+      });
+    } catch (error) {
+      console.error("Error deleting news:", error);
+      toast({
+        title: "Error",
+        description: "Gagal menghapus berita.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-slate-500">Memuat data...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -69,9 +163,17 @@ const AdminNews = () => {
                       <h4 className="font-bold text-slate-900">{item.title}</h4>
                       <p className="text-xs text-orange-500">{item.category}</p>
                     </div>
-                    <span className="text-xs font-bold text-orange-600 bg-orange-100 px-2 py-1 rounded">
-                      {item.date}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold text-orange-600 bg-orange-100 px-2 py-1 rounded">
+                        {item.date}
+                      </span>
+                      <button
+                        onClick={() => handleDelete(item.id)}
+                        className="text-orange-500 hover:text-orange-600 text-sm"
+                      >
+                        Hapus
+                      </button>
+                    </div>
                   </div>
                   <p className="text-sm text-slate-500 line-clamp-2">
                     {item.excerpt}
@@ -85,27 +187,45 @@ const AdminNews = () => {
         <Card className="bg-white rounded-2xl shadow-sm border border-border">
           <CardHeader>
             <CardTitle className="font-black text-slate-900">Tambah Berita</CardTitle>
+            <CardDescription>Data akan langsung tersinkronisasi ke panel publik setelah disimpan</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Judul Berita</Label>
-                <Input placeholder="Contoh: Corporateia Raih Penghargaan" />
+                <Input
+                  value={newNews.title}
+                  onChange={(e) => setNewNews({ ...newNews, title: e.target.value })}
+                  placeholder="Contoh: Corporateia Raih Penghargaan"
+                />
               </div>
               <div className="space-y-2">
                 <Label>Kategori</Label>
-                <Input placeholder="Contoh: Penghargaan" />
+                <Input
+                  value={newNews.category}
+                  onChange={(e) => setNewNews({ ...newNews, category: e.target.value })}
+                  placeholder="Contoh: Penghargaan"
+                />
               </div>
             </div>
-            <div>
+            <div className="space-y-2">
               <Label>Ekstrak</Label>
-              <Textarea placeholder="Ringkasan berita..." rows={3} />
+              <Textarea
+                value={newNews.excerpt}
+                onChange={(e) => setNewNews({ ...newNews, excerpt: e.target.value })}
+                placeholder="Ringkasan berita..."
+                rows={3}
+              />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label>Tanggal</Label>
-              <Input placeholder="Contoh: 15 Januari 2024" />
+              <Input
+                value={newNews.date}
+                onChange={(e) => setNewNews({ ...newNews, date: e.target.value })}
+                placeholder="Contoh: 15 Januari 2024"
+              />
             </div>
-            <Button type="submit" className="w-full bg-orange-500 hover:bg-orange-600">
+            <Button onClick={handleAddNews} className="w-full bg-orange-500 hover:bg-orange-600">
               <Save className="w-4 h-4 mr-2" />
               Tambah Berita
             </Button>

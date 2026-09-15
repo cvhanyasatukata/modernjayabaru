@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Building2, Folder, ArrowLeft, Save, XCircle } from "lucide-react";
+import { Building2, ArrowLeft, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,12 +19,29 @@ interface Project {
   description: string;
 }
 
+interface NewProjectForm {
+  title: string;
+  category: string;
+  location: string;
+  year: string;
+  image: string;
+  description: string;
+}
+
 const AdminProyek = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
+  const [newProject, setNewProject] = useState<NewProjectForm>({
+    title: "",
+    category: "",
+    location: "",
+    year: "",
+    image: "",
+    description: "",
+  });
 
   useEffect(() => {
     fetchProjects();
@@ -32,7 +49,8 @@ const AdminProyek = () => {
 
   const fetchProjects = async () => {
     try {
-      const { data } = await supabase.from("projects").select("*").order("created_at");
+      const { data, error } = await supabase.from("projects").select("*").order("created_at");
+      if (error) throw error;
       if (data) setProjects(data);
     } catch (error) {
       console.error("Error fetching projects:", error);
@@ -46,7 +64,7 @@ const AdminProyek = () => {
       await supabase.from("projects").upsert(projects);
       toast({
         title: "Berhasil!",
-        description: "Proyek berhasil disimpan.",
+        description: "Proyek berhasil disimpan dan tersinkronisasi dengan panel publik.",
       });
     } catch (error) {
       console.error("Error saving projects:", error);
@@ -58,13 +76,52 @@ const AdminProyek = () => {
     }
   };
 
+  const handleAddProject = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("projects")
+        .insert({
+          ...newProject,
+          image: newProject.image || "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80",
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      if (data) {
+        setProjects([...projects, data as Project]);
+        setNewProject({
+          title: "",
+          category: "",
+          location: "",
+          year: "",
+          image: "",
+          description: "",
+        });
+        toast({
+          title: "Berhasil!",
+          description: "Proyek baru berhasil ditambahkan dan tersinkronisasi dengan panel publik.",
+        });
+      }
+    } catch (error) {
+      console.error("Error adding project:", error);
+      toast({
+        title: "Error",
+        description: "Gagal menambahkan proyek.",
+        variant: "destructive",
+      });
+    }
+  };
+
   const handleDelete = async (id: string) => {
     try {
-      await supabase.from("projects").delete().eq("id", id);
+      const { error } = await supabase.from("projects").delete().eq("id", id);
+      if (error) throw error;
       setProjects(projects.filter((p) => p.id !== id));
       toast({
         title: "Dihapus",
-        description: "Proyek berhasil dihapus.",
+        description: "Proyek berhasil dihapus dari panel publik.",
       });
     } catch (error) {
       console.error("Error deleting project:", error);
@@ -143,33 +200,63 @@ const AdminProyek = () => {
         <Card className="bg-white rounded-2xl shadow-sm border border-border">
           <CardHeader>
             <CardTitle className="font-black text-slate-900">Tambah Proyek Baru</CardTitle>
+            <CardDescription>Data akan langsung tersinkronisasi ke panel publik setelah disimpan</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Title Proyek</Label>
-                <Input placeholder="Contoh: Pengecatan Gedung Perkantoran" />
+                <Input
+                  value={newProject.title}
+                  onChange={(e) => setNewProject({ ...newProject, title: e.target.value })}
+                  placeholder="Contoh: Pengecatan Gedung Perkantoran"
+                />
               </div>
               <div className="space-y-2">
                 <Label>Category</Label>
-                <Input placeholder="Pengecatan Eksterior / General Contractor" />
+                <Input
+                  value={newProject.category}
+                  onChange={(e) => setNewProject({ ...newProject, category: e.target.value })}
+                  placeholder="Pengecatan Eksterior / General Contractor"
+                />
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Location</Label>
-                <Input placeholder="Kawasan Komersial Pusat" />
+                <Input
+                  value={newProject.location}
+                  onChange={(e) => setNewProject({ ...newProject, location: e.target.value })}
+                  placeholder="Kawasan Komersial Pusat"
+                />
               </div>
               <div className="space-y-2">
                 <Label>Tahun</Label>
-                <Input placeholder="2024" />
+                <Input
+                  value={newProject.year}
+                  onChange={(e) => setNewProject({ ...newProject, year: e.target.value })}
+                  placeholder="2024"
+                />
               </div>
             </div>
-            <div>
-              <Label>Description</Label>
-              <Textarea placeholder="Deskripsi proyek..." rows={3} />
+            <div className="space-y-2">
+              <Label>URL Gambar</Label>
+              <Input
+                value={newProject.image}
+                onChange={(e) => setNewProject({ ...newProject, image: e.target.value })}
+                placeholder="https://example.com/image.jpg"
+              />
             </div>
-            <Button type="submit" className="w-full bg-orange-500 hover:bg-orange-600">
+            <div className="space-y-2">
+              <Label>Description</Label>
+              <Textarea
+                value={newProject.description}
+                onChange={(e) => setNewProject({ ...newProject, description: e.target.value })}
+                placeholder="Deskripsi proyek..."
+                rows={3}
+              />
+            </div>
+            <Button onClick={handleAddProject} className="w-full bg-orange-500 hover:bg-orange-600">
               <Save className="w-4 h-4 mr-2" />
               Tambah Proyek
             </Button>
