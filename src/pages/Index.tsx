@@ -225,18 +225,15 @@ const Index = () => {
       </section>
 
       <section className="py-20 bg-gradient-to-r from-orange-600 via-amber-600 to-red-600 text-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <span className="bg-white/20 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider backdrop-blur-sm">
-            Survei Lokasi & Konsultasi Gratis
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            Siap Mewujudkan Bangunan Kokoh & Pengecatan Elegan?
-          </h2>
-          <p className="text-orange-100 text-base sm:text-lg max-w-2xl mx-auto font-normal">
-                      Hubungi tim {companyProfile?.company_name || "CV Modern Jaya Baru"} sekarang. Kami siap membantu mulai dari perhitungan estimasi biaya (RAB), pemilihan warna cat, hingga pengerjaan tuntas bergaransi.
-                    </p>
-        </div>
-      </section>
+              <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+                <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+                  Siap Mewujudkan Bangunan Kokoh & Pengecatan Elegan?
+                </h2>
+                <p className="text-orange-100 text-base sm:text-lg max-w-2xl mx-auto font-normal">
+                  Hubungi tim {companyProfile?.company_name || "CV Modern Jaya Baru"} sekarang. Kami siap membantu mulai dari perhitungan estimasi biaya (RAB), pemilihan warna cat, hingga pengerjaan tuntas bergaransi.
+                </p>
+              </div>
+            </section>
       
             {/* 6. Google Maps - Office Location */}
             <section id="lokasi" className="py-20 bg-white scroll-mt-20">
