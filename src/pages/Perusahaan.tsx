@@ -41,6 +41,7 @@ interface GoogleReview {
   location: string;
   rating: number;
   review_text: string;
+  image_url: string | null;
   created_at: string;
 }
 
@@ -51,16 +52,25 @@ const Perusahaan = () => {
     const [philosophies, setPhilosophies] = useState<Record<string, string>>({});
     const [googleReviews, setGoogleReviews] = useState<GoogleReview[]>([]);
     const [loading, setLoading] = useState(true);
-    const [reviewForm, setReviewForm] = useState({ name: "", location: "", rating: 5, review_text: "" });
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [userHasSubmitted, setUserHasSubmitted] = useState(false);
-    const [userEmail, setUserEmail] = useState<string | null>(null);
+    const [reviewForm, setReviewForm] = useState({ name: "", location: "", rating: 5, review_text: "", image: null as File | null });
+      const [isSubmitting, setIsSubmitting] = useState(false);
+      const [userHasSubmitted, setUserHasSubmitted] = useState(false);
+      const [userEmail, setUserEmail] = useState<string | null>(null);
+      const [imagePreview, setImagePreview] = useState<string | null>(null);
   
     useEffect(() => {
       fetchData();
     }, []);
   
-    const handleReviewSubmit = async (e: React.FormEvent) => {
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+          const file = e.target.files?.[0];
+          if (file) {
+            setReviewForm({ ...reviewForm, image: file });
+            setImagePreview(URL.createObjectURL(file));
+          }
+        };
+    
+        const handleReviewSubmit = async (e: React.FormEvent) => {
           e.preventDefault();
           setIsSubmitting(true);
       
@@ -83,22 +93,43 @@ const Perusahaan = () => {
               throw new Error("Anda sudah memberikan review. Terima kasih atas partisipasinya!");
             }
             
+            let imageUrl: string | null = null;
+            
+            // Upload image if provided
+            if (reviewForm.image) {
+              const fileExt = reviewForm.image.name.split('.').pop();
+              const filePath = `${user.id}-${Date.now()}.${fileExt}`;
+              
+              const { data: uploadData, error: uploadError } = await supabase.storage
+                .from('review-images')
+                .upload(filePath, reviewForm.image, {
+                  cacheControl: '3600',
+                  upsert: false,
+                });
+              
+              if (uploadError) throw uploadError;
+              
+              const { data: { publicUrl } } = supabase.storage.from('review-images').getPublicUrl(filePath);
+              imageUrl = publicUrl;
+            }
+            
             const { error } = await supabase.from("google_reviews").insert({
               name: reviewForm.name,
               location: reviewForm.location,
               rating: reviewForm.rating,
               review_text: reviewForm.review_text,
+              image_url: imageUrl,
               user_id: user.id,
             });
       
             if (error) throw error;
       
-            setReviewForm({ name: "", location: "", rating: 5, review_text: "" });
+            setReviewForm({ name: "", location: "", rating: 5, review_text: "", image: null });
+            setImagePreview(null);
             setUserHasSubmitted(true);
             await fetchData();
           } catch (error) {
             console.error("Error submitting review:", error);
-            // Show error to user (could use toast notification)
             alert(error instanceof Error ? error.message : "Terjadi kesalahan saat mengirim review");
           } finally {
             setIsSubmitting(false);
@@ -392,29 +423,47 @@ const Perusahaan = () => {
                     </div>
       
                     <div>
-                      <label htmlFor="review-text" className="block text-sm font-semibold text-slate-700 mb-2">Pesan Review</label>
-                      <div className="relative">
-                        <MessageSquareText className="absolute left-4 top-4 w-4 h-4 text-orange-400" />
-                        <textarea
-                          id="review-text"
-                          value={reviewForm.review_text}
-                          onChange={(e) => setReviewForm({ ...reviewForm, review_text: e.target.value })}
-                          placeholder="Ceritakan pengalaman Anda bekerja sama dengan CV Modern Jaya Baru..."
-                          rows={4}
-                          className="w-full rounded-xl border border-slate-200 pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all resize-none"
-                          required
-                        />
-                      </div>
-                    </div>
-      
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                      <Send className="w-4 h-4" />
-                      {isSubmitting ? "Mengirim..." : "Kirim Review"}
-                    </button>
+                                          <label htmlFor="review-text" className="block text-sm font-semibold text-slate-700 mb-2">Pesan Review</label>
+                                          <div className="relative">
+                                            <MessageSquareText className="absolute left-4 top-4 w-4 h-4 text-orange-400" />
+                                            <textarea
+                                              id="review-text"
+                                              value={reviewForm.review_text}
+                                              onChange={(e) => setReviewForm({ ...reviewForm, review_text: e.target.value })}
+                                              placeholder="Ceritakan pengalaman Anda bekerja sama dengan CV Modern Jaya Baru..."
+                                              rows={4}
+                                              className="w-full rounded-xl border border-slate-200 pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all resize-none"
+                                              required
+                                            />
+                                          </div>
+                                        </div>
+                    
+                                        <div>
+                                          <label className="block text-sm font-semibold text-slate-700 mb-2">Foto (Opsional)</label>
+                                          <div className="relative">
+                                            <input
+                                              id="review-image"
+                                              type="file"
+                                              accept="image/*"
+                                              onChange={handleImageChange}
+                                              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
+                                            />
+                                          </div>
+                                          {imagePreview && (
+                                            <div className="mt-3 flex justify-center">
+                                              <img src={imagePreview} alt="Preview" className="w-32 h-32 object-cover rounded-xl border border-orange-200" />
+                                            </div>
+                                          )}
+                                        </div>
+                    
+                                        <button
+                                          type="submit"
+                                          disabled={isSubmitting}
+                                          className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide disabled:opacity-60 disabled:cursor-not-allowed"
+                                        >
+                                          <Send className="w-4 h-4" />
+                                          {isSubmitting ? "Mengirim..." : "Kirim Review"}
+                                        </button>
                   </form>
                   </>
                   )}
