@@ -178,61 +178,68 @@ const Perusahaan = () => {
     }
   }, [location]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-orange-500 mx-auto mb-4" />
-          <p className="text-slate-600">Memuat data dari Supabase...</p>
+  // Fetch organization from Supabase
+    const [organization, setOrganization] = useState<
+      Array<{
+        name: string;
+        role: string;
+        icon: React.ComponentType<{ className?: string }>;
+        color: string;
+        border: string;
+        bg: string;
+      }>
+    >([]);
+  
+    useEffect(() => {
+      const fetchOrganization = async () => {
+        try {
+          const { data, error } = await supabase
+            .from("company_executives")
+            .select("*")
+            .order("sort_order", { ascending: true });
+  
+          if (error) throw error;
+  
+          const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+            Direktur: Briefcase,
+            "Wakil Direktur I": HardHat,
+            "Wakil Direktur II": FileBadge,
+            "Wakil Direktur III": Trophy,
+            Komanditer: ShieldCheck,
+          };
+  
+          if (data) {
+            setOrganization(
+              data.map((exec: any) => ({
+                name: exec.name,
+                role: exec.role,
+                icon: iconMap[exec.role] || Compass,
+                color: "from-orange-600 to-amber-600",
+                border: "border-orange-400",
+                bg: "bg-white/20",
+              }))
+            );
+          }
+        } catch (error) {
+          console.error("Error fetching organization:", error);
+        }
+      };
+  
+      fetchOrganization();
+    }, []);
+  
+    if (loading) {
+      return (
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+          <div className="text-center">
+            <RefreshCw className="w-8 h-8 animate-spin text-orange-500 mx-auto mb-4" />
+            <p className="text-slate-600">Memuat data dari Supabase...</p>
+          </div>
         </div>
-      </div>
-    );
-  }
-
-  const organization = [
-    {
-      name: "Afifuddin",
-      role: "Direktur",
-      icon: Briefcase,
-      color: "from-orange-600 to-amber-600",
-      border: "border-orange-400",
-      bg: "bg-white/20",
-    },
-    {
-      name: "Mansur, S",
-      role: "Wakil Direktur I",
-      icon: HardHat,
-      color: "from-orange-600 to-amber-600",
-      border: "border-orange-400",
-      bg: "bg-white/20",
-    },
-    {
-      name: "Wahyudi El Syanuri",
-      role: "Wakil Direktur II",
-      icon: FileBadge,
-      color: "from-orange-600 to-amber-600",
-      border: "border-orange-400",
-      bg: "bg-white/20",
-    },
-    {
-      name: "Rieja Alfath Ramadhan",
-      role: "Wakil Direktur III",
-      icon: Trophy,
-      color: "from-orange-600 to-amber-600",
-      border: "border-orange-400",
-      bg: "bg-white/20",
-    },
-    {
-      name: "Bob Rotama",
-      role: "Komanditer",
-      icon: ShieldCheck,
-      color: "from-orange-600 to-amber-600",
-      border: "border-orange-400",
-      bg: "bg-white/20",
-    },
-  ];
-
-  return (
+      );
+    }
+  
+    return (
     <Layout>
       {/* 1. Hero Section & Profil Perusahaan */}
       <section id="profil" className="relative py-20 bg-gradient-to-b from-orange-50/70 via-white to-white border-b border-orange-100/60">
