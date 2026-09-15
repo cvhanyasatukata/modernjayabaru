@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, PhoneCall } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const Hero = () => {
   return (
@@ -30,15 +30,6 @@ export const Hero = () => {
                 <span>Lihat Layanan Kami</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <a
-                href="https://wa.me/6281234567890?text=Halo%20CV%20Modern%20Jaya%20Baru,%20saya%20ingin%20konsultasi%20proyek"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl border-2 border-orange-500 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-bold px-6 py-3.5 text-sm uppercase tracking-wider transition-all"
-              >
-                <PhoneCall className="w-4 h-4" />
-                <span>Konsultasi & RAB Gratis</span>
-              </a>
             </div>
           </div>
         </div>

@@ -119,7 +119,7 @@ const Index = () => {
                 <div className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-lg border border-orange-200">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white flex items-center justify-center font-black text-xl">
-                      HK
+                      MJB
                     </div>
                     <div>
                       <h4 className="font-extrabold text-sm text-slate-900">
