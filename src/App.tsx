@@ -18,6 +18,7 @@ import AdminPelayanan from "./pages/AdminPelayanan";
 import AdminKarir from "./pages/AdminKarir";
 import AdminNews from "./pages/AdminNews";
 import AdminPublicLogin from "./pages/AdminPublicLogin";
+import AdminReviews from "./pages/AdminReviews";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +43,7 @@ const App = () => (
           <Route path="/admin/karir" element={<AdminKarir />} />
           <Route path="/admin/news" element={<AdminNews />} />
           <Route path="/admin/public-login" element={<AdminPublicLogin />} />
+                    <Route path="/admin/reviews" element={<AdminReviews />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
