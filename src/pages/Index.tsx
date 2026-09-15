@@ -16,6 +16,7 @@ import {
       MapPin,
       Navigation,
       LocateFixed,
+      Mail,
     } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -310,16 +311,16 @@ const Index = () => {
                   {/* Google Maps Embed */}
                   <div className="lg:col-span-3 rounded-2xl overflow-hidden border border-orange-200 shadow-lg h-96">
                     <iframe
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.0!2d95.3!3d5.55!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMzMnMDguMCJTIDk1wrAxJzE4LjAiVw!5e0!3m2!1sid!2sid!4v1"
-                      width="100%"
-                      height="100%"
-                      style={{ border: 0 }}
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      className="w-full h-full"
-                      title="Lokasi Kantor CV Modern Jaya Baru"
-                    />
+                                          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.06875821888!2d95.319042!3d5.550012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMzMnMDguMCJTIDk1wrAxJzE0LjAiVw!5e0!3m2!1sid!2sid!4v1726300800000!5m2!1sid!2sid"
+                                          width="100%"
+                                          height="100%"
+                                          style={{ border: 0 }}
+                                          allowFullScreen
+                                          loading="lazy"
+                                          referrerPolicy="no-referrer-when-downgrade"
+                                          className="w-full h-full"
+                                          title="Lokasi Kantor CV Modern Jaya Baru"
+                                        />
                   </div>
                 </div>
               </div>
