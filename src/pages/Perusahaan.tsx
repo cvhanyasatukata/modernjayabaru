@@ -450,7 +450,10 @@ const Perusahaan = () => {
                       {isSubmitting ? "Mengirim..." : "Kirim Review"}
                     </button>
                   </form>
+                    </div>
+                  )}
                 </div>
+      )}
       
                 <div className="text-center">
                   <a
