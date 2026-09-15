@@ -13,7 +13,6 @@ import {
   Compass,
   FileBadge,
   RefreshCw,
-  Star,
   MessageSquareText,
   Send,
   UserRound,
@@ -331,39 +330,6 @@ const Perusahaan = () => {
                   </p>
                 </div>
       
-                <div className="grid md:grid-cols-2 gap-8 mb-12">
-                  {googleReviews.length > 0 ? (
-                    googleReviews.map((review, index) => (
-                      <div key={index} className="bg-white rounded-2xl p-8 border border-orange-100 shadow-lg hover:shadow-xl transition-shadow">
-                        <div className="flex items-start gap-4">
-                          <div className="w-14 h-14 rounded-full overflow-hidden bg-slate-200 flex-shrink-0">
-                            <img src={`https://ui-avatars.com/api/name=${encodeURIComponent(review.name)}&background=random`} alt={review.name} className="w-full h-full object-cover" />
-                          </div>
-                          <div className="flex-1">
-                            <div className="flex items-center justify-between mb-2">
-                              <h4 className="font-bold text-slate-900">{review.name}</h4>
-                              <div className="flex items-center gap-0.5 text-orange-500">
-                                {Array.from({ length: 5 }).map((_, i) => (
-                                  <Star key={i} className={`w-4 h-4 ${i < review.rating ? "fill-current" : "text-slate-300"}`} />
-                                ))}
-                              </div>
-                            </div>
-                            <p className="text-xs text-slate-500 mb-3">
-                              {review.location}, {new Date(review.created_at).toLocaleDateString('id-ID', { year: 'numeric' })}
-                            </p>
-                            <p className="text-slate-600 text-sm leading-relaxed">
-                              "{review.review_text}"
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    ))
-                  ) : (
-                    <div className="col-span-2 text-center py-12">
-                      <p className="text-slate-500 text-sm">Belum ada review. Jadilah yang pertama memberikan review!</p>
-                    </div>
-                  )}
-                </div>
       
                 {/* Add New Review Form - Only show when there are existing reviews */}
                                 {googleReviews.length > 0 && (
