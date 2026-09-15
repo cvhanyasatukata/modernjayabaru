@@ -97,15 +97,6 @@ export const Header = () => {
               General Contractor, Renovasi, Pengecatan & Leveransier
             </span>
           </div>
-
-          <div className="hidden md:flex items-center gap-4 text-slate-300 text-[11px]">
-            <span className="flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-orange-400" />
-              <span className="text-orange-400 font-semibold">Hotline:</span> +62 812-3456-7890
-            </span>
-            <span className="text-slate-600">|</span>
-            <span className="text-amber-300 font-medium">Konstruksi Bangunan • Renovasi • Pengecatan Interior & Eksterior</span>
-          </div>
         </div>
       </div>
 
