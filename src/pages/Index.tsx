@@ -13,6 +13,9 @@ import {
       Award,
       RefreshCw,
       Building,
+      MapPin,
+      Navigation,
+      LocateFixed,
     } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -233,8 +236,96 @@ const Index = () => {
                     </p>
         </div>
       </section>
-    </Layout>
-  );
-};
-
-export default Index;
+      
+            {/* 6. Google Maps - Office Location */}
+            <section id="lokasi" className="py-20 bg-white scroll-mt-20">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center max-w-3xl mx-auto mb-12">
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+                    <MapPin className="w-4 h-4" /> Lokasi Kantor
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+                    Kunjungi Kantor Kami
+                  </h2>
+                  <p className="text-slate-600 mt-3 text-sm sm:text-base">
+                    Jl. Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320
+                  </p>
+                </div>
+      
+                <div className="grid lg:grid-cols-5 gap-8">
+                  {/* Map Info */}
+                  <div className="lg:col-span-2 space-y-6">
+                    <div className="bg-orange-50 rounded-2xl p-6 border border-orange-200">
+                      <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <MapPin className="w-5 h-5 text-orange-600" /> Alamat Kantor
+                      </h3>
+                      <p className="text-slate-600 text-sm leading-relaxed">
+                        Jl. Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320
+                      </p>
+                    </div>
+      
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 text-sm text-slate-600">
+                        <Clock className="w-4 h-4 text-orange-500 flex-shrink-0" />
+                        <span>Senin - Sabtu: 08.30 - 17.30 WIB</span>
+                      </div>
+                      <div className="flex items-center gap-3 text-sm text-slate-600">
+                        <Mail className="w-4 h-4 text-orange-500 flex-shrink-0" />
+                        <span>cv.modernjaya@gmail.com</span>
+                      </div>
+                    </div>
+      
+                    <button
+                      onClick={() => {
+                        if (navigator.geolocation) {
+                          navigator.geolocation.getCurrentPosition(
+                            (position) => {
+                              const { latitude, longitude } = position.coords;
+                              window.open(
+                                `https://www.google.com/maps/dir/?api=1&destination=Jl.+Kampus+UNIDA+Nomor+16,+Gampong+Lamteumen+Timur,+Kecamatan+Jaya+Baru,+Kota+Banda+Aceh,+Aceh+23320&origin=${latitude},${longitude}`,
+                                '_blank'
+                              );
+                            },
+                            () => {
+                              window.open(
+                                'https://www.google.com/maps/place/Jl.+Kampus+UNIDA+Nomor+16,+Gampong+Lamteumen+Timur,+Kecamatan+Jaya+Baru,+Kota+Banda+Aceh,+Aceh+23320',
+                                '_blank'
+                              );
+                            }
+                          );
+                        } else {
+                          window.open(
+                            'https://www.google.com/maps/place/Jl.+Kampus+UNIDA+Nomor+16,+Gampong+Lamteumen+Timur,+Kecamatan+Jaya+Baru,+Kota+Banda+Aceh,+Aceh+23320',
+                            '_blank'
+                          );
+                        }
+                      }}
+                      className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
+                    >
+                      <Navigation className="w-4 h-4" />
+                      Navigasi ke Kantor
+                    </button>
+                  </div>
+      
+                  {/* Google Maps Embed */}
+                  <div className="lg:col-span-3 rounded-2xl overflow-hidden border border-orange-200 shadow-lg h-96">
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.0!2d95.3!3d5.55!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMzMnMDguMCJTIDk1wrAxJzE4LjAiVw!5e0!3m2!1sid!2sid!4v1"
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="w-full h-full"
+                      title="Lokasi Kantor CV Modern Jaya Baru"
+                    />
+                  </div>
+                </div>
+              </div>
+            </section>
+          </Layout>
+        );
+      };
+      
+      export default Index;
