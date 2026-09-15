@@ -365,10 +365,19 @@ const Perusahaan = () => {
                   )}
                 </div>
       
-                {/* Add New Review Form */}
-                <div className="max-w-2xl mx-auto bg-white rounded-2xl p-8 border border-orange-100 shadow-lg">
-                  <h3 className="text-2xl font-black text-slate-900 mb-6">Tambahkan Review Anda</h3>
-                  <form onSubmit={handleReviewSubmit} className="space-y-5">
+                {/* Add New Review Form - Only show when there are existing reviews */}
+                                {googleReviews.length > 0 && (
+                                <div className="max-w-2xl mx-auto bg-white rounded-2xl p-8 border border-orange-100 shadow-lg">
+                                  {userHasSubmitted ? (
+                                    <div className="text-center py-12">
+                                      <CheckCircle2 className="w-10 h-10 text-orange-500 mb-4" />
+                                      <p className="text-slate-600 text-lg font-medium">Terima kasih! Anda sudah memberikan review.</p>
+                                      <p className="text-slate-500 text-sm mt-2">Review Anda akan segera ditampilkan setelah diverifikasi.</p>
+                                    </div>
+                                  ) : (
+                                    <>
+                                  <h3 className="text-2xl font-black text-slate-900 mb-6">Tambahkan Review Anda</h3>
+                                  <form onSubmit={handleReviewSubmit} className="space-y-5">
                     <div className="grid sm:grid-cols-2 gap-5">
                       <div>
                         <label htmlFor="review-name" className="block text-sm font-semibold text-slate-700 mb-2">Nama</label>
