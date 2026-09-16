@@ -20,7 +20,6 @@ import AdminKarir from "./pages/AdminKarir";
 import AdminNews from "./pages/AdminNews";
 import AdminPajak from "./pages/AdminPajak";
 import AdminPublicLogin from "./pages/AdminPublicLogin";
-import AdminReviews from "./pages/AdminReviews";
 
 const queryClient = new QueryClient();
 
@@ -47,8 +46,7 @@ const App = () => (
           <Route path="/admin/news" element={<AdminNews />} />
           <Route path="/admin/pajak" element={<AdminPajak />} />
           <Route path="/admin/public-login" element={<AdminPublicLogin />} />
-                    <Route path="/admin/reviews" element={<AdminReviews />} />
-          <Route path="*" element={<NotFound />} />
+                    <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
