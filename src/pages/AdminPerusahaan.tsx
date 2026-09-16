@@ -9,12 +9,8 @@ import {
   Trash2,
   Loader2,
   Target,
-  Award,
-  Sparkles,
   ShieldCheck,
   CheckCircle2,
-  MessageSquareText,
-  Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,21 +39,6 @@ interface Executive {
   sort_order: number;
 }
 
-interface PhilosophyItem {
-  id?: string;
-  philosophy_key: string;
-  philosophy_value: string;
-}
-
-interface GoogleReview {
-  id: string;
-  name: string;
-  location: string;
-  rating: number;
-  review_text: string;
-  image_url: string | null;
-  created_at: string;
-}
 
 const AdminPerusahaan = () => {
   const navigate = useNavigate();
@@ -73,17 +54,8 @@ const AdminPerusahaan = () => {
   const [visi, setVisi] = useState("");
   const [misi, setMisi] = useState("");
 
-  // Philosophy / Nilai Perusahaan state
-  const [philosophies, setPhilosophies] = useState<PhilosophyItem[]>([]);
-
   // Executives state
   const [executives, setExecutives] = useState<Executive[]>([]);
-
-  // Google Reviews state
-  const [reviews, setReviews] = useState<GoogleReview[]>([]);
-  const [reviewForm, setReviewForm] = useState({ name: "", location: "", rating: 5, review_text: "" });
-  const [reviewLoading, setReviewLoading] = useState(true);
-  const [reviewSaving, setReviewSaving] = useState(false);
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -122,45 +94,7 @@ const AdminPerusahaan = () => {
         setMisi(profileData.misi || "");
       }
 
-      // 2. Fetch philosophies / nilai perusahaan
-      const { data: philData, error: philError } = await supabase
-        .from("company_philosophy")
-        .select("*")
-        .order("created_at", { ascending: true });
-
-      if (philData && philData.length > 0) {
-        setPhilosophies(philData);
-      } else {
-        // Default initial items if empty
-        setPhilosophies([
-          {
-            philosophy_key: "Moden",
-            philosophy_value: "Mengadaptasi konsep modernitas (modernity), keterbaruan metode, dan efisiensi teknologi kerja.",
-          },
-          {
-            philosophy_key: "Jaya",
-            philosophy_value: "Melambangkan kejayaan, keberhasilan, keberlanjutan usaha, dan kemakmuran bersama bagi seluruh mitra maupun pekerja.",
-          },
-          {
-            philosophy_key: "Baru",
-            philosophy_value: "Menyimbolkan semangat regenerasi, keterbukaan terhadap inovasi, kesegaran ide, dan kesiapan bertransformasi mengikuti tuntutan zaman.",
-          },
-          {
-            philosophy_key: "Integritas & Kejujuran",
-            philosophy_value: "Menjaga transparansi anggaran (RAB), kejelasan spesifikasi material, dan akuntabilitas dalam setiap tahapan kerja.",
-          },
-          {
-            philosophy_key: "Kualitas & Presisi",
-            philosophy_value: "Mengutamakan mutu pengerjaan konstruksi dan finishing terbaik yang kokoh, estetis, dan tahan lama.",
-          },
-          {
-            philosophy_key: "Ketepatan Waktu",
-            philosophy_value: "Disiplin jadwal pengadaan material dan pelaksanaan proyek sesuai timeline kontrak yang disepakati.",
-          },
-        ]);
-      }
-
-      // 3. Fetch executives
+      // 2. Fetch executives
       const { data: execData, error: execError } = await supabase
         .from("company_executives")
         .select("*")
@@ -169,15 +103,6 @@ const AdminPerusahaan = () => {
       if (execData) {
         setExecutives(execData);
       }
-
-      // 4. Fetch Google Reviews
-      const { data: reviewData, error: reviewError } = await supabase
-        .from("google_reviews")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (reviewError) throw reviewError;
-      setReviews(reviewData || []);
     } catch (error) {
       console.error("Error fetching data:", error);
       toast({
@@ -187,7 +112,6 @@ const AdminPerusahaan = () => {
       });
     } finally {
       setLoading(false);
-      setReviewLoading(false);
     }
   };
 
@@ -211,23 +135,7 @@ const AdminPerusahaan = () => {
 
       if (profileError) throw profileError;
 
-      // 2. Save philosophy / Nilai Perusahaan
-      // Clear and re-insert or upsert philosophies
-      await supabase.from("company_philosophy").delete().neq("id", "00000000-0000-0000-0000-000000000000");
-
-      if (philosophies.length > 0) {
-        const { error: philError } = await supabase.from("company_philosophy").insert(
-          philosophies
-            .filter((p) => p.philosophy_key.trim() !== "")
-            .map((p) => ({
-              philosophy_key: p.philosophy_key.trim(),
-              philosophy_value: p.philosophy_value.trim(),
-            }))
-        );
-        if (philError) throw philError;
-      }
-
-      // 3. Save executives
+      // 2. Save executives
       await supabase.from("company_executives").delete().neq("id", "00000000-0000-0000-0000-000000000000");
 
       if (executives.length > 0) {
@@ -245,7 +153,7 @@ const AdminPerusahaan = () => {
 
       toast({
         title: "Berhasil!",
-        description: "Data perusahaan (Profil, Visi & Misi, Nilai Perusahaan, dan Struktur) berhasil disimpan dan tersinkronisasi!",
+        description: "Data perusahaan (Profil, Visi & Misi, dan Struktur) berhasil disimpan dan tersinkronisasi!",
       });
     } catch (error) {
       console.error("Error saving data:", error);
@@ -258,28 +166,8 @@ const AdminPerusahaan = () => {
       setSaving(false);
     }
   };
-
-  // Philosophy handlers
-  const updatePhilosophy = (index: number, field: keyof PhilosophyItem, value: string) => {
-    const updated = [...philosophies];
-    updated[index] = { ...updated[index], [field]: value };
-    setPhilosophies(updated);
-  };
-
-  const addPhilosophy = () => {
-    setPhilosophies([
-      ...philosophies,
-      { philosophy_key: "", philosophy_value: "" },
-    ]);
-  };
-
-  const removePhilosophy = (index: number) => {
-    if (philosophies.length <= 1) return;
-    const updated = philosophies.filter((_, i) => i !== index);
-    setPhilosophies(updated);
-  };
-
-  // Executive handlers
+  
+    // Executive handlers
   const updateExecutive = (index: number, field: keyof Executive, value: string) => {
     const updated = [...executives];
     updated[index] = { ...updated[index], [field]: value };
