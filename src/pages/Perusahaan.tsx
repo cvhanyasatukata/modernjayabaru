@@ -5,13 +5,9 @@ import {
   Building2,
   Target,
   Users,
+  User,
   ShieldCheck,
   CheckCircle2,
-  HardHat,
-  Trophy,
-  Briefcase,
-  Compass,
-  FileBadge,
   RefreshCw,
   Zap,
 } from "lucide-react";
@@ -86,20 +82,12 @@ const Perusahaan = () => {
 
         if (error) throw error;
 
-        const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-          Direktur: Briefcase,
-          "Wakil Direktur I": HardHat,
-          "Wakil Direktur II": FileBadge,
-          "Wakil Direktur III": Trophy,
-          Komanditer: ShieldCheck,
-        };
-
         if (data) {
           setOrganization(
             data.map((exec: any) => ({
               name: exec.name,
               role: exec.role,
-              icon: iconMap[exec.role] || Compass,
+              icon: User,
               color: "from-orange-600 to-amber-600",
               border: "border-orange-400",
               bg: "bg-white/20",
@@ -215,9 +203,9 @@ const Perusahaan = () => {
               <div className="absolute top-0 right-0 w-40 h-40 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
               <div>
                 <div className="w-14 h-14 rounded-2xl bg-orange-500/20 border border-orange-400/30 flex items-center justify-center text-orange-400 mb-6">
-                  <Compass className="w-7 h-7" />
-                </div>
-                <h3 className="text-2xl font-black text-white mb-4">Visi Kami</h3>
+                <Target className="w-7 h-7" />
+              </div>
+              <h3 className="text-2xl font-black text-white mb-4">Visi Kami</h3>
                 <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
                   "{companyProfile?.visi || 'Menjadi perusahaan kontraktor umum, renovasi, dan leveransier yang unggul, terpercaya, dan berdaya saing tinggi di tingkat regional maupun nasional melalui inovasi metode konstruksi, efisiensi kerja, dan integritas tanpa kompromi.'}"
                 </p>
