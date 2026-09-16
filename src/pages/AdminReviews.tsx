@@ -113,14 +113,14 @@ const AdminReviews = () => {
 
       toast({
         title: "Berhasil",
-        description: "Review berhasil dihapus.",
+        description: "Review berhasil dihapus dan perubahan langsung tersinkronisasi ke halaman publik.",
       });
       fetchReviews();
     } catch (error) {
       console.error("Error deleting review:", error);
       toast({
         title: "Gagal",
-        description: "Gagal menghapus review.",
+        description: "Gagal menghapus review. Pastikan Anda sudah login sebagai admin.",
         variant: "destructive",
       });
     }
