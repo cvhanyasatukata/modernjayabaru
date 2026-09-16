@@ -367,116 +367,43 @@ const Perusahaan = () => {
                     Rating 4.9/5 dari Google Maps. Silakan cek halaman Google Maps kami untuk testimoni asli pelanggan kami.
                   </p>
                 </div>
-      
-      
-                {/* Add New Review Form - Only show when there are existing reviews */}
-                                {googleReviews.length > 0 && (
-                                <div className="max-w-2xl mx-auto bg-white rounded-2xl p-8 border border-orange-100 shadow-lg">
-                                  {userHasSubmitted ? (
-                                    <div className="text-center py-12">
-                                      <CheckCircle2 className="w-10 h-10 text-orange-500 mb-4" />
-                                      <p className="text-slate-600 text-lg font-medium">Terima kasih! Anda sudah memberikan review.</p>
-                                      <p className="text-slate-500 text-sm mt-2">Review Anda akan segera ditampilkan setelah diverifikasi.</p>
-                                    </div>
-                                  ) : (
-                                    <>
-                                  <h3 className="text-2xl font-black text-slate-900 mb-6">Tambahkan Review Anda</h3>
-                                  <form onSubmit={handleReviewSubmit} className="space-y-5">
-                    <div className="grid sm:grid-cols-2 gap-5">
-                      <div>
-                        <label htmlFor="review-name" className="block text-sm font-semibold text-slate-700 mb-2">Nama</label>
-                        <div className="relative">
-                          <UserRound className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-orange-400" />
-                          <input
-                            id="review-name"
-                            type="text"
-                            value={reviewForm.name}
-                            onChange={(e) => setReviewForm({ ...reviewForm, name: e.target.value })}
-                            placeholder="Masukkan nama Anda"
-                            className="w-full rounded-xl border border-slate-200 pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
-                            required
-                          />
+
+                {/* Reviews List - Only show when there are reviews */}
+                {googleReviews.length > 0 && (
+                  <div className="max-w-2xl mx-auto space-y-4 mb-8">
+                    {googleReviews.map((review) => (
+                      <div key={review.id} className="p-4 rounded-lg bg-white border border-orange-100 shadow-sm">
+                        <div className="flex items-start justify-between mb-3">
+                          <div>
+                            <h4 className="font-bold text-slate-900">{review.name}</h4>
+                            <p className="text-xs text-slate-500">{review.location}</p>
+                          </div>
+                          <div className="flex items-center gap-0.5">
+                            {[1, 2, 3, 4, 5].map((star) => (
+                              <svg
+                                key={star}
+                                xmlns="http://www.w3.org/2000/svg"
+                                className={`w-4 h-4 ${star <= review.rating ? "text-yellow-400 fill-yellow-400" : "text-gray-300"}`}
+                                viewBox="0 0 24 24"
+                              >
+                                <path d="M12 2L15.09 8.26L21.5 9.27L16.5 14.47L18.37 20.73L12 17.77L5.63 20.73L7.5 14.47L2.5 9.27L8.91 8.26L12 2Z" />
+                              </svg>
+                            ))}
+                          </div>
                         </div>
+                        <p className="text-sm text-slate-600">{review.review_text}</p>
+                        <p className="text-xs text-slate-400 mt-2">
+                          {new Date(review.created_at).toLocaleDateString("id-ID", {
+                            day: "numeric",
+                            month: "long",
+                            year: "numeric",
+                          })}
+                        </p>
                       </div>
-                      <div>
-                        <label htmlFor="review-location" className="block text-sm font-semibold text-slate-700 mb-2">Lokasi</label>
-                        <div className="relative">
-                          <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-orange-400" />
-                          <input
-                            id="review-location"
-                            type="text"
-                            value={reviewForm.location}
-                            onChange={(e) => setReviewForm({ ...reviewForm, location: e.target.value })}
-                            placeholder="Contoh: Jakarta"
-                            className="w-full rounded-xl border border-slate-200 pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
-                            required
-                          />
-                        </div>
-                      </div>
-                    </div>
-      
-                    <div>
-                      <label htmlFor="review-rating" className="block text-sm font-semibold text-slate-700 mb-2">Rating</label>
-                      <select
-                        id="review-rating"
-                        value={reviewForm.rating}
-                        onChange={(e) => setReviewForm({ ...reviewForm, rating: Number(e.target.value) })}
-                        className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
-                      >
-                        {[5, 4, 3, 2, 1].map((rating) => (
-                          <option key={rating} value={rating}>{rating} Bintang</option>
-                        ))}
-                      </select>
-                    </div>
-      
-                    <div>
-                                          <label htmlFor="review-text" className="block text-sm font-semibold text-slate-700 mb-2">Pesan Review</label>
-                                          <div className="relative">
-                                            <MessageSquareText className="absolute left-4 top-4 w-4 h-4 text-orange-400" />
-                                            <textarea
-                                              id="review-text"
-                                              value={reviewForm.review_text}
-                                              onChange={(e) => setReviewForm({ ...reviewForm, review_text: e.target.value })}
-                                              placeholder="Ceritakan pengalaman Anda bekerja sama dengan CV Modern Jaya Baru..."
-                                              rows={4}
-                                              className="w-full rounded-xl border border-slate-200 pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all resize-none"
-                                              required
-                                            />
-                                          </div>
-                                        </div>
-                    
-                                        <div>
-                                          <label className="block text-sm font-semibold text-slate-700 mb-2">Foto (Opsional)</label>
-                                          <div className="relative">
-                                            <input
-                                              id="review-image"
-                                              type="file"
-                                              accept="image/*"
-                                              onChange={handleImageChange}
-                                              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
-                                            />
-                                          </div>
-                                          {imagePreview && (
-                                            <div className="mt-3 flex justify-center">
-                                              <img src={imagePreview} alt="Preview" className="w-32 h-32 object-cover rounded-xl border border-orange-200" />
-                                            </div>
-                                          )}
-                                        </div>
-                    
-                                        <button
-                                          type="submit"
-                                          disabled={isSubmitting}
-                                          className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide disabled:opacity-60 disabled:cursor-not-allowed"
-                                        >
-                                          <Send className="w-4 h-4" />
-                                          {isSubmitting ? "Mengirim..." : "Kirim Review"}
-                                        </button>
-                  </form>
-                  </>
-                  )}
-                </div>
+                    ))}
+                  </div>
                 )}
-     
+
                 <div className="text-center">
                   <a
                     href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
