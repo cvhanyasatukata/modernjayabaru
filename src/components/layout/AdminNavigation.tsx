@@ -41,7 +41,7 @@ export const AdminNavigation = () => {
       dropdownItems: [
               { label: "Profil Perusahaan", href: "/admin/perusahaan", icon: Building2 },
               { label: "Visi & Misi", href: "/admin/perusahaan", icon: Target },
-              { label: "Nilai Perusahaan", href: "/admin/perusahaan", icon: Award },
+              { label: "Nilai Perusahaan", href: "/admin/reviews", icon: Award },
               { label: "Struktur Organisasi", href: "/admin/perusahaan", icon: Network },
               { label: "Google Reviews", href: "/admin/reviews", icon: MessageSquareText },
             ],
