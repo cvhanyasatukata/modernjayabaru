@@ -16,6 +16,7 @@ import {
   Award,
   Network,
   MessageSquareText,
+  FileText,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -64,12 +65,18 @@ export const AdminNavigation = () => {
       isActive: location.pathname.startsWith("/admin/karir"),
     },
     {
-      label: "NEWS",
-      href: "/admin/news",
-      icon: Newspaper,
-      isActive: location.pathname.startsWith("/admin/news"),
-    },
-  ];
+          label: "NEWS",
+          href: "/admin/news",
+          icon: Newspaper,
+          isActive: location.pathname.startsWith("/admin/news"),
+        },
+        {
+          label: "PAJAK",
+          href: "/admin/pajak",
+          icon: FileText,
+          isActive: location.pathname.startsWith("/admin/pajak"),
+        },
+      ];
 
   return (
     <nav className="bg-[#0f172a] text-white border-t border-[#1e293b]">

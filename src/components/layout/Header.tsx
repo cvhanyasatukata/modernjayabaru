@@ -18,7 +18,8 @@ import {
   Phone,
   Target,
   Sparkles,
-  Network
+  Network,
+  FileText,
 } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { cn } from "@/lib/utils";
@@ -79,6 +80,12 @@ export const Header = () => {
       href: "/news",
       icon: Newspaper,
       isActive: location.pathname.startsWith("/news"),
+    },
+    {
+      label: "PAJAK",
+      href: "/pajak",
+      icon: FileText,
+      isActive: location.pathname.startsWith("/pajak"),
     },
   ];
 

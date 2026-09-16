@@ -74,8 +74,11 @@ export const Footer = () => {
               </li>
               <li>
                 <Link to="/news" className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> News
-                </Link>
+                    <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> News
+                  </Link>
+                  <Link to="/pajak" className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-1.5">
+                    <ArrowRight className="w-3.5 h-3.5 text-orange-500" /> Pajak
+                  </Link>
               </li>
             </ul>
           </div>
