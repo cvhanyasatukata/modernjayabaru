@@ -14,7 +14,6 @@ import {
   Clock,
   Menu,
   X,
-  Award,
   Phone,
   Target,
   Sparkles,

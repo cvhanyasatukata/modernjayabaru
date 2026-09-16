@@ -13,7 +13,6 @@ import {
   Globe,
   ArrowRight,
   Target,
-  Award,
   Network,
   FileText,
 } from "lucide-react";
@@ -38,11 +37,10 @@ export const AdminNavigation = () => {
       hasDropdown: true,
       isActive: location.pathname.startsWith("/admin/perusahaan"),
       dropdownItems: [
-              { label: "Profil Perusahaan", href: "/admin/perusahaan#profil", icon: Building2 },
-              { label: "Visi & Misi", href: "/admin/perusahaan#visi-misi", icon: Target },
-              { label: "Nilai Perusahaan", href: "/admin/perusahaan#nilai-perusahaan", icon: Award },
-              { label: "Struktur Organisasi", href: "/admin/perusahaan#struktur", icon: Network },
-            ],
+                    { label: "Profil Perusahaan", href: "/admin/perusahaan#profil", icon: Building2 },
+                    { label: "Visi & Misi", href: "/admin/perusahaan#visi-misi", icon: Target },
+                    { label: "Struktur Organisasi", href: "/admin/perusahaan#struktur", icon: Network },
+                  ],
     },
     {
       label: "PROYEK",
