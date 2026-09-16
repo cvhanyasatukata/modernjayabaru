@@ -17,11 +17,8 @@ import {
   Send,
   UserRound,
   MapPin,
-  Award,
-  Sparkles,
   Star,
   Zap,
-  Check,
   ChevronRight,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -56,7 +53,6 @@ const Perusahaan = () => {
   const location = useLocation();
 
   const [companyProfile, setCompanyProfile] = useState<CompanyProfile | null>(null);
-  const [philosophyList, setPhilosophyList] = useState<PhilosophyItem[]>([]);
   const [googleReviews, setGoogleReviews] = useState<GoogleReview[]>([]);
   const [loading, setLoading] = useState(true);
   
@@ -90,43 +86,12 @@ const Perusahaan = () => {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const [profileRes, philosophyRes, reviewsRes] = await Promise.all([
+      const [profileRes, reviewsRes] = await Promise.all([
         supabase.from("company_profile").select("*").single(),
-        supabase.from("company_philosophy").select("*").order("created_at", { ascending: true }),
         supabase.from("google_reviews").select("*").order("created_at", { ascending: false }).limit(20),
       ]);
 
       if (profileRes.data) setCompanyProfile(profileRes.data);
-      if (philosophyRes.data && philosophyRes.data.length > 0) {
-        setPhilosophyList(philosophyRes.data);
-      } else {
-        setPhilosophyList([
-          {
-            philosophy_key: "Moden",
-            philosophy_value: "Mengadaptasi konsep modernitas (modernity), keterbaruan metode, dan efisiensi teknologi kerja.",
-          },
-          {
-            philosophy_key: "Jaya",
-            philosophy_value: "Melambangkan kejayaan, keberhasilan, keberlanjutan usaha, dan kemakmuran bersama bagi seluruh mitra maupun pekerja.",
-          },
-          {
-            philosophy_key: "Baru",
-            philosophy_value: "Menyimbolkan semangat regenerasi, keterbukaan terhadap inovasi, kesegaran ide, dan kesiapan bertransformasi mengikuti tuntutan zaman.",
-          },
-          {
-            philosophy_key: "Integritas & Transparansi",
-            philosophy_value: "Menjaga kejujuran anggaran RAB, kejelasan mutu spesifikasi material, dan akuntabilitas pengerjaan.",
-          },
-          {
-            philosophy_key: "Kualitas Standar Tinggi",
-            philosophy_value: "Mengutamakan hasil konstruksi dan finishing terbaik yang kokoh, berestetika, dan tahan lama.",
-          },
-          {
-            philosophy_key: "Ketepatan Waktu",
-            philosophy_value: "Komitmen disiplin waktu pelaksanaan dan pengiriman material sesuai jadwal kontrak kerja.",
-          },
-        ]);
-      }
       if (reviewsRes.data) setGoogleReviews(reviewsRes.data as GoogleReview[]);
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -364,82 +329,7 @@ const Perusahaan = () => {
         </div>
       </section>
 
-      {/* 3. Nilai Perusahaan (Filosofi & Nilai Inti) */}
-      <section id="nilai-perusahaan" className="py-20 bg-gradient-to-b from-white via-orange-50/40 to-white scroll-mt-20 border-b border-orange-100/60">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Award className="w-3.5 h-3.5" /> Nilai & Filosofi
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
-              Nilai-Nilai Perusahaan
-            </h2>
-            <p className="text-slate-600 mt-3 text-sm sm:text-base">
-              Fondasi moral, profesionalisme, dan filosofi nama CV Modern Jaya Baru yang senantiasa menjiwai setiap karya kami.
-            </p>
-          </div>
-
-          {/* Philosophy Cards Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {philosophyList.map((item, index) => {
-              const isNameOrigin = ["Moden", "Jaya", "Baru"].some(
-                (k) => item.philosophy_key.toLowerCase().includes(k.toLowerCase())
-              );
-
-              return (
-                <div
-                  key={index}
-                  className={`rounded-2xl p-7 transition-all duration-300 relative overflow-hidden flex flex-col justify-between ${
-                    isNameOrigin
-                      ? "bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-xl shadow-orange-500/20 transform hover:-translate-y-1"
-                      : "bg-white border border-slate-200 text-slate-900 shadow-md hover:shadow-xl hover:border-orange-300 transform hover:-translate-y-1"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <span
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm ${
-                          isNameOrigin
-                            ? "bg-white/20 text-white border border-white/30"
-                            : "bg-orange-100 text-orange-600 border border-orange-200"
-                        }`}
-                      >
-                        0{index + 1}
-                      </span>
-                      <Sparkles
-                        className={`w-5 h-5 ${isNameOrigin ? "text-orange-200" : "text-orange-400"}`}
-                      />
-                    </div>
-                    <h3
-                      className={`text-xl font-black mb-3 ${
-                        isNameOrigin ? "text-white" : "text-slate-900"
-                      }`}
-                    >
-                      {item.philosophy_key}
-                    </h3>
-                    <p
-                      className={`text-sm leading-relaxed ${
-                        isNameOrigin ? "text-orange-50" : "text-slate-600"
-                      }`}
-                    >
-                      {item.philosophy_value}
-                    </p>
-                  </div>
-                  <div
-                    className={`mt-6 pt-4 border-t flex items-center gap-2 text-xs font-bold ${
-                      isNameOrigin ? "border-white/20 text-orange-100" : "border-slate-100 text-orange-600"
-                    }`}
-                  >
-                    <Check className="w-4 h-4" /> Komitmen Mutu CV MJB
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Google Reviews */}
+      {/* 3. Google Reviews */}
       <section id="google-reviews" className="py-20 bg-slate-50 scroll-mt-20 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
