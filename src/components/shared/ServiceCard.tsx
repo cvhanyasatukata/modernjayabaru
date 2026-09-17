@@ -24,6 +24,11 @@ export const ServiceCard = ({ icon, title, description, features, price, popular
       </div>
       <h3 className="text-xl font-semibold mb-2 text-gray-900">{title}</h3>
       <p className="text-gray-600 text-sm">{description}</p>
+      {price && (
+        <div className="mt-2 text-sm font-medium text-orange-600">
+          {price}
+        </div>
+      )}
     </>
   );
 };
