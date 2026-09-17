@@ -146,9 +146,8 @@ const AdminDashboard = () => {
     if (!section) return null;
 
     const isAdvantages = section.section_key === "advantages";
-        const isFeatures = section.section_key === "features";
-        const isLocation = section.section_key === "location";
-        const isStats = section.section_key === "stats";
+    const isFeatures = section.section_key === "features";
+    const isLocation = section.section_key === "location";
 
     return (
       <div className="space-y-6">
@@ -402,108 +401,39 @@ const AdminDashboard = () => {
         )}
 
         {isLocation && (
-                  <div>
-                    <h3 className="text-lg font-semibold mb-4">Informasi Lokasi</h3>
-                    <div className="space-y-4">
-                      <div>
-                        <Input
-                          placeholder="Jam Operasional"
-                          value={section.metadata.hours || ""}
-                          onChange={(e) => {
-                            updateSection(section.id, { metadata: { ...section.metadata, hours: e.target.value } });
-                          }}
-                        />
-                      </div>
-                      <div>
-                        <Input
-                          placeholder="Email"
-                          value={section.metadata.email || ""}
-                          onChange={(e) => {
-                            updateSection(section.id, { metadata: { ...section.metadata, email: e.target.value } });
-                          }}
-                        />
-                      </div>
-                      <div>
-                        <Input
-                          placeholder="URL Embed Google Maps"
-                          value={section.metadata.map_embed_url || ""}
-                          onChange={(e) => {
-                            updateSection(section.id, { metadata: { ...section.metadata, map_embed_url: e.target.value } });
-                          }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                )}
-        
-                {isStats && (
-                  <div>
-                    <h3 className="text-lg font-semibold mb-4">Statistik</h3>
-                    <div id="stats-list">
-                      {(section.metadata.items as { number: string; label: string; sub: string }[] || []).map((item, index) => (
-                        <div key={index} className="p-4 bg-gray-50 rounded-lg mb-4">
-                          <div className="flex justify-between items-start mb-2">
-                            <h4 className="font-medium">Item {index + 1}</h4>
-                            <button
-                              onClick={() => {
-                                const items = [...(section.metadata.items as { number: string; label: string; sub: string }[])];
-                                items.splice(index, 1);
-                                updateSection(section.id, { metadata: { ...section.metadata, items } });
-                              }}
-                              className="inline-flex items-center gap-1 text-sm text-red-600 hover:text-red-800"
-                            >
-                              <Trash2 className="w-4 h-4" /> Hapus
-                            </button>
-                          </div>
-                          <div className="grid grid-cols-3 gap-4">
-                            <div>
-                              <Input
-                                placeholder="Angka (e.g., 250+)"
-                                value={item.number}
-                                onChange={(e) => {
-                                  const items = [...(section.metadata.items as { number: string; label: string; sub: string }[])];
-                                  items[index] = { ...items[index], number: e.target.value };
-                                  updateSection(section.id, { metadata: { ...section.metadata, items } });
-                                }}
-                              />
-                            </div>
-                            <div>
-                              <Input
-                                placeholder="Label"
-                                value={item.label}
-                                onChange={(e) => {
-                                  const items = [...(section.metadata.items as { number: string; label: string; sub: string }[])];
-                                  items[index] = { ...items[index], label: e.target.value };
-                                  updateSection(section.id, { metadata: { ...section.metadata, items } });
-                                }}
-                              />
-                            </div>
-                            <div>
-                              <Input
-                                placeholder="Sub-label"
-                                value={item.sub}
-                                onChange={(e) => {
-                                  const items = [...(section.metadata.items as { number: string; label: string; sub: string }[])];
-                                  items[index] = { ...items[index], sub: e.target.value };
-                                  updateSection(section.id, { metadata: { ...section.metadata, items } });
-                                }}
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                      <button
-                        onClick={() => {
-                          const items = [...(section.metadata.items as { number: string; label: string; sub: string }[]), { number: "", label: "", sub: "" }];
-                          updateSection(section.id, { metadata: { ...section.metadata, items } });
-                        }}
-                        className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        <Plus className="w-4 h-4" /> Tambah Item Statistik
-                      </button>
-                    </div>
-                  </div>
-                )}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Informasi Lokasi</h3>
+            <div className="space-y-4">
+              <div>
+                <Input
+                  placeholder="Jam Operasional"
+                  value={section.metadata.hours || ""}
+                  onChange={(e) => {
+                    updateSection(section.id, { metadata: { ...section.metadata, hours: e.target.value } });
+                  }}
+                />
+              </div>
+              <div>
+                <Input
+                  placeholder="Email"
+                  value={section.metadata.email || ""}
+                  onChange={(e) => {
+                    updateSection(section.id, { metadata: { ...section.metadata, email: e.target.value } });
+                  }}
+                />
+              </div>
+              <div>
+                <Input
+                  placeholder="URL Embed Google Maps"
+                  value={section.metadata.map_embed_url || ""}
+                  onChange={(e) => {
+                    updateSection(section.id, { metadata: { ...section.metadata, map_embed_url: e.target.value } });
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Action buttons */}
         <div className="mt-6 flex justify-end space-x-3">
