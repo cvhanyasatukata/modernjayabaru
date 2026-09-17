@@ -10,7 +10,6 @@ import {
   Loader2,
   Target,
   ShieldCheck,
-  CheckCircle2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -187,92 +186,6 @@ const AdminPerusahaan = () => {
     setExecutives(updated);
   };
 
-  // Google Reviews handlers
-  const handleAddReview = async () => {
-    if (!reviewForm.name || !reviewForm.location || !reviewForm.review_text) {
-      toast({
-        title: "Validasi Gagal",
-        description: "Semua field wajib diisi.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    try {
-      setReviewSaving(true);
-      const { error } = await supabase.from("google_reviews").insert({
-        name: reviewForm.name,
-        location: reviewForm.location,
-        rating: reviewForm.rating,
-        review_text: reviewForm.review_text,
-        user_id: null,
-        image_url: null,
-      });
-
-      if (error) throw error;
-
-      toast({
-        title: "Berhasil",
-        description: "Review berhasil ditambahkan.",
-      });
-
-      setReviewForm({ name: "", location: "", rating: 5, review_text: "" });
-      const { data } = await supabase
-        .from("google_reviews")
-        .select("*")
-        .order("created_at", { ascending: false });
-      setReviews(data || []);
-    } catch (error) {
-      console.error("Error adding review:", error);
-      toast({
-        title: "Gagal",
-        description: "Gagal menambahkan review.",
-        variant: "destructive",
-      });
-    } finally {
-      setReviewSaving(false);
-    }
-  };
-
-  const handleDeleteReview = async (id: string) => {
-    if (!confirm("Yakin ingin menghapus review ini?")) return;
-
-    try {
-      const { error } = await supabase.from("google_reviews").delete().eq("id", id);
-      if (error) throw error;
-
-      toast({
-        title: "Berhasil",
-        description: "Review berhasil dihapus.",
-      });
-      const { data } = await supabase
-        .from("google_reviews")
-        .select("*")
-        .order("created_at", { ascending: false });
-      setReviews(data || []);
-    } catch (error) {
-      console.error("Error deleting review:", error);
-      toast({
-        title: "Gagal",
-        description: "Gagal menghapus review.",
-        variant: "destructive",
-      });
-    }
-  };
-
-  const renderStars = (rating: number) => {
-    return (
-      <div className="flex items-center gap-0.5">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <Star
-            key={star}
-            className={`w-3.5 h-3.5 ${star <= rating ? "text-yellow-400 fill-yellow-400" : "text-gray-300"}`}
-          />
-        ))}
-      </div>
-    );
-  };
-
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -294,10 +207,10 @@ const AdminPerusahaan = () => {
               <ArrowLeft className="w-4 h-4" />
             </Button>
             <Building2 className="w-6 h-6 text-orange-500" />
-            <div>
-              <h1 className="text-xl font-black text-slate-900">Kelola Perusahaan</h1>
-              <p className="text-xs text-slate-500">Profil, Visi Misi, Nilai Perusahaan & Struktur Organisasi</p>
-            </div>
+                        <div>
+                          <h1 className="text-xl font-black text-slate-900">Kelola Perusahaan</h1>
+                          <p className="text-xs text-slate-500">Profil, Visi Misi & Struktur Organisasi</p>
+                        </div>
           </div>
           <div className="flex items-center gap-3">
             <Button onClick={handleSave} disabled={saving} className="bg-orange-500 hover:bg-orange-600 font-bold">
@@ -335,18 +248,11 @@ const AdminPerusahaan = () => {
             2. Visi & Misi
           </a>
           <a
-            href="#nilai-perusahaan"
-            className="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-orange-50 hover:text-orange-600 transition flex items-center gap-1.5"
-          >
-            <Award className="w-3.5 h-3.5 text-orange-500" />
-            3. Nilai Perusahaan & Google Reviews
-          </a>
-          <a
             href="#struktur"
             className="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-orange-50 hover:text-orange-600 transition flex items-center gap-1.5"
           >
             <Users className="w-3.5 h-3.5 text-orange-500" />
-            4. Struktur Organisasi
+            3. Struktur Organisasi
           </a>
         </div>
 
@@ -416,201 +322,7 @@ const AdminPerusahaan = () => {
           </CardContent>
         </Card>
 
-        {/* 3. Nilai & Filosofi Perusahaan Card */}
-        <Card id="nilai-perusahaan" className="bg-white rounded-2xl shadow-sm border border-border scroll-mt-24">
-          <CardHeader className="border-b border-slate-100 pb-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="p-2 rounded-lg bg-orange-100 text-orange-600">
-                  <Award className="w-5 h-5" />
-                </span>
-                <div>
-                  <CardTitle className="font-black text-slate-900 text-lg">3. Nilai Perusahaan & Filosofi</CardTitle>
-                  <CardDescription>
-                    Kelola makna filosofis (Moden, Jaya, Baru) serta Nilai-Nilai Inti (Core Values) yang langsung tersinkronisasi di panel publik
-                  </CardDescription>
-                </div>
-              </div>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={addPhilosophy}
-                className="border-orange-300 text-orange-600 hover:bg-orange-50 font-semibold"
-              >
-                <Plus className="w-4 h-4 mr-1.5" />
-                Tambah Nilai / Filosofi
-              </Button>
-            </div>
-          </CardHeader>
-          <CardContent className="pt-6 space-y-4">
-            <div className="space-y-3">
-              {philosophies.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="p-4 rounded-xl bg-orange-50/60 border border-orange-200/80 transition hover:border-orange-400 space-y-3"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 flex-1">
-                      <span className="w-7 h-7 rounded-lg bg-orange-500 text-white font-black text-xs flex items-center justify-center flex-shrink-0">
-                        {idx + 1}
-                      </span>
-                      <Input
-                        value={item.philosophy_key}
-                        onChange={(e) => updatePhilosophy(idx, "philosophy_key", e.target.value)}
-                        placeholder="Nama Nilai / Judul Filosofi (Contoh: Moden / Integritas)"
-                        className="font-bold text-slate-900 bg-white"
-                      />
-                    </div>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => removePhilosophy(idx)}
-                      disabled={philosophies.length <= 1}
-                      className="text-slate-400 hover:text-red-500 hover:bg-red-50 flex-shrink-0"
-                      title="Hapus item"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
-                  </div>
-                  <div>
-                    <Textarea
-                      value={item.philosophy_value}
-                      onChange={(e) => updatePhilosophy(idx, "philosophy_value", e.target.value)}
-                      placeholder="Penjelasan makna atau uraian nilai perusahaan..."
-                      rows={2}
-                      className="bg-white text-sm text-slate-700"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 border-t border-orange-100 pt-6">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <span className="p-2 rounded-lg bg-orange-100 text-orange-600">
-                    <MessageSquareText className="w-5 h-5" />
-                  </span>
-                  <div>
-                    <CardTitle className="font-black text-slate-900 text-lg">Google Reviews</CardTitle>
-                    <CardDescription>
-                      Review yang ditampilkan di panel publik dan dapat dikelola langsung dari sini
-                    </CardDescription>
-                  </div>
-                </div>
-              </div>
-
-              {/* Add Review Form */}
-              <div className="bg-orange-50/50 rounded-xl p-4 border border-orange-200 mb-6">
-                <h4 className="font-bold text-slate-900 mb-4">Tambah Review Baru</h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label className="font-semibold text-slate-700">Nama</Label>
-                    <Input
-                      value={reviewForm.name}
-                      onChange={(e) => setReviewForm({ ...reviewForm, name: e.target.value })}
-                      placeholder="Contoh: Budi Santoso"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="font-semibold text-slate-700">Lokasi</Label>
-                    <Input
-                      value={reviewForm.location}
-                      onChange={(e) => setReviewForm({ ...reviewForm, location: e.target.value })}
-                      placeholder="Contoh: Jakarta"
-                    />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <Label className="font-semibold text-slate-700">Rating</Label>
-                  <Select value={reviewForm.rating.toString()} onValueChange={(value) => setReviewForm({ ...reviewForm, rating: Number(value) })}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Pilih rating" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {[5, 4, 3, 2, 1].map((rating) => (
-                        <SelectItem key={rating} value={rating.toString()}>
-                          {rating} Bintang
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-2">
-                  <Label className="font-semibold text-slate-700">Review</Label>
-                  <Textarea
-                    value={reviewForm.review_text}
-                    onChange={(e) => setReviewForm({ ...reviewForm, review_text: e.target.value })}
-                    placeholder="Tulis review..."
-                    rows={3}
-                  />
-                </div>
-                <Button onClick={handleAddReview} disabled={reviewSaving} className="w-full bg-orange-500 hover:bg-orange-600">
-                  {reviewSaving ? (
-                    <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Menyimpan...
-                    </>
-                  ) : (
-                    "Tambah Review"
-                  )}
-                </Button>
-              </div>
-
-              {/* Reviews List */}
-              <div>
-                <h4 className="font-bold text-slate-900 mb-4">Daftar Review</h4>
-                {reviewLoading ? (
-                  <div className="flex items-center justify-center py-8">
-                    <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
-                    <span className="ml-3 text-slate-600">Memuat data...</span>
-                  </div>
-                ) : reviews.length === 0 ? (
-                  <div className="text-center py-8 text-slate-500">
-                    Belum ada review. Tambahkan review pertama di atas.
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    {reviews.map((review) => (
-                      <div key={review.id} className="p-4 rounded-lg bg-white border border-orange-100">
-                        <div className="flex items-start justify-between mb-2">
-                          <div>
-                            <div className="flex items-center gap-2 mb-1">
-                              <h5 className="font-bold text-slate-900">{review.name}</h5>
-                              {renderStars(review.rating)}
-                            </div>
-                            <p className="text-xs text-slate-500">{review.location}</p>
-                          </div>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => handleDeleteReview(review.id)}
-                            className="text-slate-500 hover:text-red-500 flex-shrink-0"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                            <span className="sr-only">Hapus</span>
-                          </Button>
-                        </div>
-                        <p className="text-sm text-slate-600">{review.review_text}</p>
-                        <p className="text-xs text-slate-400 mt-2">
-                          {new Date(review.created_at).toLocaleDateString("id-ID", {
-                            day: "numeric",
-                            month: "long",
-                            year: "numeric",
-                          })}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* 4. Struktur Organisasi Card */}
+        {/* 3. Struktur Organisasi Card */}
         <Card id="struktur" className="bg-white rounded-2xl shadow-sm border border-border scroll-mt-24">
           <CardHeader className="border-b border-slate-100 pb-4">
             <div className="flex items-center justify-between">
@@ -619,7 +331,7 @@ const AdminPerusahaan = () => {
                   <Users className="w-5 h-5" />
                 </span>
                 <div>
-                  <CardTitle className="font-black text-slate-900 text-lg">4. Struktur Organisasi</CardTitle>
+                  <CardTitle className="font-black text-slate-900 text-lg">3. Struktur Organisasi</CardTitle>
                   <CardDescription>Kelola susunan hierarki pimpinan dan tim manajemen CV Modern Jaya Baru</CardDescription>
                 </div>
               </div>

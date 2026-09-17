@@ -1,83 +1,58 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { Hero } from "@/components/layout/Hero";
+import { AdminNavigation } from "@/components/layout/AdminNavigation";
 import {
-  Building2,
-  Target,
-  Award,
-  Users,
   ShieldCheck,
   CheckCircle2,
   HardHat,
-  Truck,
+  ArrowRight,
   Clock,
   Sparkles,
-  Mail,
-  MapPin,
-  LogOut,
-  Globe,
-  ArrowRight,
-  Save,
+  Award,
   RefreshCw,
+  Building,
+  MapPin,
+  Navigation,
+  Mail,
+  Save,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/use-toast";
-import { AdminNavigation } from "@/components/layout/AdminNavigation";
 import { supabase } from "@/integrations/supabase/client";
 
-interface Executive {
-  id: string;
-  role: string;
-  name: string;
-  sort_order: number;
+interface CompanyProfile {
+  company_name: string;
+  founded_date: string;
+  akta_no: string;
+  akta_update: string;
+  description: string;
+  visi: string;
+  misi: string;
 }
 
 interface Philosophy {
-  id: string;
   philosophy_key: string;
   philosophy_value: string;
 }
 
 const AdminDashboard = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const [companyProfile, setCompanyProfile] = useState<CompanyProfile | null>(null);
+    const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const { toast } = useToast();
 
-  // Company data state
+  // Editable fields
   const [companyName, setCompanyName] = useState("CV MODERN JAYA BARU");
   const [companyFounded, setCompanyFounded] = useState("17 April 2017");
   const [companyAktaBaru, setCompanyAktaBaru] = useState("08 Juli 2026");
-  const [companyStatus, setCompanyStatus] = useState("Berdiri berdasarkan Akta No. 19 pada 17 April 2017 dan diperbarui melalui Akta No. 10 pada 08 Juli 2026");
+  const [companyStatus, setCompanyStatus] = useState("");
+  const [visi, setVisi] = useState("");
+    const [misi, setMisi] = useState(["", "", ""]);
+    const [philosophyMap, setPhilosophyMap] = useState<Record<string, string>>({});
 
-  // Executives data
-  const [executives, setExecutives] = useState<Executive[]>([
-    { id: "", role: "Direktur", name: "Afifuddin", sort_order: 1 },
-    { id: "", role: "Wakil Direktur I", name: "Mansur, S", sort_order: 2 },
-    { id: "", role: "Wakil Direktur II", name: "Wahyudi El Syanuri", sort_order: 3 },
-    { id: "", role: "Wakil Direktur III", name: "Rieja Alfath Ramadhan", sort_order: 4 },
-    { id: "", role: "Komanditer", name: "Bob Rotama", sort_order: 5 },
-  ]);
-
-  // Philosophy data
-  const [philosophies, setPhilosophies] = useState({
-    nama: {
-      moden: "",
-      jaya: "",
-      baru: "",
-    },
-    tanggalan: {
-      "17 April 2017": "",
-      "08 Juli 2026": "",
-    },
-    visi: "",
-    misi: ["", "", ""],
-  });
-
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-
-  // Fetch data from Supabase
   useEffect(() => {
     fetchData();
   }, []);
@@ -85,66 +60,33 @@ const AdminDashboard = () => {
   const fetchData = async () => {
     try {
       setLoading(true);
+      const [profileRes, philosophyRes] = await Promise.all([
+        supabase.from("company_profile").select("*").single(),
+        supabase.from("company_philosophy").select("*"),
+      ]);
 
-      // Fetch company profile
-      const { data: profileData, error: profileError } = await supabase
-        .from("company_profile")
-        .select("*")
-        .single();
-
-      if (profileError && profileError.code !== "PGRST116") {
-        console.error("Error fetching profile:", profileError);
-      } else if (profileData) {
-        setCompanyName(profileData.company_name || "CV MODERN JAYA BARU");
-        setCompanyFounded(profileData.founded_date || "17 April 2017");
-        setCompanyAktaBaru(profileData.akta_update || "08 Juli 2026");
-        setCompanyStatus(profileData.description || "");
+      if (profileRes.data) {
+        setCompanyProfile(profileRes.data);
+        setCompanyName(profileRes.data.company_name || "CV MODERN JAYA BARU");
+        setCompanyFounded(profileRes.data.founded_date || "17 April 2017");
+        setCompanyAktaBaru(profileRes.data.akta_update || "08 Juli 2026");
+        setCompanyStatus(profileRes.data.description || "");
       }
 
-      // Fetch executives
-      const { data: executivesData, error: executivesError } = await supabase
-        .from("company_executives")
-        .select("*")
-        .order("sort_order", { ascending: true });
-
-      if (executivesError) {
-        console.error("Error fetching executives:", executivesError);
-      } else if (executivesData) {
-        setExecutives(executivesData);
-      }
-
-      // Fetch philosophy
-      const { data: philosophyData, error: philosophyError } = await supabase
-        .from("company_philosophy")
-        .select("*");
-
-      if (philosophyError) {
-        console.error("Error fetching philosophy:", philosophyError);
-      } else if (philosophyData) {
-        const nama = { moden: "", jaya: "", baru: "" };
-        const tanggalan = { "17 April 2017": "", "08 Juli 2026": "" };
-        let visi = "";
-        const misi = ["", "", ""];
-
-        philosophyData.forEach((item: Philosophy) => {
-          const key = item.philosophy_key;
-          if (key.startsWith("nama.")) {
-            const subKey = key.split(".")[1];
-            if (subKey === "moden") nama.moden = item.philosophy_value;
-            if (subKey === "jaya") nama.jaya = item.philosophy_value;
-            if (subKey === "baru") nama.baru = item.philosophy_value;
-          } else if (key.startsWith("tanggalan.")) {
-            const subKey = key.split(".")[1];
-            tanggalan[subKey] = item.philosophy_value;
-          } else if (key === "visi") {
-            visi = item.philosophy_value;
-          } else if (key.startsWith("misi.")) {
-            const idx = parseInt(key.split(".")[1]) - 1;
-            if (idx >= 0 && idx < 3) misi[idx] = item.philosophy_value;
-          }
-        });
-
-        setPhilosophies({ nama, tanggalan, visi, misi });
+      if (philosophyRes.data) {
+              const philosophyMap: Record<string, string> = {};
+              philosophyRes.data.forEach((item: Philosophy) => {
+                philosophyMap[item.philosophy_key] = item.philosophy_value;
+              });
+              setPhilosophyMap(philosophyMap);
+      
+              // Extract visi & misi
+              setVisi(philosophyMap["visi"] || "");
+              setMisi([
+                philosophyMap["misi.1"] || "",
+                philosophyMap["misi.2"] || "",
+                philosophyMap["misi.3"] || "",
+              ]);
       }
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -153,117 +95,54 @@ const AdminDashboard = () => {
     }
   };
 
-  // Save company profile
-  const saveProfile = async () => {
+  const saveAll = async () => {
     try {
       setSaving(true);
-      const { error } = await supabase
+
+      // Save company profile
+      const { error: profileError } = await supabase
         .from("company_profile")
         .upsert({
-          id: "0593fede-994e-47e2-9375-1aee6010f645",
           company_name: companyName,
           founded_date: companyFounded,
           akta_no: "No. 19",
           akta_update: companyAktaBaru,
           description: companyStatus,
-          visi: philosophies.visi,
-          misi: philosophies.misi.join("; "),
+          visi,
+          misi: misi.join("; "),
         });
 
-      if (error) throw error;
+      if (profileError) throw profileError;
 
-      toast({
-        title: "Berhasil",
-        description: "Data profil perusahaan berhasil disimpan.",
-      });
-    } catch (error) {
-      console.error("Error saving profile:", error);
-      toast({
-        title: "Gagal",
-        description: "Gagal menyimpan data profil perusahaan.",
-        variant: "destructive",
-      });
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  // Save executives
-  const saveExecutives = async () => {
-    try {
-      setSaving(true);
-
-      // Delete existing executives
-      await supabase.from("company_executives").delete().neq("id", "00000000-0000-0000-0000-000000000000");
-
-      // Insert new executives
-      const { error } = await supabase
-        .from("company_executives")
-        .insert(
-          executives.map((exec, idx) => ({
-            id: exec.id || `exec-${idx}`,
-            role: exec.role,
-            name: exec.name,
-            sort_order: idx + 1,
-          }))
-        );
-
-      if (error) throw error;
-
-      toast({
-        title: "Berhasil",
-        description: "Data struktur organisasi berhasil disimpan.",
-      });
-    } catch (error) {
-      console.error("Error saving executives:", error);
-      toast({
-        title: "Gagal",
-        description: "Gagal menyimpan data struktur organisasi.",
-        variant: "destructive",
-      });
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  // Save philosophy
-  const savePhilosophy = async () => {
-    try {
-      setSaving(true);
-
+      // Save philosophy
       const philosophyItems = [
-        { key: "nama.moden", value: philosophies.nama.moden },
-        { key: "nama.jaya", value: philosophies.nama.jaya },
-        { key: "nama.baru", value: philosophies.nama.baru },
-        { key: "tanggalan.17 April 2017", value: philosophies.tanggalan["17 April 2017"] },
-        { key: "tanggalan.08 Juli 2026", value: philosophies.tanggalan["08 Juli 2026"] },
-        { key: "visi", value: philosophies.visi },
-        { key: "misi.1", value: philosophies.misi[0] },
-        { key: "misi.2", value: philosophies.misi[1] },
-        { key: "misi.3", value: philosophies.misi[2] },
-      ];
+              { key: "nama.moden", value: philosophyMap["nama.moden"] || "" },
+              { key: "nama.jaya", value: philosophyMap["nama.jaya"] || "" },
+              { key: "nama.baru", value: philosophyMap["nama.baru"] || "" },
+              { key: "tanggalan.17 April 2017", value: philosophyMap["tanggalan.17 April 2017"] || "" },
+              { key: "tanggalan.08 Juli 2026", value: philosophyMap["tanggalan.08 Juli 2026"] || "" },
+              { key: "visi", value: visi },
+              { key: "misi.1", value: misi[0] },
+              { key: "misi.2", value: misi[1] },
+              { key: "misi.3", value: misi[2] },
+            ];
 
-      // Upsert each philosophy item
       for (const item of philosophyItems) {
         const { error } = await supabase
           .from("company_philosophy")
-          .upsert({
-            philosophy_key: item.key,
-            philosophy_value: item.value,
-          });
-
+          .upsert({ philosophy_key: item.key, philosophy_value: item.value });
         if (error) throw error;
       }
 
       toast({
-        title: "Berhasil",
-        description: "Data filosofi perusahaan berhasil disimpan.",
+        title: "Berhasil!",
+        description: "Data home berhasil disimpan dan tersinkronisasi dengan halaman publik.",
       });
     } catch (error) {
-      console.error("Error saving philosophy:", error);
+      console.error("Error saving data:", error);
       toast({
         title: "Gagal",
-        description: "Gagal menyimpan data filosofi perusahaan.",
+        description: "Gagal menyimpan data home.",
         variant: "destructive",
       });
     } finally {
@@ -271,52 +150,35 @@ const AdminDashboard = () => {
     }
   };
 
-  // Save all data
-  const saveAll = async () => {
-    await saveProfile();
-    await saveExecutives();
-    await savePhilosophy();
-  };
-
-  // Update executive field
-  const updateExecutive = (index: number, field: keyof Executive, value: string | number) => {
-    const updated = [...executives];
-    updated[index] = { ...updated[index], [field]: value };
-    setExecutives(updated);
-  };
-
-  // Add new executive
-  const addExecutive = () => {
-    setExecutives([
-      ...executives,
-      { id: "", role: "", name: "", sort_order: executives.length + 1 },
-    ]);
-  };
-
-  // Remove executive
-  const removeExecutive = (index: number) => {
-    if (executives.length <= 1) return;
-    const updated = executives.filter((_, i) => i !== index);
-    setExecutives(updated);
-  };
-
-  // Update philosophy field
-  const updatePhilosophy = (section: string, key: string, value: string) => {
-    setPhilosophies((prev) => ({
-      ...prev,
-      [section]: {
-        ...prev[section as keyof typeof prev],
-        [key]: value,
-      },
-    }));
-  };
+  const advantages = [
+    {
+      icon: Award,
+      title: "Material & Cat Kualitas Premium",
+      desc: "Menggunakan material bersertifikasi SNI dan produk cat resmi terpercaya anti pudar serta tahan cuaca ekstrem.",
+    },
+    {
+      icon: HardHat,
+      title: "Tenaga Ahli & Tukang Terlatih",
+      desc: "Didukung mandor berpengalaman, arsitek lapangan, dan tim tukang cat profesional dengan standar pengerjaan tinggi.",
+    },
+    {
+      icon: Clock,
+      title: "Tepat Waktu & Sesuai Anggaran (RAB)",
+      desc: "Perencanaan jadwal proyek (timeline) yang ketat dengan transparansi estimasi biaya tanpa biaya tersembunyi.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Garansi Pemeliharaan Pasca Proyek",
+      desc: "Kami memberikan jaminan garansi perbaikan dan pemeliharaan untuk memastikan kepuasan jangka panjang Anda.",
+    },
+  ];
 
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <RefreshCw className="w-8 h-8 animate-spin text-orange-500 mx-auto mb-4" />
-          <p className="text-slate-600">Memuat data dari Supabase...</p>
+          <p className="text-slate-600">Memuat data dari database...</p>
         </div>
       </div>
     );
@@ -324,12 +186,15 @@ const AdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-border p-4 sm:px-6 lg:px-8">
+      {/* Admin Header */}
+      <div className="bg-[#0f172a] text-white border-b border-[#1e293b] p-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Building2 className="w-6 h-6 text-orange-500" />
-            <span className="text-xl font-black text-slate-900">Panel Admin</span>
+            <Building className="w-6 h-6 text-orange-500" />
+            <div>
+              <span className="text-xl font-black">Panel Admin</span>
+              <p className="text-xs text-slate-400">Home — Sinkron dengan Halaman Publik</p>
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <Button
@@ -353,230 +218,233 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* Navigation */}
+      {/* Admin Navigation */}
       <AdminNavigation />
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto p-6 sm:p-8 lg:p-8">
-        <div className="grid md:grid-cols-1 lg:grid-cols-2 gap-8">
+      {/* Main Content — Same as Public Home */}
+      <div className="max-w-7xl mx-auto p-6 sm:p-8 lg:p-8 space-y-12">
+        {/* 1. Hero Section */}
+        <Hero />
 
-          {/* Company Profile Card */}
-          <Card className="bg-white rounded-2xl shadow-sm border border-border">
-            <CardHeader className="px-6 py-4 border-b border-border">
-              <CardTitle className="font-black text-slate-900">Profil Perusahaan</CardTitle>
-              <CardDescription className="text-slate-500 text-sm">
-                Data perusahaan yang tersinkronisasi dengan halaman publik
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="px-6 py-4">
-              <div className="grid grid-cols-2 gap-4 mb-4">
-                <div>
-                  <p className="text-sm text-slate-500">Nama Perusahaan</p>
-                  <Input
-                    value={companyName}
-                    onChange={(e) => setCompanyName(e.target.value)}
-                    className="font-bold text-slate-900"
+        {/* 2. About CV Modern Jaya Baru Highlight */}
+        <section className="py-20 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-12 gap-12 items-center">
+              <div className="lg:col-span-6 relative">
+                <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-orange-50">
+                  <img
+                    src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80"
+                    alt="Tim Konstruksi dan Pekerja Cat"
+                    className="w-full h-96 object-cover"
                   />
-                </div>
-                <div>
-                  <p className="text-sm text-slate-500">Tanggal Pendirian</p>
-                  <Input
-                    value={companyFounded}
-                    onChange={(e) => setCompanyFounded(e.target.value)}
-                    className="font-bold text-slate-900"
-                  />
-                </div>
-              </div>
-
-              <div className="mb-4">
-                <p className="text-sm text-slate-500">Akta Perubahan</p>
-                <Input
-                  value={companyAktaBaru}
-                  onChange={(e) => setCompanyAktaBaru(e.target.value)}
-                  className="font-medium text-orange-600 text-sm"
-                />
-              </div>
-
-              <div>
-                <p className="text-sm text-slate-500">Legalitas</p>
-                <Input
-                  value={companyStatus}
-                  onChange={(e) => setCompanyStatus(e.target.value)}
-                  className="font-medium text-orange-600 text-sm"
-                />
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Filosofi Nama Card */}
-          <Card className="bg-white rounded-2xl shadow-sm border border-border">
-            <CardHeader className="px-6 py-4 border-b border-border">
-              <CardTitle className="font-black text-slate-900">Filosofi Nama</CardTitle>
-            </CardHeader>
-            <CardContent className="px-6 py-4">
-              <div className="grid grid-cols-3 gap-4">
-                <div>
-                  <p className="text-sm text-slate-500 mb-1">Moden</p>
-                  <Input
-                    value={philosophies.nama.moden}
-                    onChange={(e) => updatePhilosophy("nama", "moden", e.target.value)}
-                    className="text-xs"
-                  />
-                </div>
-                <div>
-                  <p className="text-sm text-slate-500 mb-1">Jaya</p>
-                  <Input
-                    value={philosophies.nama.jaya}
-                    onChange={(e) => updatePhilosophy("nama", "jaya", e.target.value)}
-                    className="text-xs"
-                  />
-                </div>
-                <div>
-                  <p className="text-sm text-slate-500 mb-1">Baru</p>
-                  <Input
-                    value={philosophies.nama.baru}
-                    onChange={(e) => updatePhilosophy("nama", "baru", e.target.value)}
-                    className="text-xs"
-                  />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Filosofi Penanggalan Card */}
-          <Card className="bg-white rounded-2xl shadow-sm border border-border">
-            <CardHeader className="px-6 py-4 border-b border-border">
-              <CardTitle className="font-black text-slate-900">Filosofi Penanggalan</CardTitle>
-            </CardHeader>
-            <CardContent className="px-6 py-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-sm text-slate-500">17 April 2017 (Pendirian)</p>
-                  <Input
-                    value={philosophies.tanggalan["17 April 2017"]}
-                    onChange={(e) => updatePhilosophy("tanggalan", "17 April 2017", e.target.value)}
-                    className="text-sm"
-                  />
-                </div>
-                <div>
-                  <p className="text-sm text-slate-500">08 Juli 2026 (Perubahan)</p>
-                  <Input
-                    value={philosophies.tanggalan["08 Juli 2026"]}
-                    onChange={(e) => updatePhilosophy("tanggalan", "08 Juli 2026", e.target.value)}
-                    className="text-sm"
-                  />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Visi & Misi Card */}
-          <Card className="bg-white rounded-2xl shadow-sm border border-border">
-            <CardHeader className="px-6 py-4 border-b border-border">
-              <CardTitle className="font-black text-slate-900">Visi & Misi</CardTitle>
-            </CardHeader>
-            <CardContent className="px-6 py-4 space-y-4">
-              <div>
-                <p className="text-sm text-slate-500">Visi</p>
-                <Input
-                  value={philosophies.visi}
-                  onChange={(e) => updatePhilosophy("", "visi", e.target.value)}
-                  className="font-black text-slate-900"
-                />
-              </div>
-              <div>
-                <p className="text-sm text-slate-500">Misi</p>
-                {philosophies.misi.map((m, idx) => (
-                  <Input
-                    key={idx}
-                    value={m}
-                    onChange={(e) => {
-                      const updated = [...philosophies.misi];
-                      updated[idx] = e.target.value;
-                      setPhilosophies((prev) => ({ ...prev, misi: updated }));
-                    }}
-                    className="text-sm mb-2"
-                  />
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Struktur Organisasi Card */}
-          <Card className="bg-white rounded-2xl shadow-sm border border-border">
-            <CardHeader className="px-6 py-4 border-b border-border">
-              <CardTitle className="font-black text-slate-900">Struktur Organisasi</CardTitle>
-            </CardHeader>
-            <CardContent className="px-6 py-4">
-              <div className="space-y-3">
-                {executives.map((exec, idx) => (
-                  <div key={idx} className="flex items-center gap-3 p-3 rounded-lg bg-orange-50 border border-orange-100">
-                    <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm flex-shrink-0">
-                      {idx + 1}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-lg border border-orange-200">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white flex items-center justify-center font-black text-xl">
+                        MJB
+                      </div>
+                      <div>
+                        <h4 className="font-extrabold text-sm text-slate-900">
+                          {companyProfile?.company_name || "CV MODERN JAYA BARU"}
+                        </h4>
+                        <p className="text-xs text-orange-600 font-semibold">
+                          General Contractor & Leveransier
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex-1">
-                      <Input
-                        value={exec.role}
-                        onChange={(e) => updateExecutive(idx, "role", e.target.value)}
-                        className="text-sm font-bold text-slate-900 mb-1"
-                        placeholder="Jabatan"
-                      />
-                      <Input
-                        value={exec.name}
-                        onChange={(e) => updateExecutive(idx, "name", e.target.value)}
-                        className="text-xs text-slate-500"
-                        placeholder="Nama"
-                      />
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => removeExecutive(idx)}
-                      className="p-1.5 rounded-lg hover:bg-red-50 text-red-500 flex-shrink-0"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-                    </Button>
                   </div>
-                ))}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={addExecutive}
-                  className="w-full border-orange-200 text-orange-600 hover:bg-orange-50"
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 space-y-6">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-orange-700 font-bold text-xs uppercase tracking-wider">
+                  <Building className="w-3.5 h-3.5" /> Tentang Perusahaan
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                  Dedikasi Penuh Menghadirkan Konstruksi Kokoh & Estetika Cat Sempurna
+                </h2>
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                  <strong>{companyProfile?.company_name || "CV Modern Jaya Baru"}</strong> telah bertumbuh menjadi pilihan utama masyarakat dan korporasi untuk kebutuhan pembangunan gedung, renovasi perumahan, pengecatan arsitektural, dan pasokan material konstruksi terpercaya.
+                </p>
+
+                <div className="space-y-3 pt-2">
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm text-slate-900">Spesialis Cat Dinding & Waterproofing</h4>
+                      <p className="text-xs text-slate-500">Hasil warna rata, rapi tanpa belepotan, serta proteksi anti bocor teruji.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm text-slate-900">Leveransier Pasir, Semen & Material Siap Kirim</h4>
+                      <p className="text-xs text-slate-500">Armada logistik siap mengirim kebutuhan material tepat ke lokasi proyek Anda.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm text-slate-900">Perhitungan RAB Transparan</h4>
+                      <p className="text-xs text-slate-500">Rancangan anggaran detail, jelas per item pekerjaan tanpa manipulasi.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4">
+                  <Link
+                    to="/perusahaan"
+                    className="inline-flex items-center gap-2 bg-[#0f172a] hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-wider transition-all"
+                  >
+                    <span>Baca Profil Lengkap</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Why Choose Us (Keunggulan) */}
+        <section className="py-20 bg-[#0f172a] text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 font-bold text-xs uppercase tracking-wider mb-3">
+                <Sparkles className="w-3.5 h-3.5" /> Keunggulan Kami
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+                Mengapa Memilih CV Modern Jaya Baru?
+              </h2>
+              <p className="text-slate-400 text-sm mt-3">
+                Kualitas tanpa kompromi untuk memastikan setiap rupiah investasi bangunan Anda berharga dan bertahan lama.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {advantages.map((adv, index) => {
+                const AdvIcon = adv.icon;
+                return (
+                  <div
+                    key={index}
+                    className="p-6 rounded-2xl bg-[#1e293b]/70 border border-slate-700 hover:border-orange-500/60 transition-all group"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center mb-4 group-hover:bg-orange-500 group-hover:text-white transition-colors">
+                      <AdvIcon className="w-6 h-6 stroke-[2]" />
+                    </div>
+                    <h3 className="font-bold text-base text-white mb-2">{adv.title}</h3>
+                    <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">{adv.desc}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. CTA Section */}
+        <section className="py-20 bg-gradient-to-r from-orange-600 via-amber-600 to-red-600 text-white">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+              Siap Mewujudkan Bangunan Kokoh & Pengecatan Elegan?
+            </h2>
+            <p className="text-orange-100 text-base sm:text-lg max-w-2xl mx-auto font-normal">
+              Hubungi tim {companyProfile?.company_name || "CV Modern Jaya Baru"} sekarang. Kami siap membantu mulai dari perhitungan estimasi biaya (RAB), pemilihan warna cat, hingga pengerjaan tuntas bergaransi.
+            </p>
+          </div>
+        </section>
+
+        {/* 5. Google Maps - Office Location */}
+        <section id="lokasi" className="py-20 bg-white scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-3xl mx-auto mb-12">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+                <MapPin className="w-4 h-4" /> Lokasi Kantor
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+                Kunjungi Kantor Kami
+              </h2>
+              <p className="text-slate-600 mt-3 text-sm sm:text-base">
+                Jl. Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320
+              </p>
+            </div>
+
+            <div className="grid lg:grid-cols-5 gap-8">
+              {/* Map Info */}
+              <div className="lg:col-span-2 space-y-6">
+                <div className="bg-orange-50 rounded-2xl p-6 border border-orange-200">
+                  <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <MapPin className="w-5 h-5 text-orange-600" /> Alamat Kantor
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    Jl. Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3 text-sm text-slate-600">
+                    <Clock className="w-4 h-4 text-orange-500 flex-shrink-0" />
+                    <span>Senin - Sabtu: 08.30 - 17.30 WIB</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm text-slate-600">
+                    <Mail className="w-4 h-4 text-orange-500 flex-shrink-0" />
+                    <span>cv.modernjaya@gmail.com</span>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => {
+                    if (navigator.geolocation) {
+                      navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                          const { latitude, longitude } = position.coords;
+                          window.open(
+                            `https://www.google.com/maps/dir/?api=1&destination=Jl.+Kampus+UNIDA+Nomor+16,+Gampong+Lamteumen+Timur,+Kecamatan+Jaya+Baru,+Kota+Banda+Aceh,+Aceh+23320&origin=${latitude},${longitude}`,
+                            '_blank'
+                          );
+                        },
+                        () => {
+                          window.open(
+                            'https://www.google.com/maps/place/Jl.+Kampus+UNIDA+Nomor+16,+Gampong+Lamteumen+Timur,+Kecamatan+Jaya+Baru,+Kota+Banda+Aceh,+Aceh+23320',
+                            '_blank'
+                          );
+                        }
+                      );
+                    } else {
+                      window.open(
+                        'https://www.google.com/maps/place/Jl.+Kampus+UNIDA+Nomor+16,+Gampong+Lamteumen+Timur,+Kecamatan+Jaya+Baru,+Kota+Banda+Aceh,+Aceh+23320',
+                        '_blank'
+                      );
+                    }
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
                 >
-                  + Tambah Eksekutif
-                </Button>
+                  <Navigation className="w-4 h-4" />
+                  Navigasi ke Kantor
+                </button>
               </div>
-            </CardContent>
-          </Card>
 
-          {/* Public Panel Login Card */}
-          <Card className="bg-white rounded-2xl shadow-sm border border-border hover:shadow-lg transition-all cursor-pointer group"
-            onClick={() => navigate("/admin/public-login")}
-          >
-            <CardHeader className="px-6 py-4 border-b border-border">
-              <CardTitle className="font-black text-slate-900 flex items-center gap-2">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center">
-                  <Globe className="w-5 h-5" />
-                </div>
-                Panel Publik
-              </CardTitle>
-              <CardDescription className="text-slate-500 text-sm">
-                Login ke halaman publik yang tersinkronisasi dengan data admin
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="px-6 py-4">
-              <div className="flex items-center justify-between">
-                <div className="space-y-1">
-                  <p className="text-sm font-medium text-slate-900">Akses Halaman Publik</p>
-                  <p className="text-xs text-slate-500">Lihat tampilan publik dengan data terbaru</p>
-                </div>
-                <ArrowRight className="w-5 h-5 text-orange-500 group-hover:translate-x-1 transition-transform" />
+              {/* Google Maps Embed */}
+              <div className="lg:col-span-3 rounded-2xl overflow-hidden border border-orange-200 shadow-lg h-96">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.06875821888!2d95.319042!3d5.550012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMzMnMDguMCJTIDk1wrAxJzE0LjAiVw!5e0!3m2!1sid!2sid!4v1726300800000!5m2!1sid!2sid"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full"
+                  title="Lokasi Kantor CV Modern Jaya Baru"
+                />
               </div>
-            </CardContent>
-          </Card>
-
-        </div>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );
