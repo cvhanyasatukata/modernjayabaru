@@ -28,6 +28,30 @@ const Pelayanan = () => {
     };
 
     fetchData();
+
+    const channel = supabase
+      .channel("services-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "services" },
+        (payload) => {
+          const newService = payload.new as Service;
+          if (payload.eventType === "DELETE") {
+            setServices((current) => current.filter((s) => s.id !== newService.id));
+          } else if (payload.eventType === "INSERT") {
+            setServices((current) => [...current, newService]);
+          } else {
+            setServices((current) =>
+              current.map((s) => (s.id === newService.id ? newService : s))
+            );
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   return (

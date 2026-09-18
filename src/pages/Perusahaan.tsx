@@ -23,6 +23,13 @@ interface CompanyProfile {
   misi: string;
 }
 
+interface Executive {
+  id: string;
+  role: string;
+  name: string;
+  sort_order: number;
+}
+
 const Perusahaan = () => {
   const location = useLocation();
 
@@ -30,7 +37,39 @@ const Perusahaan = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const { data, error } = await supabase.from("company_profile").select("*").single();
+
+        if (data) setCompanyProfile(data);
+        if (error) console.error("Error fetching data:", error);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     fetchData();
+
+    const channel = supabase
+      .channel("company_profile-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "company_profile" },
+        (payload) => {
+          const newProfile = payload.new as CompanyProfile;
+          if (payload.eventType !== "DELETE") {
+            setCompanyProfile(newProfile);
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   useEffect(() => {
@@ -45,20 +84,6 @@ const Perusahaan = () => {
       window.scrollTo(0, 0);
     }
   }, [loading, location]);
-
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const { data, error } = await supabase.from("company_profile").select("*").single();
-
-      if (data) setCompanyProfile(data);
-      if (error) console.error("Error fetching data:", error);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   // Fetch organization from Supabase
   const [organization, setOrganization] = useState<
@@ -84,7 +109,7 @@ const Perusahaan = () => {
 
         if (data) {
           setOrganization(
-            data.map((exec: any) => ({
+            data.map((exec: Executive) => ({
               name: exec.name,
               role: exec.role,
               icon: User,
@@ -100,6 +125,40 @@ const Perusahaan = () => {
     };
 
     fetchOrganization();
+
+    const channel = supabase
+      .channel("company_executives-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "company_executives" },
+        (payload) => {
+          const newExec = payload.new as Executive;
+          if (payload.eventType === "DELETE") {
+            setOrganization((current) => current.filter((o) => o.name !== newExec.name));
+          } else if (payload.eventType === "INSERT") {
+            setOrganization((current) => [
+              ...current,
+              {
+                name: newExec.name,
+                role: newExec.role,
+                icon: User,
+                color: "from-orange-600 to-amber-600",
+                border: "border-orange-400",
+                bg: "bg-white/20",
+              },
+            ]);
+          } else {
+            setOrganization((current) =>
+              current.map((o) => (o.name === newExec.name ? { ...o, name: newExec.name, role: newExec.role } : o))
+            );
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   if (loading) {

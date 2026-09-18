@@ -81,7 +81,31 @@ export function useHomeSections() {
 
   useEffect(() => {
     fetchSections();
-  }, [fetchSections]);
+
+    const channel = supabase
+      .channel("home_sections-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "home_sections" },
+        (payload) => {
+          const newSection = payload.new as HomeSection;
+          if (payload.eventType === "DELETE") {
+            setSections((current) => current.filter((s) => s.id !== newSection.id));
+          } else if (payload.eventType === "INSERT") {
+            setSections((current) => [newSection, ...current]);
+          } else {
+            setSections((current) =>
+              current.map((s) => (s.id === newSection.id ? newSection : s))
+            );
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, []);
 
   return {
     sections,

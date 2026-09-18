@@ -36,6 +36,30 @@ const News = () => {
     };
 
     fetchNews();
+
+    const channel = supabase
+      .channel("news-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "news" },
+        (payload) => {
+          const newItem = payload.new as NewsItem;
+          if (payload.eventType === "DELETE") {
+            setNews((current) => current.filter((n) => n.id !== newItem.id));
+          } else if (payload.eventType === "INSERT") {
+            setNews((current) => [newItem, ...current]);
+          } else {
+            setNews((current) =>
+              current.map((n) => (n.id === newItem.id ? newItem : n))
+            );
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   return (

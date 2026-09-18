@@ -65,6 +65,30 @@ const Proyek = () => {
     };
 
     fetchData();
+
+    const channel = supabase
+      .channel("projects-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "projects" },
+        (payload) => {
+          const newProject = payload.new as Project;
+          if (payload.eventType === "DELETE") {
+            setProjects((current) => current.filter((p) => p.id !== newProject.id));
+          } else if (payload.eventType === "INSERT") {
+            setProjects((current) => [newProject, ...current]);
+          } else {
+            setProjects((current) =>
+              current.map((p) => (p.id === newProject.id ? newProject : p))
+            );
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   return (

@@ -76,6 +76,24 @@ const Index = () => {
 
   useEffect(() => {
     fetchData();
+
+    const profileChannel = supabase
+      .channel("company_profile-realtime-index")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "company_profile" },
+        (payload) => {
+          const newProfile = payload.new as CompanyProfile;
+          if (payload.eventType !== "DELETE") {
+            setCompanyProfile(newProfile);
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(profileChannel);
+    };
   }, []);
 
   const fetchData = async () => {

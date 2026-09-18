@@ -36,6 +36,30 @@ const Pajak = () => {
     };
 
     fetchPajak();
+
+    const channel = supabase
+      .channel("pajak-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "pajak" },
+        (payload) => {
+          const newItem = payload.new as PajakItem;
+          if (payload.eventType === "DELETE") {
+            setPajak((current) => current.filter((p) => p.id !== newItem.id));
+          } else if (payload.eventType === "INSERT") {
+            setPajak((current) => [newItem, ...current]);
+          } else {
+            setPajak((current) =>
+              current.map((p) => (p.id === newItem.id ? newItem : p))
+            );
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   return (

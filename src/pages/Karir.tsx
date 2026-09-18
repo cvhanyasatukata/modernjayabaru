@@ -37,6 +37,30 @@ const Karir = () => {
     };
 
     fetchJobs();
+
+    const channel = supabase
+      .channel("jobs-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "jobs" },
+        (payload) => {
+          const newJob = payload.new as Job;
+          if (payload.eventType === "DELETE") {
+            setJobs((current) => current.filter((j) => j.id !== newJob.id));
+          } else if (payload.eventType === "INSERT") {
+            setJobs((current) => [newJob, ...current]);
+          } else {
+            setJobs((current) =>
+              current.map((j) => (j.id === newJob.id ? newJob : j))
+            );
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   // Group jobs by department dynamically
