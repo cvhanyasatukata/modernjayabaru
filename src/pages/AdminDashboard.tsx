@@ -279,62 +279,62 @@ const AdminDashboard = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Keunggulan (Advantages)</h3>
             <div id="advantages-list">
-              {(section.metadata.items as AdvantageItem[] || []).map((item, index) => (
+              {((section.metadata?.items as AdvantageItem[]) || []).map((item, index) => (
                 <div key={index} className="p-4 bg-gray-50 rounded-lg mb-4">
                   <div className="flex justify-between items-start mb-2">
                     <h4 className="font-medium">Item {index + 1}</h4>
                     <button
                       onClick={() => {
-                        const items = [...(section.metadata.items as AdvantageItem[])];
-                        items.splice(index, 1);
-                        updateSection(section.id, { metadata: { ...section.metadata, items } });
-                      }}
-                      className="inline-flex items-center gap-1 text-sm text-red-600 hover:text-red-800"
-                    >
-                      <Trash2 className="w-4 h-4" /> Hapus
-                    </button>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Input
-                        placeholder="Icon (e.g., Award, HardHat)"
-                        value={item.icon}
-                        onChange={(e) => {
-                          const items = [...(section.metadata.items as AdvantageItem[])];
-                          items[index] = { ...items[index], icon: e.target.value };
-                          updateSection(section.id, { metadata: { ...section.metadata, items } });
-                        }}
-                      />
-                    </div>
-                    <div>
-                      <Input
-                        placeholder="Judul"
-                        value={item.title}
-                        onChange={(e) => {
-                          const items = [...(section.metadata.items as AdvantageItem[])];
-                          items[index] = { ...items[index], title: e.target.value };
-                          updateSection(section.id, { metadata: { ...section.metadata, items } });
-                        }}
-                      />
-                    </div>
-                  </div>
-                  <div className="mt-2">
-                    <Textarea
-                      placeholder="Deskripsi"
-                      value={item.desc}
-                      onChange={(e) => {
-                        const items = [...(section.metadata.items as AdvantageItem[])];
-                        items[index] = { ...items[index], desc: e.target.value };
-                        updateSection(section.id, { metadata: { ...section.metadata, items } });
-                      }}
-                      className="min-h-[60px]"
-                    />
-                  </div>
-                </div>
-              ))}
-              <button
-                onClick={() => {
-                  const items = [...(section.metadata.items as AdvantageItem[]), { icon: "", title: "", desc: "" }];
+                        const items = [...((section.metadata?.items as AdvantageItem[]) || [])];
+                                                items.splice(index, 1);
+                                                updateSection(section.id, { metadata: { ...section.metadata, items } });
+                                              }}
+                                              className="inline-flex items-center gap-1 text-sm text-red-600 hover:text-red-800"
+                                            >
+                                              <Trash2 className="w-4 h-4" /> Hapus
+                                            </button>
+                                          </div>
+                                          <div className="grid grid-cols-2 gap-4">
+                                            <div>
+                                              <Input
+                                                placeholder="Icon (e.g., Award, HardHat)"
+                                                value={item.icon}
+                                                onChange={(e) => {
+                                                  const items = [...((section.metadata?.items as AdvantageItem[]) || [])];
+                                                  items[index] = { ...items[index], icon: e.target.value };
+                                                  updateSection(section.id, { metadata: { ...section.metadata, items } });
+                                                }}
+                                              />
+                                            </div>
+                                            <div>
+                                              <Input
+                                                placeholder="Judul"
+                                                value={item.title}
+                                                onChange={(e) => {
+                                                  const items = [...((section.metadata?.items as AdvantageItem[]) || [])];
+                                                  items[index] = { ...items[index], title: e.target.value };
+                                                  updateSection(section.id, { metadata: { ...section.metadata, items } });
+                                                }}
+                                              />
+                                            </div>
+                                          </div>
+                                          <div className="mt-2">
+                                            <Textarea
+                                              placeholder="Deskripsi"
+                                              value={item.desc}
+                                              onChange={(e) => {
+                                                const items = [...((section.metadata?.items as AdvantageItem[]) || [])];
+                                                items[index] = { ...items[index], desc: e.target.value };
+                                                updateSection(section.id, { metadata: { ...section.metadata, items } });
+                                              }}
+                                              className="min-h-[60px]"
+                                            />
+                                          </div>
+                                        </div>
+                                      ))}
+                                      <button
+                                        onClick={() => {
+                                          const items = [...((section.metadata?.items as AdvantageItem[]) || []), { icon: "", title: "", desc: "" }];
                   updateSection(section.id, { metadata: { ...section.metadata, items } });
                 }}
                 className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
@@ -349,47 +349,47 @@ const AdminDashboard = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Fitur Unggulan (Features)</h3>
             <div id="features-list">
-              {(section.metadata.items as FeatureItem[] || []).map((item, index) => (
+              {((section.metadata?.items as FeatureItem[]) || []).map((item, index) => (
                 <div key={index} className="p-4 bg-gray-50 rounded-lg mb-4">
                   <div className="flex justify-between items-start mb-2">
                     <h4 className="font-medium">Item {index + 1}</h4>
                     <button
                       onClick={() => {
-                        const items = [...(section.metadata.items as FeatureItem[])];
-                        items.splice(index, 1);
-                        updateSection(section.id, { metadata: { ...section.metadata, items } });
-                      }}
-                      className="inline-flex items-center gap-1 text-sm text-red-600 hover:text-red-800"
-                    >
-                      <Trash2 className="w-4 h-4" /> Hapus
-                    </button>
-                  </div>
-                  <div className="space-y-3">
-                    <Input
-                      placeholder="Judul Fitur"
-                      value={item.title}
-                      onChange={(e) => {
-                        const items = [...(section.metadata.items as FeatureItem[])];
-                        items[index] = { ...items[index], title: e.target.value };
-                        updateSection(section.id, { metadata: { ...section.metadata, items } });
-                      }}
-                    />
-                    <Textarea
-                      placeholder="Deskripsi Fitur"
-                      value={item.desc}
-                      onChange={(e) => {
-                        const items = [...(section.metadata.items as FeatureItem[])];
-                        items[index] = { ...items[index], desc: e.target.value };
-                        updateSection(section.id, { metadata: { ...section.metadata, items } });
-                      }}
-                      className="min-h-[60px]"
-                    />
-                  </div>
-                </div>
-              ))}
-              <button
-                onClick={() => {
-                  const items = [...(section.metadata.items as FeatureItem[]), { title: "", desc: "" }];
+                        const items = [...((section.metadata?.items as FeatureItem[]) || [])];
+                                                items.splice(index, 1);
+                                                updateSection(section.id, { metadata: { ...section.metadata, items } });
+                                              }}
+                                              className="inline-flex items-center gap-1 text-sm text-red-600 hover:text-red-800"
+                                            >
+                                              <Trash2 className="w-4 h-4" /> Hapus
+                                            </button>
+                                          </div>
+                                          <div className="space-y-3">
+                                            <Input
+                                              placeholder="Judul Fitur"
+                                              value={item.title}
+                                              onChange={(e) => {
+                                                const items = [...((section.metadata?.items as FeatureItem[]) || [])];
+                                                items[index] = { ...items[index], title: e.target.value };
+                                                updateSection(section.id, { metadata: { ...section.metadata, items } });
+                                              }}
+                                            />
+                                            <Textarea
+                                              placeholder="Deskripsi Fitur"
+                                              value={item.desc}
+                                              onChange={(e) => {
+                                                const items = [...((section.metadata?.items as FeatureItem[]) || [])];
+                                                items[index] = { ...items[index], desc: e.target.value };
+                                                updateSection(section.id, { metadata: { ...section.metadata, items } });
+                                              }}
+                                              className="min-h-[60px]"
+                                            />
+                                          </div>
+                                        </div>
+                                      ))}
+                                      <button
+                                        onClick={() => {
+                                          const items = [...((section.metadata?.items as FeatureItem[]) || []), { title: "", desc: "" }];
                   updateSection(section.id, { metadata: { ...section.metadata, items } });
                 }}
                 className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
@@ -708,7 +708,7 @@ const AdminDashboard = () => {
                       <div>
                         <h4 className="font-semibold mb-2">Keunggulan:</h4>
                         <div className="space-y-2">
-                          {(section.metadata.items as AdvantageItem[] || []).map((item, index) => (
+                          {((section.metadata?.items as AdvantageItem[]) || []).map((item, index) => (
                             <div key={index} className="pl-4">
                               <span className="font-medium">{item.title}</span>: {item.desc}
                             </div>
@@ -720,11 +720,11 @@ const AdminDashboard = () => {
                       <div>
                         <h4 className="font-semibold mb-2">Fitur:</h4>
                         <div className="space-y-2">
-                          {(section.metadata.items as FeatureItem[] || []).map((item, index) => (
-                            <div key={index} className="pl-4">
-                              <span className="font-medium">{item.title}</span>: {item.desc}
-                            </div>
-                          ))}
+                          {((section.metadata?.items as FeatureItem[]) || []).map((item, index) => (
+                                                      <div key={index} className="pl-4">
+                                                        <span className="font-medium">{item.title}</span>: {item.desc}
+                                                      </div>
+                                                    ))}
                         </div>
                       </div>
                     )}

@@ -398,7 +398,7 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features?.metadata.items?.map((item: { title: string; desc: string }, index: number) => (
+            {features.map((item: { title: string; desc: string }, index: number) => (
               <div key={index} className="p-6 rounded-2xl bg-white border border-orange-200 shadow-sm hover:shadow-md transition-shadow">
                 <h3 className="font-bold text-base text-slate-900 mb-2">{item.title}</h3>
                 <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">{item.desc}</p>
