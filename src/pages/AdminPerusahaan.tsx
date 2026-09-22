@@ -135,12 +135,11 @@ const AdminPerusahaan = () => {
       if (profileError) throw profileError;
 
       // 2. Save executives
-      await supabase.from("company_executives").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+      await supabase.from("company_executives").delete();
 
       if (executives.length > 0) {
         const { error: execError } = await supabase.from("company_executives").insert(
           executives.map((exec, idx) => ({
-            id: exec.id || `exec-${idx}`,
             role: exec.role,
             name: exec.name,
             sort_order: idx + 1,
