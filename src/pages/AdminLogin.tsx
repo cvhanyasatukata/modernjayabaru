@@ -15,35 +15,69 @@ import { supabase } from "@/integrations/supabase/client";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
-  const [username, setUsername] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(false);
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setIsLoading(true);
 
-    if (!username || !password) {
-      setError("Mohon isi semua field");
+    if (!identifier || !password) {
+      setError("Mohon isi email dan password");
       setIsLoading(false);
       return;
     }
 
-    const { data, error: signInError } = await supabase.auth.signInWithPassword({
-      email: username,
-      password: password,
-    });
+    try {
+      // Try sign in first
+      const { data, error: signInError } = await supabase.auth.signInWithPassword({
+        email: identifier,
+        password: password,
+      });
 
-    if (signInError) {
-      setError(signInError.message);
+      if (signInError) {
+        // If user not found, try sign up
+        if (signInError.message.includes("User not found") || signInError.message.includes("Invalid login credentials")) {
+          const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
+            email: identifier,
+            password: password,
+            options: {
+              emailRedirectTo: window.location.origin + "/admin/dashboard",
+            },
+          });
+
+          if (signUpError) {
+            setError(signUpError.message);
+            setIsLoading(false);
+            return;
+          }
+
+          // Sign up sent confirmation email - ask user to check email
+          // For immediate access, we'll auto-sign in the user if session exists
+          if (signUpData.user && signUpData.session) {
+            navigate("/admin/dashboard");
+          } else {
+            setError("Akun berhasil dibuat. Silakan cek email untuk verifikasi, atau gunakan login ulang.");
+            setIsLoading(false);
+          }
+          return;
+        }
+
+        setError(signInError.message);
+        setIsLoading(false);
+        return;
+      }
+
+      if (data.session) {
+        navigate("/admin/dashboard");
+      }
+    } catch (err) {
+      setError("Terjadi kesalahan saat login");
       setIsLoading(false);
-      return;
-    }
-
-    if (data.session) {
-      navigate("/admin/dashboard");
     }
   };
 
@@ -79,7 +113,7 @@ const AdminLogin = () => {
           </CardHeader>
 
           <CardContent className="pt-0">
-            <form onSubmit={handleLogin} className="space-y-5">
+            <form onSubmit={handleAuth} className="space-y-5">
               <div className="space-y-2">
                 <Label className="text-sm font-semibold text-slate-700">
                   Email
@@ -89,8 +123,8 @@ const AdminLogin = () => {
                   <Input
                     type="email"
                     placeholder="Masukkan email"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
+                    value={identifier}
+                    onChange={(e) => setIdentifier(e.target.value)}
                     className="pl-10 h-11 rounded-lg border-slate-300 focus:border-orange-500 focus:ring-orange-500"
                   />
                 </div>
@@ -131,11 +165,40 @@ const AdminLogin = () => {
                 <a
                   href="#"
                   className="text-orange-600 hover:text-orange-700 font-medium transition-colors"
+                  onClick={() => setIsSignUp(!isSignUp)}
                 >
-                  Lupa password?
+                  {isSignUp ? "Sudah punya akun? Login" : "Belum punya akun? Daftar"}
                 </a>
               </div>
 
+              {/* Signup/Toggle Section */}
+              {isSignUp && (
+                <div className="pt-4 border-t border-slate-200">
+                  <h3 className="text-sm font-medium text-slate-700 text-center">Buat Akun Admin</h3>
+                  <p className="text-xs text-slate-500 text-center mb-4">
+                    Daftar untuk mendapatkan akses ke panel administrasi
+                  </p>
+                  <Button
+                    type="submit"
+                    disabled={isLoading}
+                    className="w-full h-10 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 text-sm uppercase tracking-wide"
+                  >
+                    {isLoading ? (
+                      <span className="flex items-center gap-2">
+                        <span className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></span>
+                        Membuat akun...
+                      </span>
+                    ) : (
+                      <span className="flex items-center justify-center gap-2">
+                        <span>Daftar dengan Email</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </span>
+                    )}
+                  </Button>
+                </div>
+              )}
+
+              {/* Login Button */}
               <Button
                 type="submit"
                 disabled={isLoading}
