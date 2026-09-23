@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Hero } from "@/components/layout/Hero";
 import { AdminNavigation } from "@/components/layout/AdminNavigation";
@@ -20,6 +20,7 @@ import {
   Trash2,
   Edit,
   Upload,
+  LogOut,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -49,6 +50,7 @@ const iconOptions = [
 const AdminDashboard = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [sessionChecked, setSessionChecked] = useState(false);
   const {
     sections,
     loading,
@@ -60,6 +62,19 @@ const AdminDashboard = () => {
     reorderSections,
     refetch,
   } = useHomeSections();
+  
+  // Check auth session on mount
+  useEffect(() => {
+    const checkSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        navigate("/admin/login", { replace: true });
+      }
+      setSessionChecked(true);
+    };
+    
+    checkSession();
+  }, [navigate]);
 
   const [editingSectionId, setEditingSectionId] = useState<string | null>(null);
   const [newSection, setNewSection] = useState<Omit<HomeSection, "id" | "created_at" | "updated_at">>({
