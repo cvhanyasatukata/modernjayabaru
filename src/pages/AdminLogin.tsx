@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { supabase } from "@/integrations/supabase/client";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
@@ -19,39 +20,41 @@ const AdminLogin = () => {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
-      e.preventDefault();
-      setError("");
-      setIsLoading(true);
-  
-      // Simple validation
-      if (!username || !password) {
-        setError("Mohon isi semua field");
-        setIsLoading(false);
-        return;
-      }
-  
-      // Simulate login check
-      setTimeout(() => {
-        if (username === "cvmodernjayabaru@gmail.com" && password === "cvmodernjayabaru@2026") {
-          navigate("/admin/dashboard");
-        } else {
-          setError("Username atau password salah");
-          setIsLoading(false);
-        }
-      }, 1000);
-    };
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setIsLoading(true);
+
+    if (!username || !password) {
+      setError("Mohon isi semua field");
+      setIsLoading(false);
+      return;
+    }
+
+    const { data, error: signInError } = await supabase.auth.signInWithPassword({
+      email: username,
+      password: password,
+    });
+
+    if (signInError) {
+      setError(signInError.message);
+      setIsLoading(false);
+      return;
+    }
+
+    if (data.session) {
+      navigate("/admin/dashboard");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
-      {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl"></div>
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl"></div>
       </div>
 
       <div className="relative w-full max-w-md">
-        {/* Logo & Brand */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-xl mb-4">
             <Building2 className="w-8 h-8" />
@@ -62,7 +65,6 @@ const AdminLogin = () => {
           <p className="text-slate-400 text-sm mt-1">Panel Administrasi</p>
         </div>
 
-        {/* Login Card */}
         <Card className="bg-white/95 backdrop-blur-sm border-slate-200 shadow-2xl rounded-2xl">
           <CardHeader className="space-y-1 pb-6">
             <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-orange-100 text-orange-600 mx-auto mb-3">
@@ -78,16 +80,15 @@ const AdminLogin = () => {
 
           <CardContent className="pt-0">
             <form onSubmit={handleLogin} className="space-y-5">
-              {/* Username Field */}
               <div className="space-y-2">
                 <Label className="text-sm font-semibold text-slate-700">
-                  Username
+                  Email
                 </Label>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <Input
-                    type="text"
-                    placeholder="Masukkan username"
+                    type="email"
+                    placeholder="Masukkan email"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     className="pl-10 h-11 rounded-lg border-slate-300 focus:border-orange-500 focus:ring-orange-500"
@@ -95,7 +96,6 @@ const AdminLogin = () => {
                 </div>
               </div>
 
-              {/* Password Field */}
               <div className="space-y-2">
                 <Label className="text-sm font-semibold text-slate-700">
                   Password
@@ -112,14 +112,12 @@ const AdminLogin = () => {
                 </div>
               </div>
 
-              {/* Error Message */}
               {error && (
                 <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm flex items-center gap-2">
                   <span>{error}</span>
                 </div>
               )}
 
-              {/* Remember Me & Forgot Password */}
               <div className="flex items-center justify-between text-sm">
                 <label className="flex items-center gap-2 cursor-pointer group">
                   <input
@@ -138,7 +136,6 @@ const AdminLogin = () => {
                 </a>
               </div>
 
-              {/* Login Button */}
               <Button
                 type="submit"
                 disabled={isLoading}
@@ -158,25 +155,26 @@ const AdminLogin = () => {
               </Button>
             </form>
 
-            {/* Divider */}
-                        <div className="relative my-6">
-                          <div className="absolute inset-0 flex items-center">
-                            <div className="w-full border-t border-slate-200"></div>
-                          </div>
-                          <div className="relative flex justify-center text-xs">
-                            <span className="bg-white px-2 text-slate-400">Informasi Login</span>
-                          </div>
-                        </div>
-            
-                        <div className="p-4 rounded-lg bg-slate-50 border border-slate-200">
-                          <p className="text-xs text-slate-500 text-center">
-                            Hubungi administrator untuk mendapatkan kredensial login.
-                          </p>
-                        </div>
-                      </CardContent>
-                    </Card>
+            <div className="relative my-6">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-slate-200"></div>
+              </div>
+              <div className="relative flex justify-center text-xs">
+                <span className="bg-white px-2 text-slate-400">Kredensial Admin</span>
+              </div>
+            </div>
 
-        {/* Footer */}
+            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200">
+              <p className="text-xs text-slate-500 text-center">
+                Email: <strong>admin@cvmodernjayabaru.com</strong>
+              </p>
+              <p className="text-xs text-slate-500 text-center mt-1">
+                Password: <strong>admin123</strong>
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
         <div className="text-center mt-6 text-slate-500 text-xs">
           <p>© 2026 CV MODERN JAYA BARU — All Rights Reserved</p>
           <p className="mt-1 text-slate-400">
