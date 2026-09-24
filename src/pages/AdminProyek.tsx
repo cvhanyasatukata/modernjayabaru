@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Building2, ArrowLeft, Save } from "lucide-react";
+import { Building2, ArrowLeft, Save, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,15 +33,16 @@ const AdminProyek = () => {
   const { toast } = useToast();
 
   const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [newProject, setNewProject] = useState<NewProjectForm>({
-    title: "",
-    category: "",
-    location: "",
-    year: "",
-    image: "",
-    description: "",
-  });
+    const [loading, setLoading] = useState(true);
+    const [newProject, setNewProject] = useState<NewProjectForm>({
+      title: "",
+      category: "",
+      location: "",
+      year: "",
+      image: "",
+      description: "",
+    });
+    const [previewImage, setPreviewImage] = useState<string | null>(null);
 
   useEffect(() => {
     fetchProjects();
@@ -77,61 +78,75 @@ const AdminProyek = () => {
   };
 
   const handleAddProject = async () => {
-    try {
-      const { data, error } = await supabase
-        .from("projects")
-        .insert({
-          ...newProject,
-          image: newProject.image || "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80",
-        })
-        .select()
-        .single();
-
-      if (error) throw error;
-
-      if (data) {
-        setProjects([...projects, data as Project]);
-        setNewProject({
-          title: "",
-          category: "",
-          location: "",
-          year: "",
-          image: "",
-          description: "",
-        });
+      try {
+        const { data, error } = await supabase
+          .from("projects")
+          .insert({
+            ...newProject,
+            image: newProject.image || "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80",
+          })
+          .select()
+          .single();
+  
+        if (error) throw error;
+  
+        if (data) {
+          setProjects([...projects, data as Project]);
+          setNewProject({
+            title: "",
+            category: "",
+            location: "",
+            year: "",
+            image: "",
+            description: "",
+          });
+          setPreviewImage(null);
+          toast({
+            title: "Berhasil!",
+            description: "Proyek baru berhasil ditambahkan dan tersinkronisasi dengan panel publik.",
+          });
+        }
+      } catch (error) {
+        console.error("Error adding project:", error);
         toast({
-          title: "Berhasil!",
-          description: "Proyek baru berhasil ditambahkan dan tersinkronisasi dengan panel publik.",
+          title: "Error",
+          description: "Gagal menambahkan proyek.",
+          variant: "destructive",
         });
       }
-    } catch (error) {
-      console.error("Error adding project:", error);
-      toast({
-        title: "Error",
-        description: "Gagal menambahkan proyek.",
-        variant: "destructive",
-      });
-    }
-  };
+    };
 
   const handleDelete = async (id: string) => {
-    try {
-      const { error } = await supabase.from("projects").delete().eq("id", id);
-      if (error) throw error;
-      setProjects(projects.filter((p) => p.id !== id));
-      toast({
-        title: "Dihapus",
-        description: "Proyek berhasil dihapus dari panel publik.",
-      });
-    } catch (error) {
-      console.error("Error deleting project:", error);
-      toast({
-        title: "Error",
-        description: "Gagal menghapus proyek.",
-        variant: "destructive",
-      });
-    }
-  };
+      try {
+        const { error } = await supabase.from("projects").delete().eq("id", id);
+        if (error) throw error;
+        setProjects(projects.filter((p) => p.id !== id));
+        toast({
+          title: "Dihapus",
+          description: "Proyek berhasil dihapus dari panel publik.",
+        });
+      } catch (error) {
+        console.error("Error deleting project:", error);
+        toast({
+          title: "Error",
+          description: "Gagal menghapus proyek.",
+          variant: "destructive",
+        });
+      }
+    };
+  
+    const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const result = reader.result as string;
+          setPreviewImage(result);
+          setNewProject({ ...newProject, image: result });
+        };
+        reader.readAsDataURL(file);
+      }
+    };
 
   if (loading) {
     return (
@@ -240,12 +255,27 @@ const AdminProyek = () => {
               </div>
             </div>
             <div className="space-y-2">
-              <Label>URL Gambar</Label>
-              <Input
-                value={newProject.image}
-                onChange={(e) => setNewProject({ ...newProject, image: e.target.value })}
-                placeholder="https://example.com/image.jpg"
-              />
+              <Label>Gambar Proyek</Label>
+              <div className="flex items-center gap-3">
+                <Input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageUpload}
+                  className="hidden"
+                  id="project-image-upload"
+                />
+                <label
+                  htmlFor="project-image-upload"
+                  className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                >
+                  <Upload className="w-4 h-4" /> Upload Gambar
+                </label>
+              </div>
+              {previewImage && (
+                <div className="mt-2">
+                  <img src={previewImage} alt="Preview" className="max-w-xs rounded border" />
+                </div>
+              )}
             </div>
             <div className="space-y-2">
               <Label>Description</Label>
