@@ -51,6 +51,19 @@ const AdminDashboard = () => {
   const [sessionChecked, setSessionChecked] = useState(false);
   const [isSessionLoading, setIsSessionLoading] = useState(true);
   
+  // Call useHomeSections at the top level - hooks must be called in the same order every render
+  const {
+    sections,
+    loading,
+    error,
+    getSection,
+    addSection,
+    updateSection,
+    deleteSection,
+    reorderSections,
+    refetch,
+  } = useHomeSections();
+  
   // Check auth session on mount - must be called at the top level
   useEffect(() => {
     const checkSession = async () => {
@@ -93,18 +106,6 @@ const AdminDashboard = () => {
   if (!sessionChecked) {
     return null; // Will redirect to login
   }
-
-  const {
-    sections,
-    loading,
-    error,
-    getSection,
-    addSection,
-    updateSection,
-    deleteSection,
-    reorderSections,
-    refetch,
-  } = useHomeSections();
 
   const [editingSectionId, setEditingSectionId] = useState<string | null>(null);
   const [newSection, setNewSection] = useState<Omit<HomeSection, "id" | "created_at" | "updated_at">>({
