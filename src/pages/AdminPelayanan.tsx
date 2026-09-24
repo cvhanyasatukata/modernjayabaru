@@ -43,7 +43,10 @@ const AdminPelayanan = () => {
 
   const fetchServices = async () => {
     try {
-      const { data, error } = await supabase.from("services").select("*").order("created_at");
+      const { data, error } = await supabase
+        .from("services")
+        .select("*")
+        .order("created_at", { ascending: true });
       if (error) throw error;
       if (data) setServices(data);
     } catch (error) {
