@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Hero } from "@/components/layout/Hero";
-import { AdminNavigation } from "@/components/layout/AdminNavigation";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -51,6 +49,51 @@ const AdminDashboard = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [sessionChecked, setSessionChecked] = useState(false);
+  const [isSessionLoading, setIsSessionLoading] = useState(true);
+  
+  // Check auth session on mount - must be called at the top level
+  useEffect(() => {
+    const checkSession = async () => {
+      try {
+        const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+        
+        if (sessionError) {
+          console.error("Session check error:", sessionError);
+        }
+        
+        if (!session) {
+          navigate("/admin/login", { replace: true });
+          return;
+        }
+        
+        setSessionChecked(true);
+      } catch (err) {
+        console.error("Error checking session:", err);
+        navigate("/admin/login", { replace: true });
+      } finally {
+        setIsSessionLoading(false);
+      }
+    };
+    
+    checkSession();
+  }, [navigate]);
+
+  // Don't render content until session is verified
+  if (isSessionLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <RefreshCw className="w-8 h-8 animate-spin text-orange-500 mx-auto mb-4" />
+          <p className="text-slate-600">Memeriksa sesi login...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!sessionChecked) {
+    return null; // Will redirect to login
+  }
+
   const {
     sections,
     loading,
@@ -62,19 +105,6 @@ const AdminDashboard = () => {
     reorderSections,
     refetch,
   } = useHomeSections();
-  
-  // Check auth session on mount
-  useEffect(() => {
-    const checkSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        navigate("/admin/login", { replace: true });
-      }
-      setSessionChecked(true);
-    };
-    
-    checkSession();
-  }, [navigate]);
 
   const [editingSectionId, setEditingSectionId] = useState<string | null>(null);
   const [newSection, setNewSection] = useState<Omit<HomeSection, "id" | "created_at" | "updated_at">>({
@@ -154,6 +184,12 @@ const AdminDashboard = () => {
       console.error("Error refetching:", err);
       toast({ title: "Gagal", description: "Gagal menyegarkan data", variant: "destructive" });
     }
+  };
+
+  // Handle logout
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    navigate("/admin/login");
   };
 
   // Render section-specific form fields
@@ -301,55 +337,55 @@ const AdminDashboard = () => {
                     <button
                       onClick={() => {
                         const items = [...((section.metadata?.items as AdvantageItem[]) || [])];
-                                                items.splice(index, 1);
-                                                updateSection(section.id, { metadata: { ...section.metadata, items } });
-                                              }}
-                                              className="inline-flex items-center gap-1 text-sm text-red-600 hover:text-red-800"
-                                            >
-                                              <Trash2 className="w-4 h-4" /> Hapus
-                                            </button>
-                                          </div>
-                                          <div className="grid grid-cols-2 gap-4">
-                                            <div>
-                                              <Input
-                                                placeholder="Icon (e.g., Award, HardHat)"
-                                                value={item.icon}
-                                                onChange={(e) => {
-                                                  const items = [...((section.metadata?.items as AdvantageItem[]) || [])];
-                                                  items[index] = { ...items[index], icon: e.target.value };
-                                                  updateSection(section.id, { metadata: { ...section.metadata, items } });
-                                                }}
-                                              />
-                                            </div>
-                                            <div>
-                                              <Input
-                                                placeholder="Judul"
-                                                value={item.title}
-                                                onChange={(e) => {
-                                                  const items = [...((section.metadata?.items as AdvantageItem[]) || [])];
-                                                  items[index] = { ...items[index], title: e.target.value };
-                                                  updateSection(section.id, { metadata: { ...section.metadata, items } });
-                                                }}
-                                              />
-                                            </div>
-                                          </div>
-                                          <div className="mt-2">
-                                            <Textarea
-                                              placeholder="Deskripsi"
-                                              value={item.desc}
-                                              onChange={(e) => {
-                                                const items = [...((section.metadata?.items as AdvantageItem[]) || [])];
-                                                items[index] = { ...items[index], desc: e.target.value };
-                                                updateSection(section.id, { metadata: { ...section.metadata, items } });
-                                              }}
-                                              className="min-h-[60px]"
-                                            />
-                                          </div>
-                                        </div>
-                                      ))}
-                                      <button
-                                        onClick={() => {
-                                          const items = [...((section.metadata?.items as AdvantageItem[]) || []), { icon: "", title: "", desc: "" }];
+                        items.splice(index, 1);
+                        updateSection(section.id, { metadata: { ...section.metadata, items } });
+                      }}
+                      className="inline-flex items-center gap-1 text-sm text-red-600 hover:text-red-800"
+                    >
+                      <Trash2 className="w-4 h-4" /> Hapus
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Input
+                        placeholder="Icon (e.g., Award, HardHat)"
+                        value={item.icon}
+                        onChange={(e) => {
+                          const items = [...((section.metadata?.items as AdvantageItem[]) || [])];
+                          items[index] = { ...items[index], icon: e.target.value };
+                          updateSection(section.id, { metadata: { ...section.metadata, items } });
+                        }}
+                      />
+                    </div>
+                    <div>
+                      <Input
+                        placeholder="Judul"
+                        value={item.title}
+                        onChange={(e) => {
+                          const items = [...((section.metadata?.items as AdvantageItem[]) || [])];
+                          items[index] = { ...items[index], title: e.target.value };
+                          updateSection(section.id, { metadata: { ...section.metadata, items } });
+                        }}
+                      />
+                    </div>
+                  </div>
+                  <div className="mt-2">
+                    <Textarea
+                      placeholder="Deskripsi"
+                      value={item.desc}
+                      onChange={(e) => {
+                        const items = [...((section.metadata?.items as AdvantageItem[]) || [])];
+                        items[index] = { ...items[index], desc: e.target.value };
+                        updateSection(section.id, { metadata: { ...section.metadata, items } });
+                      }}
+                      className="min-h-[60px]"
+                    />
+                  </div>
+                </div>
+              ))}
+              <button
+                onClick={() => {
+                  const items = [...((section.metadata?.items as AdvantageItem[]) || []), { icon: "", title: "", desc: "" }];
                   updateSection(section.id, { metadata: { ...section.metadata, items } });
                 }}
                 className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
@@ -371,40 +407,40 @@ const AdminDashboard = () => {
                     <button
                       onClick={() => {
                         const items = [...((section.metadata?.items as FeatureItem[]) || [])];
-                                                items.splice(index, 1);
-                                                updateSection(section.id, { metadata: { ...section.metadata, items } });
-                                              }}
-                                              className="inline-flex items-center gap-1 text-sm text-red-600 hover:text-red-800"
-                                            >
-                                              <Trash2 className="w-4 h-4" /> Hapus
-                                            </button>
-                                          </div>
-                                          <div className="space-y-3">
-                                            <Input
-                                              placeholder="Judul Fitur"
-                                              value={item.title}
-                                              onChange={(e) => {
-                                                const items = [...((section.metadata?.items as FeatureItem[]) || [])];
-                                                items[index] = { ...items[index], title: e.target.value };
-                                                updateSection(section.id, { metadata: { ...section.metadata, items } });
-                                              }}
-                                            />
-                                            <Textarea
-                                              placeholder="Deskripsi Fitur"
-                                              value={item.desc}
-                                              onChange={(e) => {
-                                                const items = [...((section.metadata?.items as FeatureItem[]) || [])];
-                                                items[index] = { ...items[index], desc: e.target.value };
-                                                updateSection(section.id, { metadata: { ...section.metadata, items } });
-                                              }}
-                                              className="min-h-[60px]"
-                                            />
-                                          </div>
-                                        </div>
-                                      ))}
-                                      <button
-                                        onClick={() => {
-                                          const items = [...((section.metadata?.items as FeatureItem[]) || []), { title: "", desc: "" }];
+                        items.splice(index, 1);
+                        updateSection(section.id, { metadata: { ...section.metadata, items } });
+                      }}
+                      className="inline-flex items-center gap-1 text-sm text-red-600 hover:text-red-800"
+                    >
+                      <Trash2 className="w-4 h-4" /> Hapus
+                    </button>
+                  </div>
+                  <div className="space-y-3">
+                    <Input
+                      placeholder="Judul Fitur"
+                      value={item.title}
+                      onChange={(e) => {
+                        const items = [...((section.metadata?.items as FeatureItem[]) || [])];
+                        items[index] = { ...items[index], title: e.target.value };
+                        updateSection(section.id, { metadata: { ...section.metadata, items } });
+                      }}
+                    />
+                    <Textarea
+                      placeholder="Deskripsi Fitur"
+                      value={item.desc}
+                      onChange={(e) => {
+                        const items = [...((section.metadata?.items as FeatureItem[]) || [])];
+                        items[index] = { ...items[index], desc: e.target.value };
+                        updateSection(section.id, { metadata: { ...section.metadata, items } });
+                      }}
+                      className="min-h-[60px]"
+                    />
+                  </div>
+                </div>
+              ))}
+              <button
+                onClick={() => {
+                  const items = [...((section.metadata?.items as FeatureItem[]) || []), { title: "", desc: "" }];
                   updateSection(section.id, { metadata: { ...section.metadata, items } });
                 }}
                 className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
@@ -475,34 +511,34 @@ const AdminDashboard = () => {
   }
 
   if (error) {
-      return (
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-          <div className="text-center max-w-md">
-            <div className="bg-red-50 border border-red-200 rounded-xl p-6">
-              <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
-                <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold text-red-800 mb-2">Gagal Memuat Data</h3>
-              <p className="text-red-600 text-sm mb-4 font-mono break-all">{error}</p>
-              <div className="space-y-2">
-                <Button variant="outline" onClick={refetch} className="w-full">
-                  <RefreshCw className="w-4 h-4 mr-2" /> Coba Lagi
-                </Button>
-                <Button variant="secondary" onClick={() => window.location.href = "/admin/login"} className="w-full">
-                  Kembali ke Login
-                </Button>
-              </div>
-              <details className="mt-4 text-left">
-                <summary className="text-xs text-red-500 cursor-pointer">Detail Teknis (klik untuk lihat)</summary>
-                <pre className="mt-2 text-xs bg-red-100 p-3 rounded overflow-auto max-h-40">{error}</pre>
-              </details>
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+        <div className="text-center max-w-md">
+          <div className="bg-red-50 border border-red-200 rounded-xl p-6">
+            <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
+              <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
             </div>
+            <h3 className="text-lg font-semibold text-red-800 mb-2">Gagal Memuat Data</h3>
+            <p className="text-red-600 text-sm mb-4 font-mono break-all">{error}</p>
+            <div className="space-y-2">
+              <Button variant="outline" onClick={refetch} className="w-full">
+                <RefreshCw className="w-4 h-4 mr-2" /> Coba Lagi
+              </Button>
+              <Button variant="secondary" onClick={() => window.location.href = "/admin/login"} className="w-full">
+                Kembali ke Login
+              </Button>
+            </div>
+            <details className="mt-4 text-left">
+              <summary className="text-xs text-red-500 cursor-pointer">Detail Teknis (klik untuk lihat)</summary>
+              <pre className="mt-2 text-xs bg-red-100 p-3 rounded overflow-auto max-h-40">{error}</pre>
+            </details>
           </div>
         </div>
-      );
-    }
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -532,6 +568,14 @@ const AdminDashboard = () => {
             >
               <Save className="w-4 h-4" />
               <span className="text-sm font-medium">Simpan Semua</span>
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleLogout}
+              className="text-slate-300 hover:text-white"
+            >
+              <LogOut className="w-4 h-4" />
             </Button>
           </div>
         </div>
@@ -695,83 +739,93 @@ const AdminDashboard = () => {
 
         {/* Sections List */}
         <div className="space-y-6">
-          {sections.map((section) => (
-            <Card key={section.id} className="border-border">
-              <CardHeader className="px-6 py-4 border-b border-border flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded bg-orange-100 flex items-center justify-center text-orange-600 font-medium">
-                    {section.sort_order}
+          {sections.length === 0 ? (
+            <div className="text-center py-12">
+              <div className="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center mx-auto mb-4">
+                <ShieldCheck className="w-8 h-8 text-orange-600" />
+              </div>
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">Belum ada Section</h3>
+              <p className="text-slate-500 text-sm mb-4">Mulai dengan menambahkan section baru pertama</p>
+            </div>
+          ) : (
+            sections.map((section) => (
+              <Card key={section.id} className="border-border">
+                <CardHeader className="px-6 py-4 border-b border-border flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded bg-orange-100 flex items-center justify-center text-orange-600 font-medium">
+                      {section.sort_order}
+                    </div>
+                    <div>
+                      <h3 className="font-black text-slate-900">{section.section_label || section.section_key}</h3>
+                      <p className="text-sm text-slate-500">Key: {section.section_key}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-black text-slate-900">{section.section_label || section.section_key}</h3>
-                    <p className="text-sm text-slate-500">Key: {section.section_key}</p>
+                  <div className="flex items-center gap-2">
+                    {section.is_active ? (
+                      <span className="px-2 py-0.5 bg-green-100 text-green-800 text-xs rounded">Aktif</span>
+                    ) : (
+                      <span className="px-2 py-0.5 bg-red-100 text-red-800 text-xs rounded">Tidak Aktif</span>
+                    )}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setEditingSectionId(editingSectionId === section.id ? null : section.id)}
+                    >
+                      <Edit className="h-4 w-4 mr-1" /> {editingSectionId === section.id ? "Batal" : "Edit"}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => handleDeleteSection(section.id)}
+                      className="text-red-600 hover:text-red-800"
+                    >
+                      <Trash2 className="h-4 w-4 mr-1" /> Hapus
+                    </Button>
                   </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  {section.is_active ? (
-                    <span className="px-2 py-0.5 bg-green-100 text-green-800 text-xs rounded">Aktif</span>
+                </CardHeader>
+                <CardContent className="px-6 py-4">
+                  {editingSectionId === section.id ? (
+                    renderSectionForm(section)
                   ) : (
-                    <span className="px-2 py-0.5 bg-red-100 text-red-800 text-xs rounded">Tidak Aktif</span>
+                    <div className="space-y-4">
+                      <p className="text-slate-600">{section.description}</p>
+                      {section.section_key === "advantages" && (
+                        <div>
+                          <h4 className="font-semibold mb-2">Keunggulan:</h4>
+                          <div className="space-y-2">
+                            {((section.metadata?.items as AdvantageItem[]) || []).map((item, index) => (
+                              <div key={index} className="pl-4">
+                                <span className="font-medium">{item.title}</span>: {item.desc}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {section.section_key === "features" && (
+                        <div>
+                          <h4 className="font-semibold mb-2">Fitur:</h4>
+                          <div className="space-y-2">
+                            {((section.metadata?.items as FeatureItem[]) || []).map((item, index) => (
+                              <div key={index} className="pl-4">
+                                <span className="font-medium">{item.title}</span>: {item.desc}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {section.section_key === "location" && (
+                        <div>
+                          <h4 className="font-semibold mb-2">Lokasi:</h4>
+                          <p className="text-sm">{section.metadata.hours || ""}</p>
+                          <p className="text-sm">{section.metadata.email || ""}</p>
+                        </div>
+                      )}
+                    </div>
                   )}
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setEditingSectionId(editingSectionId === section.id ? null : section.id)}
-                  >
-                    <Edit className="h-4 w-4 mr-1" /> {editingSectionId === section.id ? "Batal" : "Edit"}
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => handleDeleteSection(section.id)}
-                    className="text-red-600 hover:text-red-800"
-                  >
-                    <Trash2 className="h-4 w-4 mr-1" /> Hapus
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent className="px-6 py-4">
-                {editingSectionId === section.id ? (
-                  renderSectionForm(section)
-                ) : (
-                  <div className="space-y-4">
-                    <p className="text-slate-600">{section.description}</p>
-                    {section.section_key === "advantages" && (
-                      <div>
-                        <h4 className="font-semibold mb-2">Keunggulan:</h4>
-                        <div className="space-y-2">
-                          {((section.metadata?.items as AdvantageItem[]) || []).map((item, index) => (
-                            <div key={index} className="pl-4">
-                              <span className="font-medium">{item.title}</span>: {item.desc}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    {section.section_key === "features" && (
-                      <div>
-                        <h4 className="font-semibold mb-2">Fitur:</h4>
-                        <div className="space-y-2">
-                          {((section.metadata?.items as FeatureItem[]) || []).map((item, index) => (
-                                                      <div key={index} className="pl-4">
-                                                        <span className="font-medium">{item.title}</span>: {item.desc}
-                                                      </div>
-                                                    ))}
-                        </div>
-                      </div>
-                    )}
-                    {section.section_key === "location" && (
-                      <div>
-                        <h4 className="font-semibold mb-2">Lokasi:</h4>
-                        <p className="text-sm">{section.metadata.hours || ""}</p>
-                        <p className="text-sm">{section.metadata.email || ""}</p>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          ))}
+                </CardContent>
+              </Card>
+            ))
+          )}
         </div>
       </div>
     </div>

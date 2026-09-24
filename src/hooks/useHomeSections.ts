@@ -21,6 +21,7 @@ export function useHomeSections() {
     } catch (err) {
       console.error("Error fetching home sections:", err);
       setError(err instanceof Error ? err.message : "Unknown error");
+      setSections([]);
     } finally {
       setLoading(false);
     }
