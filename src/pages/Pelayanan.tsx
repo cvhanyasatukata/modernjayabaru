@@ -84,27 +84,64 @@ const Pelayanan = () => {
                 Belum ada layanan tersedia.
               </div>
             ) : (
-              services.map((service) => (
-                <ServiceCard
-                  key={service.id}
-                  icon={
-                    <svg
-                      className="w-6 h-6 text-primary"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 2L15 5h-1.37l-3.05 3.33L9 18h5.86l-1.22-2.06L3.74 7H1c-1.1 0-2 .9-2 2v10c0 1.1.89 2 2 2h2v2h10v-2h2v-2h-5.86l-1.06 1.83L15 23H9l-3.34-3.66H5c-1.1 0-2-.9-2 2V10h-2V7c0-1.1.89-2 2-2h1.37l3.05-3.33L12 2z" />
-                    </svg>
-                  }
-                  title={service.title}
-                  description={service.description}
-                  features={[]}
-                  price=""
-                  popular={service.tag === "Spesialisasi Kami"}
-                  className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-all duration-300"
-                />
-              ))
+              services.map((service) => {
+                              const getFeatures = (title: string) => {
+                                switch (title) {
+                                  case "Kontraktor Gedung":
+                                    return [
+                                      "Manajemen proyek profesional",
+                                      "Standar kualitas tinggi",
+                                      "Tepat waktu & sesuai spesifikasi",
+                                      "Garansi hasil kerja",
+                                    ];
+                                  case "Rancang dan Bangun":
+                                    return [
+                                      "Desain arsitektur & struktur",
+                                      "Perizinan & legalitas",
+                                      "Konstruksi hingga finishing",
+                                      "One-stop solution",
+                                    ];
+                                  case "Pekerjaan Sipil":
+                                    return [
+                                      "Jalan & jembatan",
+                                      "Drainase & irigasi",
+                                      "Infrastruktur publik",
+                                      "Standar SNI",
+                                    ];
+                                  case "Program Magang":
+                                    return [
+                                      "Pelatihan langsung di lapangan",
+                                      "Bimbingan teknis profesional",
+                                      "Sertifikat magang",
+                                      "Peluang karir",
+                                    ];
+                                  default:
+                                    return [];
+                                }
+                              };
+              
+                              return (
+                                <ServiceCard
+                                  key={service.id}
+                                  icon={
+                                    <svg
+                                      className="w-6 h-6 text-primary"
+                                      viewBox="0 0 24 24"
+                                      fill="currentColor"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M12 2L15 5h-1.37l-3.05 3.33L9 18h5.86l-1.22-2.06L3.74 7H1c-1.1 0-2 .9-2 2v10c0 1.1.89 2 2 2h2v2h10v-2h2v-2h-5.86l-1.06 1.83L15 23H9l-3.34-3.66H5c-1.1 0-2-.9-2 2V10h-2V7c0-1.1.89-2 2-2h1.37l3.05-3.33L12 2z" />
+                                    </svg>
+                                  }
+                                  title={service.title}
+                                  description={service.description}
+                                  features={getFeatures(service.title)}
+                                  price={service.price}
+                                  popular={service.tag === "Layanan Utama"}
+                                  className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-all duration-300 relative"
+                                />
+                              );
+                            })
             )}
           </div>
         </div>
