@@ -51,6 +51,22 @@ const AdminDashboard = () => {
   const [sessionChecked, setSessionChecked] = useState(false);
   const [isSessionLoading, setIsSessionLoading] = useState(true);
   
+  // All useState hooks must be at the top level - before any early returns
+  const [editingSectionId, setEditingSectionId] = useState<string | null>(null);
+  const [newSection, setNewSection] = useState<Omit<HomeSection, "id" | "created_at" | "updated_at">>({
+    section_key: "",
+    section_label: "",
+    title: "",
+    subtitle: "",
+    description: "",
+    image_url: "",
+    icon: "",
+    sort_order: 0,
+    is_active: true,
+    metadata: {},
+  });
+  const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
+  
   // Call useHomeSections at the top level - hooks must be called in the same order every render
   const {
     sections,
@@ -106,21 +122,6 @@ const AdminDashboard = () => {
   if (!sessionChecked) {
     return null; // Will redirect to login
   }
-
-  const [editingSectionId, setEditingSectionId] = useState<string | null>(null);
-  const [newSection, setNewSection] = useState<Omit<HomeSection, "id" | "created_at" | "updated_at">>({
-    section_key: "",
-    section_label: "",
-    title: "",
-    subtitle: "",
-    description: "",
-    image_url: "",
-    icon: "",
-    sort_order: 0,
-    is_active: true,
-    metadata: {},
-  });
-  const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
 
   // Handle image preview for new section
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
