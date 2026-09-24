@@ -28,6 +28,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useHomeSections } from "@/hooks/useHomeSections";
+import { AdminNavigation } from "@/components/layout/AdminNavigation";
 import type { HomeSection, AdvantageItem, FeatureItem } from "@/types/home";
 
 const iconOptions = [
