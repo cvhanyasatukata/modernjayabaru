@@ -19,6 +19,7 @@ import {
   Sparkles,
   Network,
   FileText,
+  Award,
 } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { cn } from "@/lib/utils";
