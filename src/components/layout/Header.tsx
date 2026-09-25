@@ -28,7 +28,6 @@ export const Header = () => {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [companyDropdownOpen, setCompanyDropdownOpen] = useState(false);
-    const [pelayananDropdownOpen, setPelayananDropdownOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
 
   const handleSearch = (e: React.FormEvent) => {
