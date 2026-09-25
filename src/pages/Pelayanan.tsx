@@ -1,7 +1,8 @@
-import { ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { Building2, GraduationCap, HardHat, PenLine } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { ServiceCard } from "@/components/shared/ServiceCard";
+import { supabase } from "@/integrations/supabase/client";
 
 interface Service {
   id: string;
@@ -9,74 +10,107 @@ interface Service {
   description: string;
   price: string;
   tag: string;
-  icon: ReactNode;
-  features: string[];
+  created_at: string;
+  updated_at: string;
 }
 
-const services: Service[] = [
-  {
-    id: "kontraktor-gedung",
-    title: "Kontraktor Gedung",
-    description:
-      "Melayani pembangunan, renovasi, dan pengelolaan proyek gedung dengan standar profesional.",
-    price: "Hubungi Kami",
-    tag: "Layanan Utama",
-    icon: <Building2 className="w-6 h-6" />,
-    features: [
-      "Manajemen proyek profesional",
-      "Standar kualitas tinggi",
-      "Tepat waktu & sesuai spesifikasi",
-      "Garansi hasil kerja",
-    ],
-  },
-  {
-    id: "rancang-bangun",
-    title: "Rancang & Bangun",
-    description:
-      "Menyediakan layanan perancangan hingga pembangunan yang terintegrasi untuk kebutuhan proyek Anda.",
-    price: "Custom Quote",
-    tag: "Layanan",
-    icon: <PenLine className="w-6 h-6" />,
-    features: [
-      "Desain arsitektur & struktur",
-      "Perizinan & legalitas",
-      "Konstruksi hingga finishing",
-      "One-stop solution",
-    ],
-  },
-  {
-    id: "pekerjaan-sipil",
-    title: "Pekerjaan Sipil",
-    description:
-      "Menangani berbagai pekerjaan infrastruktur sipil seperti jalan, jembatan, drainase, dan pekerjaan lapangan lainnya.",
-    price: "Custom Quote",
-    tag: "Layanan",
-    icon: <HardHat className="w-6 h-6" />,
-    features: [
-      "Jalan & jembatan",
-      "Drainase & irigasi",
-      "Infrastruktur publik",
-      "Standar SNI",
-    ],
-  },
-  {
-    id: "program-magang",
-    title: "Program Magang",
-    description:
-      "Program pelatihan kerja untuk mengembangkan kompetensi mahasiswa dan profesional pemula di bidang konstruksi.",
-    price: "Terbuka",
-    tag: "Layanan",
-    icon: <GraduationCap className="w-6 h-6" />,
-    features: [
-      "Pelatihan langsung di lapangan",
-      "Bimbingan teknis profesional",
-      "Sertifikat magang",
-      "Peluang karir",
-    ],
-  },
-];
-
 const Pelayanan = () => {
+  const [services, setServices] = useState<Service[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("services")
+          .select("*")
+          .order("created_at", { ascending: true });
+        if (error) throw error;
+        if (data) setServices(data);
+      } catch (error) {
+        console.error("[Pelayanan] Error fetching services:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+
+    const channel = supabase
+      .channel("services-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "services" },
+        (payload) => {
+          const newService = payload.new as Service;
+          if (payload.eventType === "DELETE") {
+            setServices((current) => current.filter((s) => s.id !== newService.id));
+          } else if (payload.eventType === "INSERT") {
+            setServices((current) => [...current, newService]);
+          } else {
+            setServices((current) =>
+              current.map((s) => (s.id === newService.id ? newService : s))
+            );
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, []);
+
+  const getFeatures = (title: string) => {
+    switch (title) {
+      case "Kontraktor Gedung":
+        return [
+          "Manajemen proyek profesional",
+          "Standar kualitas tinggi",
+          "Tepat waktu & sesuai spesifikasi",
+          "Garansi hasil kerja",
+        ];
+      case "Rancang & Bangun":
+        return [
+          "Desain arsitektur & struktur",
+          "Perizinan & legalitas",
+          "Konstruksi hingga finishing",
+          "One-stop solution",
+        ];
+      case "Pekerjaan Sipil":
+        return [
+          "Jalan & jembatan",
+          "Drainase & irigasi",
+          "Infrastruktur publik",
+          "Standar SNI",
+        ];
+      case "Program Magang":
+        return [
+          "Pelatihan langsung di lapangan",
+          "Bimbingan teknis profesional",
+          "Sertifikat magang",
+          "Peluang karir",
+        ];
+      default:
+        return [];
+    }
+  };
+
+  const getIcon = (title: string) => {
+    switch (title) {
+      case "Kontraktor Gedung":
+        return <Building2 className="w-6 h-6" />;
+      case "Rancang & Bangun":
+        return <PenLine className="w-6 h-6" />;
+      case "Pekerjaan Sipil":
+        return <HardHat className="w-6 h-6" />;
+      case "Program Magang":
+        return <GraduationCap className="w-6 h-6" />;
+      default:
+        return <Building2 className="w-6 h-6" />;
+    }
+  };
+
   return (
     <Layout>
       {/* Hero Section */}
@@ -98,18 +132,28 @@ const Pelayanan = () => {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 max-w-7xl mx-auto">
-            {services.map((service) => (
-              <ServiceCard
-                key={service.id}
-                icon={service.icon}
-                title={service.title}
-                description={service.description}
-                features={service.features}
-                price={service.price}
-                popular={service.tag === "Layanan Utama"}
-                className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-all duration-300 relative"
-              />
-            ))}
+            {loading ? (
+              <div className="col-span-full text-center text-gray-500 py-12">
+                Memuat layanan...
+              </div>
+            ) : services.length === 0 ? (
+              <div className="col-span-full text-center text-gray-500 py-12">
+                Belum ada layanan tersedia.
+              </div>
+            ) : (
+              services.map((service) => (
+                <ServiceCard
+                  key={service.id}
+                  icon={getIcon(service.title)}
+                  title={service.title}
+                  description={service.description}
+                  features={getFeatures(service.title)}
+                  price={service.price}
+                  popular={service.tag === "Layanan Utama"}
+                  className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-all duration-300 relative"
+                />
+              ))
+            )}
           </div>
         </div>
       </section>
