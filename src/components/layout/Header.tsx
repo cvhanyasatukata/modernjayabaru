@@ -27,8 +27,9 @@ export const Header = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [companyDropdownOpen, setCompanyDropdownOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+    const [companyDropdownOpen, setCompanyDropdownOpen] = useState(false);
+    const [pelayananDropdownOpen, setPelayananDropdownOpen] = useState(false);
+    const [searchQuery, setSearchQuery] = useState("");
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,8 +65,15 @@ export const Header = () => {
     {
           label: "PELAYANAN",
           href: "/pelayanan",
+          hasDropdown: true,
           icon: Truck,
           isActive: location.pathname.startsWith("/pelayanan"),
+          dropdownItems: [
+            { label: "Kontraktor Gedung", href: "/pelayanan#kontraktor-gedung", icon: Building2 },
+            { label: "Rancang & Bangun", href: "/pelayanan#rancang-bangun", icon: FolderGit2 },
+            { label: "Pekerjaan Sipil", href: "/pelayanan#pekerjaan-sipil", icon: Truck },
+            { label: "Program Magang", href: "/pelayanan#program-magang", icon: Users },
+          ],
         },
     {
       label: "KARIR",
@@ -177,54 +185,58 @@ export const Header = () => {
           {/* Nav links */}
           <nav className="hidden md:flex items-center gap-1 sm:gap-2 h-full">
             {navItems.map((item) => {
-              if (item.hasDropdown) {
-                return (
-                  <div
-                    key={item.label}
-                    className="relative h-full flex items-center"
-                    onMouseEnter={() => setCompanyDropdownOpen(true)}
-                    onMouseLeave={() => setCompanyDropdownOpen(false)}
-                  >
-                    <button
-                      onClick={() => navigate(item.href)}
-                      className={cn(
-                        "flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold tracking-wider transition-all duration-200 h-full border-b-2 uppercase",
-                        item.isActive
-                          ? "text-orange-400 border-orange-500 bg-[#1e293b]"
-                          : "text-slate-200 hover:text-orange-400 border-transparent hover:bg-[#1e293b]/70"
-                      )}
-                    >
-                      {item.label}
-                      <ChevronDown
-                        className={cn(
-                          "w-3.5 h-3.5 transition-transform duration-200 text-orange-400",
-                          companyDropdownOpen ? "rotate-180" : ""
-                        )}
-                      />
-                    </button>
-
-                    {/* Dropdown Menu */}
-                    {companyDropdownOpen && (
-                      <div className="absolute top-full left-0 w-64 bg-[#0f172a] border border-[#334155] rounded-b-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                        {item.dropdownItems?.map((drop) => {
-                          const DropIcon = drop.icon;
-                          return (
-                            <Link
-                              key={drop.label}
-                              to={drop.href}
-                              onClick={() => setCompanyDropdownOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-orange-600 transition-colors"
-                            >
-                              <DropIcon className="w-4 h-4 text-orange-400" />
-                              <span className="font-medium">{drop.label}</span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                );
-              }
+                          const isPelayanan = item.label === "PELAYANAN";
+                          const dropdownOpen = isPelayanan ? pelayananDropdownOpen : companyDropdownOpen;
+                          const setDropdownOpen = isPelayanan ? setPelayananDropdownOpen : setCompanyDropdownOpen;
+            
+                          if (item.hasDropdown) {
+                            return (
+                              <div
+                                key={item.label}
+                                className="relative h-full flex items-center"
+                                onMouseEnter={() => setDropdownOpen(true)}
+                                onMouseLeave={() => setDropdownOpen(false)}
+                              >
+                                <button
+                                  onClick={() => navigate(item.href)}
+                                  className={cn(
+                                    "flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold tracking-wider transition-all duration-200 h-full border-b-2 uppercase",
+                                    item.isActive
+                                      ? "text-orange-400 border-orange-500 bg-[#1e293b]"
+                                      : "text-slate-200 hover:text-orange-400 border-transparent hover:bg-[#1e293b]/70"
+                                  )}
+                                >
+                                  {item.label}
+                                  <ChevronDown
+                                    className={cn(
+                                      "w-3.5 h-3.5 transition-transform duration-200 text-orange-400",
+                                      dropdownOpen ? "rotate-180" : ""
+                                    )}
+                                  />
+                                </button>
+            
+                                {/* Dropdown Menu */}
+                                {dropdownOpen && (
+                                  <div className="absolute top-full left-0 w-64 bg-[#0f172a] border border-[#334155] rounded-b-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                                    {item.dropdownItems?.map((drop) => {
+                                      const DropIcon = drop.icon;
+                                      return (
+                                        <Link
+                                          key={drop.label}
+                                          to={drop.href}
+                                          onClick={() => setDropdownOpen(false)}
+                                          className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-orange-600 transition-colors"
+                                        >
+                                          <DropIcon className="w-4 h-4 text-orange-400" />
+                                          <span className="font-medium">{drop.label}</span>
+                                        </Link>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          }
 
               const Icon = item.icon;
               return (
