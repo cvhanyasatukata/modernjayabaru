@@ -17,15 +17,16 @@ const Pelayanan = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      try {
-        const { data } = await supabase.from("services").select("*").order("created_at", { ascending: true });
-        if (data) setServices(data);
-      } catch (error) {
-        console.error("Error fetching services:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+          try {
+            const { data, error } = await supabase.from("services").select("*").order("created_at", { ascending: true });
+            console.log("[Pelayanan] services data:", data, "error:", error);
+            if (data) setServices(data);
+          } catch (error) {
+            console.error("[Pelayanan] Error fetching services:", error);
+          } finally {
+            setLoading(false);
+          }
+        };
 
     fetchData();
 
