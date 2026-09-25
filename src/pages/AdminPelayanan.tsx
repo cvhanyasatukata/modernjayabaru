@@ -279,32 +279,36 @@ const AdminPelayanan = () => {
         <Card className="bg-white rounded-2xl shadow-sm border border-border">
           <CardHeader>
             <CardTitle className="font-black text-slate-900">Daftar Layanan</CardTitle>
-            <CardDescription>Kelola layanan CV Modern Jaya Baru — perubahan langsung tersinkron ke panel publik</CardDescription>
+            <CardDescription>
+              Kelola layanan CV Modern Jaya Baru — perubahan langsung tersinkron ke panel publik
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-                        <div className="flex items-center justify-between mb-4">
-                          <h3 className="text-lg font-bold text-slate-900">Semua Layanan</h3>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => {
-                              addFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-                            }}
-                            className="text-orange-600 hover:text-orange-700"
-                          >
-                            <Plus className="w-3.5 h-3.5 mr-1" />
-                            Tambah Layanan
-                          </Button>
-                        </div>
-                        {services.length === 0 ? (
-                          <div className="p-8 text-center text-gray-500">
-                            <p>Belum ada layanan terdaftar</p>
-                          </div>
-                        ) : null}
-                        {services.map((service) => (
-                            <div key={service.id} className="p-4 rounded-lg bg-orange-50 border border-orange-100">
-                              {editingId === service.id ? (
+              <div className="flex items-center justify-between pb-2 border-b border-border">
+                <h3 className="text-lg font-bold text-slate-900">Semua Layanan</h3>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    addFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                  className="text-orange-600 border-orange-200 hover:bg-orange-50 hover:text-orange-700"
+                >
+                  <Plus className="w-4 h-4 mr-1.5" />
+                  Tambah Layanan
+                </Button>
+              </div>
+
+              {services.length === 0 ? (
+                <div className="p-8 text-center text-gray-500">
+                  <p>Belum ada layanan terdaftar</p>
+                </div>
+              ) : null}
+
+              {services.map((service) => (
+                <div key={service.id} className="p-4 rounded-lg bg-orange-50 border border-orange-100">
+                  {editingId === service.id ? (
                     <div className="space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="space-y-1">
@@ -343,7 +347,11 @@ const AdminPelayanan = () => {
                           />
                         </div>
                         <div className="flex items-end gap-2">
-                          <Button size="sm" onClick={() => handleUpdateService(service.id)} className="bg-orange-500 hover:bg-orange-600">
+                          <Button
+                            size="sm"
+                            onClick={() => handleUpdateService(service.id)}
+                            className="bg-orange-500 hover:bg-orange-600"
+                          >
                             <Save className="w-4 h-4 mr-1" />
                             Simpan
                           </Button>
@@ -391,72 +399,75 @@ const AdminPelayanan = () => {
           </CardContent>
         </Card>
 
-        <Card className="bg-white rounded-2xl shadow-sm border border-border">
-          <CardHeader>
-            <CardTitle className="font-black text-slate-900">Tambah Layanan</CardTitle>
-            <CardDescription>Data akan langsung tersinkronisasi ke panel publik setelah disimpan</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label>Jenis Layanan</Label>
-              <Select
-                value={selectedServiceType ?? ""}
-                onValueChange={setSelectedServiceType}
-                placeholder="Pilih jenis layanan"
-              >
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Pilih jenis layanan" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Kontraktor Gedung">Kontraktor Gedung</SelectItem>
-                  <SelectItem value="Rancang & Bangun">Rancang & Bangun</SelectItem>
-                  <SelectItem value="Pekerjaan Sipil">Pekerjaan Sipil</SelectItem>
-                  <SelectItem value="Program Magang">Program Magang</SelectItem>
-                  <SelectItem value="Lainnya">Lainnya</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div ref={addFormRef}>
+          <Card className="bg-white rounded-2xl shadow-sm border border-border">
+            <CardHeader>
+              <CardTitle className="font-black text-slate-900">Tambah Layanan</CardTitle>
+              <CardDescription>
+                Data akan langsung tersinkronisasi ke panel publik setelah disimpan
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label>Judul Layanan</Label>
-                <Input
-                  value={newService.title}
-                  onChange={(e) => setNewService({ ...newService, title: e.target.value })}
-                  placeholder="Contoh: Pengecatan Interior"
+                <Label>Jenis Layanan</Label>
+                <Select
+                  value={selectedServiceType ?? ""}
+                  onValueChange={setSelectedServiceType}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Pilih jenis layanan" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Kontraktor Gedung">Kontraktor Gedung</SelectItem>
+                    <SelectItem value="Rancang & Bangun">Rancang & Bangun</SelectItem>
+                    <SelectItem value="Pekerjaan Sipil">Pekerjaan Sipil</SelectItem>
+                    <SelectItem value="Program Magang">Program Magang</SelectItem>
+                    <SelectItem value="Lainnya">Lainnya</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Judul Layanan</Label>
+                  <Input
+                    value={newService.title}
+                    onChange={(e) => setNewService({ ...newService, title: e.target.value })}
+                    placeholder="Contoh: Pengecatan Interior"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>Tag / Kategori</Label>
+                  <Input
+                    value={newService.tag}
+                    onChange={(e) => setNewService({ ...newService, tag: e.target.value })}
+                    placeholder="Contoh: Spesialisasi"
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label>Deskripsi</Label>
+                <Textarea
+                  value={newService.description}
+                  onChange={(e) => setNewService({ ...newService, description: e.target.value })}
+                  placeholder="Deskripsi layanan..."
+                  rows={3}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Tag / Kategori</Label>
+                <Label>Harga</Label>
                 <Input
-                  value={newService.tag}
-                  onChange={(e) => setNewService({ ...newService, tag: e.target.value })}
-                  placeholder="Contoh: Spesialisasi"
+                  value={newService.price}
+                  onChange={(e) => setNewService({ ...newService, price: e.target.value })}
+                  placeholder="Mulai dari Rp 15.000.000"
                 />
               </div>
-            </div>
-            <div className="space-y-2">
-              <Label>Deskripsi</Label>
-              <Textarea
-                value={newService.description}
-                onChange={(e) => setNewService({ ...newService, description: e.target.value })}
-                placeholder="Deskripsi layanan..."
-                rows={3}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label>Harga</Label>
-              <Input
-                value={newService.price}
-                onChange={(e) => setNewService({ ...newService, price: e.target.value })}
-                placeholder="Mulai dari Rp 15.000.000"
-              />
-            </div>
-            <Button onClick={handleAddService} className="w-full bg-orange-500 hover:bg-orange-600">
-              <Save className="w-4 h-4 mr-2" />
-              Tambah Layanan
-            </Button>
-          </CardContent>
-        </Card>
+              <Button onClick={handleAddService} className="w-full bg-orange-500 hover:bg-orange-600">
+                <Save className="w-4 h-4 mr-2" />
+                Tambah Layanan
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );
