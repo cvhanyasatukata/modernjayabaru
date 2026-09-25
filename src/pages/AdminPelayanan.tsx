@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Truck, ArrowLeft, Save, Edit2, X } from "lucide-react";
+import { Truck, ArrowLeft, Save, Edit2, X, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -80,6 +80,7 @@ const AdminPelayanan = () => {
   });
   const [selectedServiceType, setSelectedServiceType] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const addFormRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     fetchServices();
@@ -282,9 +283,28 @@ const AdminPelayanan = () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {services.map((service) => (
-                <div key={service.id} className="p-4 rounded-lg bg-orange-50 border border-orange-100">
-                  {editingId === service.id ? (
+                        <div className="flex items-center justify-between mb-4">
+                          <h3 className="text-lg font-bold text-slate-900">Semua Layanan</h3>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              addFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                            }}
+                            className="text-orange-600 hover:text-orange-700"
+                          >
+                            <Plus className="w-3.5 h-3.5 mr-1" />
+                            Tambah Layanan
+                          </Button>
+                        </div>
+                        {services.length === 0 ? (
+                          <div className="p-8 text-center text-gray-500">
+                            <p>Belum ada layanan terdaftar</p>
+                          </div>
+                        ) : null}
+                        {services.map((service) => (
+                            <div key={service.id} className="p-4 rounded-lg bg-orange-50 border border-orange-100">
+                              {editingId === service.id ? (
                     <div className="space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="space-y-1">
