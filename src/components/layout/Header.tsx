@@ -62,11 +62,18 @@ export const Header = () => {
       isActive: location.pathname.startsWith("/proyek"),
     },
     {
-      label: "PELAYANAN",
-      href: "/pelayanan",
-      icon: Truck,
-      isActive: location.pathname.startsWith("/pelayanan"),
-    },
+          label: "PELAYANAN",
+          href: "/pelayanan",
+          hasDropdown: true,
+          icon: Truck,
+          isActive: location.pathname.startsWith("/pelayanan"),
+          dropdownItems: [
+            { label: "Kontraktor Gedung", href: "/pelayanan#kontraktor-gedung", icon: Building2 },
+            { label: "Rancang & Bangun", href: "/pelayanan#rancang-bangun", icon: FolderGit2 },
+            { label: "Pekerjaan Sipil", href: "/pelayanan#pekerjaan-sipil", icon: Truck },
+            { label: "Program Magang", href: "/pelayanan#program-magang", icon: Users },
+          ],
+        },
     {
       label: "KARIR",
       href: "/karir",

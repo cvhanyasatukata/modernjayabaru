@@ -85,40 +85,40 @@ const Pelayanan = () => {
               </div>
             ) : (
               services.map((service) => {
-                              const getFeatures = (title: string) => {
-                                switch (title) {
-                                  case "Kontraktor Gedung":
-                                    return [
-                                      "Manajemen proyek profesional",
-                                      "Standar kualitas tinggi",
-                                      "Tepat waktu & sesuai spesifikasi",
-                                      "Garansi hasil kerja",
-                                    ];
-                                  case "Rancang dan Bangun":
-                                    return [
-                                      "Desain arsitektur & struktur",
-                                      "Perizinan & legalitas",
-                                      "Konstruksi hingga finishing",
-                                      "One-stop solution",
-                                    ];
-                                  case "Pekerjaan Sipil":
-                                    return [
-                                      "Jalan & jembatan",
-                                      "Drainase & irigasi",
-                                      "Infrastruktur publik",
-                                      "Standar SNI",
-                                    ];
-                                  case "Program Magang":
-                                    return [
-                                      "Pelatihan langsung di lapangan",
-                                      "Bimbingan teknis profesional",
-                                      "Sertifikat magang",
-                                      "Peluang karir",
-                                    ];
-                                  default:
-                                    return [];
-                                }
-                              };
+                const getFeatures = (title: string) => {
+                                  switch (title) {
+                                    case "Kontraktor Gedung":
+                                      return [
+                                        "Manajemen proyek profesional",
+                                        "Standar kualitas tinggi",
+                                        "Tepat waktu & sesuai spesifikasi",
+                                        "Garansi hasil kerja",
+                                      ];
+                                    case "Rancang & Bangun":
+                                      return [
+                                        "Desain arsitektur & struktur",
+                                        "Perizinan & legalitas",
+                                        "Konstruksi hingga finishing",
+                                        "One-stop solution",
+                                      ];
+                                    case "Pekerjaan Sipil":
+                                      return [
+                                        "Jalan & jembatan",
+                                        "Drainase & irigasi",
+                                        "Infrastruktur publik",
+                                        "Standar SNI",
+                                      ];
+                                    case "Program Magang":
+                                      return [
+                                        "Pelatihan langsung di lapangan",
+                                        "Bimbingan teknis profesional",
+                                        "Sertifikat magang",
+                                        "Peluang karir",
+                                      ];
+                                    default:
+                                      return [];
+                                  }
+                                };
               
                               return (
                                 <ServiceCard
