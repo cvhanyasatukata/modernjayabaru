@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Truck, ArrowLeft, Save } from "lucide-react";
+import { Truck, ArrowLeft, Save, Edit2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -36,6 +36,14 @@ const AdminPelayanan = () => {
     price: "",
     tag: "",
   });
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editForm, setEditForm] = useState<NewServiceForm>({
+    title: "",
+    description: "",
+    price: "",
+    tag: "",
+  });
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     fetchServices();
@@ -58,6 +66,7 @@ const AdminPelayanan = () => {
 
   const handleSave = async () => {
     try {
+      setSaving(true);
       await supabase.from("services").upsert(services);
       toast({
         title: "Berhasil!",
@@ -70,10 +79,20 @@ const AdminPelayanan = () => {
         description: "Gagal menyimpan layanan.",
         variant: "destructive",
       });
+    } finally {
+      setSaving(false);
     }
   };
 
   const handleAddService = async () => {
+    if (!newService.title.trim()) {
+      toast({
+        title: "Validasi gagal",
+        description: "Judul layanan wajib diisi.",
+        variant: "destructive",
+      });
+      return;
+    }
     try {
       const { data, error } = await supabase
         .from("services")
@@ -85,12 +104,7 @@ const AdminPelayanan = () => {
 
       if (data) {
         setServices([...services, data as Service]);
-        setNewService({
-          title: "",
-          description: "",
-          price: "",
-          tag: "",
-        });
+        setNewService({ title: "", description: "", price: "", tag: "" });
         toast({
           title: "Berhasil!",
           description: "Layanan baru berhasil ditambahkan dan tersinkronisasi dengan panel publik.",
@@ -111,6 +125,7 @@ const AdminPelayanan = () => {
       const { error } = await supabase.from("services").delete().eq("id", id);
       if (error) throw error;
       setServices(services.filter((s) => s.id !== id));
+      if (editingId === id) setEditingId(null);
       toast({
         title: "Dihapus",
         description: "Layanan berhasil dihapus dari panel publik.",
@@ -120,6 +135,59 @@ const AdminPelayanan = () => {
       toast({
         title: "Error",
         description: "Gagal menghapus layanan.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const startEdit = (service: Service) => {
+    setEditingId(service.id);
+    setEditForm({
+      title: service.title,
+      description: service.description,
+      price: service.price,
+      tag: service.tag,
+    });
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setEditForm({ title: "", description: "", price: "", tag: "" });
+  };
+
+  const handleUpdateService = async (id: string) => {
+    if (!editForm.title.trim()) {
+      toast({
+        title: "Validasi gagal",
+        description: "Judul layanan wajib diisi.",
+        variant: "destructive",
+      });
+      return;
+    }
+    try {
+      const { error } = await supabase
+        .from("services")
+        .update(editForm)
+        .eq("id", id);
+      if (error) throw error;
+
+      setServices(
+        services.map((s) =>
+          s.id === id
+            ? { ...s, title: editForm.title, description: editForm.description, price: editForm.price, tag: editForm.tag }
+            : s
+        )
+      );
+      setEditingId(null);
+      toast({
+        title: "Berhasil!",
+        description: "Layanan berhasil diperbarui dan tersinkronisasi dengan panel publik.",
+      });
+    } catch (error) {
+      console.error("Error updating service:", error);
+      toast({
+        title: "Error",
+        description: "Gagal memperbarui layanan.",
         variant: "destructive",
       });
     }
@@ -144,9 +212,9 @@ const AdminPelayanan = () => {
             <Truck className="w-6 h-6 text-orange-500" />
             <span className="text-xl font-black text-slate-900">Kelola Pelayanan</span>
           </div>
-          <Button onClick={handleSave} className="bg-orange-500 hover:bg-orange-600">
+          <Button onClick={handleSave} disabled={saving} className="bg-orange-500 hover:bg-orange-600">
             <Save className="w-4 h-4 mr-2" />
-            Simpan
+            {saving ? "Menyimpan..." : "Simpan Semua"}
           </Button>
         </div>
       </div>
@@ -155,32 +223,93 @@ const AdminPelayanan = () => {
         <Card className="bg-white rounded-2xl shadow-sm border border-border">
           <CardHeader>
             <CardTitle className="font-black text-slate-900">Daftar Layanan</CardTitle>
-            <CardDescription>Kelola layanan CV Modern Jaya Baru</CardDescription>
+            <CardDescription>Kelola layanan CV Modern Jaya Baru — perubahan langsung tersinkron ke panel publik</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {services.map((service) => (
                 <div key={service.id} className="p-4 rounded-lg bg-orange-50 border border-orange-100">
-                  <div className="flex items-center justify-between mb-3">
-                    <div>
-                      <h4 className="font-bold text-slate-900">{service.title}</h4>
-                      <p className="text-xs text-orange-500">{service.tag}</p>
+                  {editingId === service.id ? (
+                    <div className="space-y-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="space-y-1">
+                          <Label className="text-xs font-semibold">Judul Layanan</Label>
+                          <Input
+                            value={editForm.title}
+                            onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
+                            placeholder="Contoh: Pengecatan Interior"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs font-semibold">Tag / Kategori</Label>
+                          <Input
+                            value={editForm.tag}
+                            onChange={(e) => setEditForm({ ...editForm, tag: e.target.value })}
+                            placeholder="Contoh: Spesialisasi"
+                          />
+                        </div>
+                      </div>
+                      <div className="space-y-1">
+                        <Label className="text-xs font-semibold">Deskripsi</Label>
+                        <Textarea
+                          value={editForm.description}
+                          onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
+                          placeholder="Deskripsi layanan..."
+                          rows={2}
+                        />
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="space-y-1">
+                          <Label className="text-xs font-semibold">Harga</Label>
+                          <Input
+                            value={editForm.price}
+                            onChange={(e) => setEditForm({ ...editForm, price: e.target.value })}
+                            placeholder="Mulai dari Rp 15.000.000"
+                          />
+                        </div>
+                        <div className="flex items-end gap-2">
+                          <Button size="sm" onClick={() => handleUpdateService(service.id)} className="bg-orange-500 hover:bg-orange-600">
+                            <Save className="w-4 h-4 mr-1" />
+                            Simpan
+                          </Button>
+                          <Button size="sm" variant="outline" onClick={cancelEdit}>
+                            <X className="w-4 h-4 mr-1" />
+                            Batal
+                          </Button>
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-orange-600 bg-orange-100 px-2 py-1 rounded">
-                        {service.price}
-                      </span>
-                      <button
-                        onClick={() => handleDelete(service.id)}
-                        className="text-orange-500 hover:text-orange-600 text-sm"
-                      >
-                        Hapus
-                      </button>
-                    </div>
-                  </div>
-                  <p className="text-sm text-slate-500 line-clamp-2">
-                    {service.description}
-                  </p>
+                  ) : (
+                    <>
+                      <div className="flex items-center justify-between mb-3">
+                        <div>
+                          <h4 className="font-bold text-slate-900">{service.title}</h4>
+                          <p className="text-xs text-orange-500">{service.tag}</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-bold text-orange-600 bg-orange-100 px-2 py-1 rounded">
+                            {service.price}
+                          </span>
+                          <button
+                            onClick={() => startEdit(service)}
+                            className="text-orange-500 hover:text-orange-600 text-sm flex items-center gap-1"
+                          >
+                            <Edit2 className="w-3.5 h-3.5" />
+                            Edit
+                          </button>
+                          <button
+                            onClick={() => handleDelete(service.id)}
+                            className="text-red-500 hover:text-red-600 text-sm"
+                          >
+                            Hapus
+                          </button>
+                        </div>
+                      </div>
+                      <p className="text-sm text-slate-500 line-clamp-2">
+                        {service.description}
+                      </p>
+                    </>
+                  )}
                 </div>
               ))}
             </div>
