@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -23,6 +24,40 @@ interface NewServiceForm {
   price: string;
   tag: string;
 }
+
+const servicePresets: Record<
+  string,
+  { title: string; description: string; price: string; tag: string }
+> = {
+  "Kontraktor Gedung": {
+    title: "Kontraktor Gedung",
+    description:
+      "Jasa kontraktor pembangunan gedung dengan standar kualitas tinggi, tepat waktu, dan sesuai spesifikasi yang diinginkan.",
+    price: "Hubungi Kami",
+    tag: "Layanan Utama",
+  },
+  "Rancang & Bangun": {
+    title: "Rancang & Bangun",
+    description:
+      "Layanan desain dan konstruksi menyeluruh dari tahap perencanaan, desain arsitektur, hingga pembangunan fisik.",
+    price: "Hubungi Kami",
+    tag: "Layanan Utama",
+  },
+  "Pekerjaan Sipil": {
+    title: "Pekerjaan Sipil",
+    description:
+      "Pengerjaan proyek sipil meliputi jalan, jembatan, drainase, dan infrastruktur publik lainnya dengan kualitas profesional.",
+    price: "Hubungi Kami",
+    tag: "Layanan Utama",
+  },
+  "Program Magang": {
+    title: "Program Magang",
+    description:
+      "Program magang kerja untuk mahasiswa dan pelajar yang ingin belajar langsung di bidang konstruksi dan kontraktor.",
+    price: "Hubungi Kami",
+    tag: "Layanan Utama",
+  },
+};
 
 const AdminPelayanan = () => {
   const navigate = useNavigate();
@@ -43,11 +78,24 @@ const AdminPelayanan = () => {
     price: "",
     tag: "",
   });
+  const [selectedServiceType, setSelectedServiceType] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     fetchServices();
   }, []);
+
+  // Auto-fill newService when service type is selected (except "Lainnya")
+  useEffect(() => {
+    if (selectedServiceType && selectedServiceType !== "Lainnya") {
+      const preset = servicePresets[selectedServiceType];
+      if (preset) {
+        setNewService(preset);
+      }
+    } else if (selectedServiceType === "Lainnya") {
+      setNewService({ title: "", description: "", price: "", tag: "" });
+    }
+  }, [selectedServiceType]);
 
   const fetchServices = async () => {
     try {
@@ -105,6 +153,7 @@ const AdminPelayanan = () => {
       if (data) {
         setServices([...services, data as Service]);
         setNewService({ title: "", description: "", price: "", tag: "" });
+        setSelectedServiceType(null);
         toast({
           title: "Berhasil!",
           description: "Layanan baru berhasil ditambahkan dan tersinkronisasi dengan panel publik.",
@@ -174,9 +223,15 @@ const AdminPelayanan = () => {
       setServices(
         services.map((s) =>
           s.id === id
-            ? { ...s, title: editForm.title, description: editForm.description, price: editForm.price, tag: editForm.tag }
+            ? {
+                ...s,
+                title: editForm.title,
+                description: editForm.description,
+                price: editForm.price,
+                tag: editForm.tag,
+              }
             : s
-        )
+          )
       );
       setEditingId(null);
       toast({
@@ -322,6 +377,25 @@ const AdminPelayanan = () => {
             <CardDescription>Data akan langsung tersinkronisasi ke panel publik setelah disimpan</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label>Jenis Layanan</Label>
+              <Select
+                value={selectedServiceType ?? ""}
+                onValueChange={setSelectedServiceType}
+                placeholder="Pilih jenis layanan"
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Pilih jenis layanan" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Kontraktor Gedung">Kontraktor Gedung</SelectItem>
+                  <SelectItem value="Rancang & Bangun">Rancang & Bangun</SelectItem>
+                  <SelectItem value="Pekerjaan Sipil">Pekerjaan Sipil</SelectItem>
+                  <SelectItem value="Program Magang">Program Magang</SelectItem>
+                  <SelectItem value="Lainnya">Lainnya</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Judul Layanan</Label>
