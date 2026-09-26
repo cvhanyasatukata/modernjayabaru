@@ -42,7 +42,7 @@ export const AdminNavigation = () => {
               { label: "Profil Perusahaan", href: "/admin/perusahaan#profil", icon: Building2 },
               { label: "Visi & Misi", href: "/admin/perusahaan#visi-misi", icon: Target },
               { label: "Struktur Organisasi", href: "/admin/perusahaan#struktur", icon: Network },
-              { label: "Google Reviews", href: "https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta", target="_blank", rel="noopener noreferrer", icon: MessageSquareText },
+              { label: "Google Reviews", href: "https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta", target: "_blank", rel: "noopener noreferrer", icon: MessageSquareText },
             ],
     },
     {
