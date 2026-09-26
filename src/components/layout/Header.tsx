@@ -52,12 +52,11 @@ export const Header = () => {
       hasDropdown: true,
       isActive: location.pathname.startsWith("/perusahaan"),
       dropdownItems: [
-              { label: "Profil Perusahaan", href: "/perusahaan#profil", icon: Building2 },
-              { label: "Visi & Misi", href: "/perusahaan#visi-misi", icon: Target },
-              { label: "Nilai Perusahaan", href: "/perusahaan#google-reviews", icon: Award },
-              { label: "Struktur Organisasi", href: "/perusahaan#struktur", icon: Network },
-              { label: "Google Reviews", href: "/perusahaan#google-reviews", icon: MessageSquareText },
-            ],
+        { label: "Profil Perusahaan", href: "/perusahaan#profil", icon: Building2 },
+        { label: "Visi & Misi", href: "/perusahaan#visi-misi", icon: Target },
+        { label: "Struktur Organisasi", href: "/perusahaan#struktur", icon: Network },
+        { label: "Google Reviews", href: "/perusahaan#google-reviews", icon: MessageSquareText },
+      ],
     },
     {
       label: "PROYEK",
