@@ -308,7 +308,40 @@ const Perusahaan = () => {
         </div>
       </section>
 
-      {/* 3. Struktur Organisasi */}
+      {/* 3. Google Reviews */}
+      <section id="google-reviews" className="py-20 bg-gradient-to-b from-orange-50/50 to-white scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2L15.09 8.26L21.5 9.27L16.5 14.47L18.37 20.73L12 17.77L5.63 20.73L7.5 14.47L2.5 9.27L8.91 8.26L12 2Z"></path>
+              </svg> Google Reviews
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+              Apa Kata Pelanggan?
+            </h2>
+            <p className="text-slate-600 mt-3 text-sm sm:text-base">
+              Rating 4.9/5 dari Google Maps. Silakan cek halaman Google Maps kami untuk testimoni asli pelanggan kami.
+            </p>
+          </div>
+
+          <div className="text-center">
+            <a
+              href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-white text-orange-600 hover:bg-orange-50 border border-orange-300 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
+            >
+              Lihat Review Lengkap di Google Maps
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17L17 7M17 7H7M17 7V17"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Struktur Organisasi */}
       <section id="struktur" className="py-20 bg-white scroll-mt-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
