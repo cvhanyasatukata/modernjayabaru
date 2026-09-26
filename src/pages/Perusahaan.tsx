@@ -321,8 +321,8 @@ const Perusahaan = () => {
               Apa Kata Pelanggan?
             </h2>
             <p className="text-slate-600 mt-3 text-sm sm:text-base">
-              Rating 4.9/5 dari Google Maps. Silakan cek halaman Google Maps kami untuk testimoni asli pelanggan kami.
-            </p>
+                          Silakan cek halaman Google Maps kami untuk testimoni asli pelanggan kami.
+                        </p>
           </div>
 
           <div className="text-center">
