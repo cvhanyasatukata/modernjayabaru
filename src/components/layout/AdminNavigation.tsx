@@ -39,11 +39,11 @@ export const AdminNavigation = () => {
       hasDropdown: true,
       isActive: location.pathname.startsWith("/admin/perusahaan"),
       dropdownItems: [
-        { label: "Profil Perusahaan", href: "/admin/perusahaan#profil", icon: Building2 },
-        { label: "Visi & Misi", href: "/admin/perusahaan#visi-misi", icon: Target },
-        { label: "Struktur Organisasi", href: "/admin/perusahaan#struktur", icon: Network },
-        { label: "Google Reviews", href: "/admin/reviews", icon: MessageSquareText },
-      ],
+              { label: "Profil Perusahaan", href: "/admin/perusahaan#profil", icon: Building2 },
+              { label: "Visi & Misi", href: "/admin/perusahaan#visi-misi", icon: Target },
+              { label: "Struktur Organisasi", href: "/admin/perusahaan#struktur", icon: Network },
+              { label: "Google Reviews", href: "https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta", target="_blank", rel="noopener noreferrer", icon: MessageSquareText },
+            ],
     },
     {
       label: "PROYEK",
@@ -115,11 +115,16 @@ export const AdminNavigation = () => {
                       <div className="absolute top-full left-0 w-64 bg-[#0f172a] border border-[#334155] rounded-b-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                         {item.dropdownItems?.map((drop) => {
                           const DropIcon = drop.icon;
+                          const isExternal = drop.href.startsWith("http");
                           return (
                             <button
                               key={drop.label}
                               onClick={() => {
-                                navigate(drop.href);
+                                if (isExternal) {
+                                  window.open(drop.href, drop.target || "_blank");
+                                } else {
+                                  navigate(drop.href);
+                                }
                                 setCompanyDropdownOpen(false);
                               }}
                               className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-orange-600 transition-colors"
