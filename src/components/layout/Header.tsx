@@ -213,15 +213,17 @@ export const Header = () => {
                                     {item.dropdownItems?.map((drop) => {
                                       const DropIcon = drop.icon;
                                       return (
-                                        <Link
+                                        <button
                                           key={drop.label}
-                                          to={drop.href}
-                                          onClick={() => setCompanyDropdownOpen(false)}
+                                          onClick={() => {
+                                            navigate(drop.href);
+                                            setCompanyDropdownOpen(false);
+                                          }}
                                           className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-orange-600 transition-colors"
                                         >
                                           <DropIcon className="w-4 h-4 text-orange-400" />
                                           <span className="font-medium">{drop.label}</span>
-                                        </Link>
+                                        </button>
                                       );
                                     })}
                                   </div>
