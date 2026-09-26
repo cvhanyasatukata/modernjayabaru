@@ -471,6 +471,7 @@ const Perusahaan = () => {
                         )}
                       </div>
                     ))}
+                    </div>
                   </div>
                 )}
               </div>
