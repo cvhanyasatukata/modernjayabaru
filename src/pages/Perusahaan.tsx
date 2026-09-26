@@ -402,7 +402,21 @@ const Perusahaan = () => {
                     </a>
                   </div>
                 ) : (
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div>
+                    <div className="flex justify-end mb-4">
+                      <a
+                        href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 text-sm font-medium"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M7 17L17 7M17 7H7M17 7V17"></path>
+                        </svg>
+                        Lihat Semua Review di Google Maps
+                      </a>
+                    </div>
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {reviews.map((review) => (
                       <div
                         key={review.id}
@@ -428,13 +442,23 @@ const Perusahaan = () => {
                             <p className="font-medium text-slate-900 text-sm">{review.name}</p>
                             <p className="text-xs text-slate-500">{review.location}</p>
                           </div>
-                          <p className="text-xs text-slate-400">
-                            {new Date(review.created_at).toLocaleDateString("id-ID", {
-                              year: "numeric",
-                              month: "short",
-                              day: "numeric",
-                            })}
-                          </p>
+                          <div className="flex items-center gap-2">
+                            <p className="text-xs text-slate-400">
+                              {new Date(review.created_at).toLocaleDateString("id-ID", {
+                                year: "numeric",
+                                month: "short",
+                                day: "numeric",
+                              })}
+                            </p>
+                            <a
+                              href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-xs text-orange-600 hover:text-orange-700 font-medium"
+                            >
+                              Lihat di Google Maps
+                            </a>
+                          </div>
                         </div>
                         {review.image_url && (
                           <div className="mt-4">
