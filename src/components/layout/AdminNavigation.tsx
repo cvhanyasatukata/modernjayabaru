@@ -39,11 +39,11 @@ export const AdminNavigation = () => {
           hasDropdown: true,
           isActive: location.pathname.startsWith("/admin/perusahaan"),
           dropdownItems: [
-                  { label: "Profil Perusahaan", href: "/admin/perusahaan#profil", icon: Building2 },
-                  { label: "Visi & Misi", href: "/admin/perusahaan#visi-misi", icon: Target },
-                  { label: "Struktur Organisasi", href: "/admin/perusahaan#struktur", icon: Network },
-                  { label: "Google Reviews", href: "/perusahaan#google-reviews", icon: MessageSquareText },
-                ],
+                            { label: "Profil Perusahaan", href: "/admin/perusahaan#profil", icon: Building2 },
+                            { label: "Visi & Misi", href: "/admin/perusahaan#visi-misi", icon: Target },
+                            { label: "Struktur Organisasi", href: "/admin/perusahaan#struktur", icon: Network },
+                            { label: "Google Reviews", href: "/admin/perusahaan#google-reviews", icon: MessageSquareText },
+                          ],
         },
     {
       label: "PROYEK",
