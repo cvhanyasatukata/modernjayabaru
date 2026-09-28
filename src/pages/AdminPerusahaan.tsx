@@ -277,11 +277,8 @@ const AdminPerusahaan = () => {
         if (profileError) throw profileError;
   
         // 2. Save executives - Hapus dulu, lalu insert
-        const { error: deleteError } = await supabase.from("company_executives").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+        const { error: deleteError } = await supabase.from("company_executives").delete().neq("id", "");
         if (deleteError) throw deleteError;
-  
-        // Tunggu sebentar untuk memastikan delete selesai di database
-        await new Promise(resolve => setTimeout(resolve, 200));
   
         const validExecs = executives.filter((exec) => exec.name.trim() !== "" && exec.role.trim() !== "");
   
