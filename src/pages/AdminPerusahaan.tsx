@@ -256,48 +256,53 @@ const AdminPerusahaan = () => {
   };
 
   const handleSave = async () => {
-    try {
-      setSaving(true);
-
-      // 1. Save company profile
-      const { error: profileError } = await supabase
-        .from("company_profile")
-        .upsert({
-          company_name: companyName,
-          founded_date: foundedDate,
-          akta_no: aktaNo,
-          akta_update: aktaUpdate,
-          description: description,
-          visi: visi,
-          misi: misi,
-          updated_at: new Date().toISOString(),
+      if (saving) return; // Cegah double submit
+      try {
+        setSaving(true);
+  
+        // 1. Save company profile
+        const { error: profileError } = await supabase
+          .from("company_profile")
+          .upsert({
+            company_name: companyName,
+            founded_date: foundedDate,
+            akta_no: aktaNo,
+            akta_update: aktaUpdate,
+            description: description,
+            visi: visi,
+            misi: misi,
+            updated_at: new Date().toISOString(),
+          });
+  
+        if (profileError) throw profileError;
+  
+        // 2. Save executives - Hapus dulu, lalu insert
+        const { error: deleteError } = await supabase.from("company_executives").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+        if (deleteError) throw deleteError;
+  
+        // Tunggu sebentar untuk memastikan delete selesai di database
+        await new Promise(resolve => setTimeout(resolve, 200));
+  
+        const validExecs = executives.filter((exec) => exec.name.trim() !== "" && exec.role.trim() !== "");
+  
+        if (validExecs.length > 0) {
+          const { error: execError } = await supabase.from("company_executives").insert(
+            validExecs.map((exec, idx) => ({
+              role: exec.role,
+              name: exec.name,
+              sort_order: idx + 1,
+            }))
+          );
+  
+          if (execError) throw execError;
+        }
+  
+        toast({
+          title: "Berhasil!",
+          description: "Data perusahaan (Profil, Visi & Misi, dan Struktur) sudah disimpan dan tersinkronisasi!",
         });
-
-      if (profileError) throw profileError;
-
-      // 2. Save executives
-            await supabase.from("company_executives").delete();
-      
-            if (executives.length > 0) {
-              const { error: execError } = await supabase.from("company_executives").insert(
-                executives
-                  .filter((exec) => exec.name.trim() !== "" && exec.role.trim() !== "") // Hanya simpan yang sudah diisi
-                  .map((exec, idx) => ({
-                    role: exec.role,
-                    name: exec.name,
-                    sort_order: idx + 1,
-                  }))
-              );
-      
-              if (execError) throw execError;
-            }
-
-      toast({
-        title: "Berhasil!",
-        description: "Data perusahaan (Profil, Visi & Misi, dan Struktur) berhasil disimpan dan tersinkronisasi!",
-      });
-    } catch (error) {
-      console.error("Error saving data:", error);
+      } catch (error) {
+        console.error("Error saving data:", error);
       toast({
         title: "Gagal",
         description: "Gagal menyimpan data perusahaan.",
