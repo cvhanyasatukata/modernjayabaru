@@ -383,39 +383,39 @@ const Perusahaan = () => {
                 </div>
       
                 {reviews.length === 0 ? (
-                  <div className="text-center py-12">
-                    <div className="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center mx-auto mb-4">
-                      <MessageSquareText className="w-8 h-8 text-orange-500" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-slate-900 mb-2">Belum Ada Ulasan</h3>
-                    <p className="text-slate-500 text-sm mb-6">Ulasan pelanggan akan muncul di sini setelah ditambahkan melalui panel admin.</p>
-                    <a
-                      href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-white text-orange-600 hover:bg-orange-50 border border-orange-300 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
-                    >
-                      Lihat Review di Google Maps
-                      <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M7 17L17 7M17 7H7M17 7V17"></path>
-                      </svg>
-                    </a>
-                  </div>
-                ) : (
-                  <div>
-                    <div className="flex justify-end mb-4">
-                      <a
-                        href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 text-sm font-medium"
-                      >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M7 17L17 7M17 7H7M17 7V17"></path>
-                        </svg>
-                        Lihat Semua Review di Google Maps
-                      </a>
-                    </div>
+                                  <div className="text-center py-12">
+                                    <div className="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center mx-auto mb-4">
+                                      <MessageSquareText className="w-8 h-8 text-orange-500" />
+                                    </div>
+                                    <h3 className="text-lg font-semibold text-slate-900 mb-2">Belum Ada Ulasan</h3>
+                                    <p className="text-slate-500 text-sm mb-6">Ulasan pelanggan akan muncul di sini setelah ditambahkan melalui panel admin.</p>
+                                    <a
+                                      href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
+                                    >
+                                      Isi Review di Google Maps
+                                      <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M7 17L17 7M17 7H7M17 7V17"></path>
+                                      </svg>
+                                    </a>
+                                  </div>
+                                ) : (
+                                  <div>
+                                    <div className="flex justify-end mb-4">
+                                      <a
+                                        href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 text-sm font-medium"
+                                      >
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                          <path d="M7 17L17 7M17 7H7M17 7V17"></path>
+                                        </svg>
+                                        Lihat Semua Review di Google Maps
+                                      </a>
+                                    </div>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {reviews.map((review) => (
                       <div
