@@ -208,30 +208,25 @@ export const Header = () => {
             
                                 {/* Dropdown Menu */}
                                 {companyDropdownOpen && (
-                                                                  <div className="absolute top-full left-0 w-64 bg-[#0f172a] border border-[#334155] rounded-b-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                                                                    {item.dropdownItems?.map((drop) => {
-                                                                                                                                          const DropIcon = drop.icon;
-                                                                                                                                          const isExternal = drop.href.startsWith("http");
-                                                                                                                                          return (
-                                                                                                                                            <button
-                                                                                                                                              key={drop.label}
-                                                                                                                                              onClick={() => {
-                                                                                                                                                if (isExternal) {
-                                                                                                                                                  window.open(drop.href, (drop as any).target || "_blank");
-                                                                                                                                                } else {
-                                                                                                                                                  navigate(drop.href);
-                                                                                                                                                }
-                                                                                                                                                setCompanyDropdownOpen(false);
-                                                                                                                                              }}
-                                                                                                                                              className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-orange-600 transition-colors"
-                                                                                                                                            >
-                                                                                                                                              <DropIcon className="w-4 h-4 text-orange-400" />
-                                                                                                                                              <span className="font-medium">{drop.label}</span>
-                                                                                                                                            </button>
-                                                                                                                                          );
-                                                                                                                                        })}
-                                                                  </div>
-                                                                )}
+                                                                                                  <div className="absolute top-full left-0 w-64 bg-[#0f172a] border border-[#334155] rounded-b-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                                                                                                    {item.dropdownItems?.map((drop) => {
+                                                                                                                                                                          const DropIcon = drop.icon;
+                                                                                                                                                                          const isExternal = drop.href.startsWith("http");
+                                                                                                                                                                          return (
+                                                                                                                                                                            <a
+                                                                                                                                                                              key={drop.label}
+                                                                                                                                                                              href={drop.href}
+                                                                                                                                                                              target={isExternal ? "_blank" : undefined}
+                                                                                                                                                                              rel={isExternal ? "noopener noreferrer" : undefined}
+                                                                                                                                                                              className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-orange-600 transition-colors"
+                                                                                                                                                                              >
+                                                                                                                                                                              <DropIcon className="w-4 h-4 text-orange-400" />
+                                                                                                                                                                              <span className="font-medium">{drop.label}</span>
+                                                                                                                                                                              </a>
+                                                                                                                                                                          );
+                                                                                                                                                                        })}
+                                                                                                  </div>
+                                                                                                )}
                               </div>
                             );
                           }
@@ -321,33 +316,33 @@ export const Header = () => {
                   {item.label}
                 </Link>
                 {item.hasDropdown && (
-                                  <div className="pl-6 pt-1 space-y-1">
-                                    {item.dropdownItems?.map((drop) => {
-                                      const isExternal = drop.href.startsWith("http");
-                                      return isExternal ? (
-                                        <button
-                                          key={drop.label}
-                                          onClick={() => {
-                                            window.open(drop.href, (drop as any).target || "_blank");
-                                            setMobileMenuOpen(false);
-                                          }}
-                                          className="block py-1.5 text-xs text-slate-300 hover:text-orange-400 text-left"
-                                        >
-                                          • {drop.label}
-                                        </button>
-                                      ) : (
-                                        <Link
-                                          key={drop.label}
-                                          to={drop.href}
-                                          onClick={() => setMobileMenuOpen(false)}
-                                          className="block py-1.5 text-xs text-slate-300 hover:text-orange-400"
-                                        >
-                                          • {drop.label}
-                                        </Link>
-                                      );
-                                    })}
-                                  </div>
-                                )}
+                                                  <div className="pl-6 pt-1 space-y-1">
+                                                    {item.dropdownItems?.map((drop) => {
+                                                      const isExternal = drop.href.startsWith("http");
+                                                      return isExternal ? (
+                                                        <a
+                                                          key={drop.label}
+                                                          href={drop.href}
+                                                          target="_blank"
+                                                          rel="noopener noreferrer"
+                                                          onClick={() => setMobileMenuOpen(false)}
+                                                          className="block py-1.5 text-xs text-slate-300 hover:text-orange-400"
+                                                        >
+                                                          • {drop.label}
+                                                        </a>
+                                                      ) : (
+                                                        <Link
+                                                          key={drop.label}
+                                                          to={drop.href}
+                                                          onClick={() => setMobileMenuOpen(false)}
+                                                          className="block py-1.5 text-xs text-slate-300 hover:text-orange-400"
+                                                        >
+                                                          • {drop.label}
+                                                        </Link>
+                                                      );
+                                                    })}
+                                                  </div>
+                                                )}
               </div>
             );
           })}
