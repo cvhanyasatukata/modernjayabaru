@@ -564,38 +564,38 @@ const AdminPerusahaan = () => {
           </CardHeader>
           <CardContent className="pt-6">
             <div className="space-y-3">
-              {executives.map((exec, idx) => (
-                <div key={idx} className="flex items-center gap-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200">
-                  <div className="w-9 h-9 rounded-lg bg-orange-500 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-                    {idx + 1}
-                  </div>
-                  <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <Input
-                      value={exec.role}
-                      onChange={(e) => updateExecutive(idx, "role", e.target.value)}
-                      className="text-sm font-bold text-slate-900 bg-white"
-                      placeholder="Nama Jabatan (misal: Direktur Utama)"
-                    />
-                    <Input
-                      value={exec.name}
-                      onChange={(e) => updateExecutive(idx, "name", e.target.value)}
-                      className="text-sm text-slate-700 bg-white"
-                      placeholder="Nama Pejabat"
-                    />
-                  </div>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => removeExecutive(idx)}
-                    className="p-1.5 rounded-lg hover:bg-red-50 text-red-500 flex-shrink-0"
-                    title="Hapus"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
+                  {executives.map((exec) => (
+                    <div key={exec.id} className="flex items-center gap-3 p-3 rounded-xl bg-orange-50/60 border border-orange-200">
+                      <div className="w-9 h-9 rounded-lg bg-orange-500 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                        {executives.findIndex((e) => e.id === exec.id) + 1}
+                      </div>
+                      <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <Input
+                          value={exec.role}
+                          onChange={(e) => updateExecutiveById(exec.id, "role", e.target.value)}
+                          className="text-sm font-bold text-slate-900 bg-white"
+                          placeholder="Nama Jabatan (misal: Direktur Utama)"
+                        />
+                        <Input
+                          value={exec.name}
+                          onChange={(e) => updateExecutiveById(exec.id, "name", e.target.value)}
+                          className="text-sm text-slate-700 bg-white"
+                          placeholder="Nama Pejabat"
+                        />
+                      </div>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => removeExecutiveById(exec.id)}
+                        className="p-1.5 rounded-lg hover:bg-red-50 text-red-500 flex-shrink-0"
+                        title="Hapus"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
           </CardContent>
                   </Card>
           
