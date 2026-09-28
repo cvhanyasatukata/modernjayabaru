@@ -276,19 +276,21 @@ const AdminPerusahaan = () => {
       if (profileError) throw profileError;
 
       // 2. Save executives
-      await supabase.from("company_executives").delete();
-
-      if (executives.length > 0) {
-        const { error: execError } = await supabase.from("company_executives").insert(
-          executives.map((exec, idx) => ({
-            role: exec.role,
-            name: exec.name,
-            sort_order: idx + 1,
-          }))
-        );
-
-        if (execError) throw execError;
-      }
+            await supabase.from("company_executives").delete();
+      
+            if (executives.length > 0) {
+              const { error: execError } = await supabase.from("company_executives").insert(
+                executives
+                  .filter((exec) => exec.name.trim() !== "" && exec.role.trim() !== "") // Hanya simpan yang sudah diisi
+                  .map((exec, idx) => ({
+                    role: exec.role,
+                    name: exec.name,
+                    sort_order: idx + 1,
+                  }))
+              );
+      
+              if (execError) throw execError;
+            }
 
       toast({
         title: "Berhasil!",
@@ -307,24 +309,24 @@ const AdminPerusahaan = () => {
   };
   
     // Executive handlers
-    const updateExecutive = (index: number, field: keyof Executive, value: string) => {
-      const updated = [...executives];
-      updated[index] = { ...updated[index], [field]: value };
-      setExecutives(updated);
-    };
-  
-    const addExecutive = () => {
-      setExecutives([
-        ...executives,
-        { id: "", role: "", name: "", sort_order: executives.length + 1 },
-      ]);
-    };
-  
-    const removeExecutive = (index: number) => {
-      if (executives.length <= 1) return;
-      const updated = executives.filter((_, i) => i !== index);
-      setExecutives(updated);
-    };
+        const updateExecutiveById = (id: string, field: keyof Executive, value: string) => {
+          setExecutives((prev) =>
+            prev.map((exec) => (exec.id === id ? { ...exec, [field]: value } : exec))
+          );
+        };
+    
+        const addExecutive = () => {
+          setExecutives([
+            ...executives,
+            { id: `temp-${Date.now()}`, role: "", name: "", sort_order: executives.length + 1 },
+          ]);
+        };
+    
+        const removeExecutiveById = (id: string) => {
+          if (executives.length <= 1) return;
+          const updated = executives.filter((exec) => exec.id !== id);
+          setExecutives(updated);
+        };
   
     // Review handlers
     const handleAddReview = async () => {
