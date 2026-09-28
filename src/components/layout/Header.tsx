@@ -321,19 +321,33 @@ export const Header = () => {
                   {item.label}
                 </Link>
                 {item.hasDropdown && (
-                  <div className="pl-6 pt-1 space-y-1">
-                    {item.dropdownItems?.map((drop) => (
-                      <Link
-                        key={drop.label}
-                        to={drop.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block py-1.5 text-xs text-slate-300 hover:text-orange-400"
-                      >
-                        • {drop.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
+                                  <div className="pl-6 pt-1 space-y-1">
+                                    {item.dropdownItems?.map((drop) => {
+                                      const isExternal = drop.href.startsWith("http");
+                                      return isExternal ? (
+                                        <button
+                                          key={drop.label}
+                                          onClick={() => {
+                                            window.open(drop.href, (drop as any).target || "_blank");
+                                            setMobileMenuOpen(false);
+                                          }}
+                                          className="block py-1.5 text-xs text-slate-300 hover:text-orange-400 text-left"
+                                        >
+                                          • {drop.label}
+                                        </button>
+                                      ) : (
+                                        <Link
+                                          key={drop.label}
+                                          to={drop.href}
+                                          onClick={() => setMobileMenuOpen(false)}
+                                          className="block py-1.5 text-xs text-slate-300 hover:text-orange-400"
+                                        >
+                                          • {drop.label}
+                                        </Link>
+                                      );
+                                    })}
+                                  </div>
+                                )}
               </div>
             );
           })}
