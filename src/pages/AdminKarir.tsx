@@ -14,7 +14,6 @@ interface Job {
   id: string;
   title: string;
   department: string;
-  location: string;
   type: string;
   created_at: string;
   updated_at: string;
@@ -33,7 +32,6 @@ const AdminKarir = () => {
   const [formData, setFormData] = useState({
     title: "",
     department: "",
-    location: "",
     type: "Full-time",
   });
 
@@ -70,85 +68,82 @@ const AdminKarir = () => {
   };
 
   // Start editing a job
-  const startEdit = (job: Job) => {
-    setEditingId(job.id);
-    setFormData({
-      title: job.title,
-      department: job.department,
-      location: job.location,
-      type: job.type,
-    });
-  };
+    const startEdit = (job: Job) => {
+      setEditingId(job.id);
+      setFormData({
+        title: job.title,
+        department: job.department,
+        type: job.type,
+      });
+    };
 
   // Cancel editing
-  const cancelEdit = () => {
-    setEditingId(null);
-    setFormData({ title: "", department: "", location: "", type: "Full-time" });
-  };
+    const cancelEdit = () => {
+      setEditingId(null);
+      setFormData({ title: "", department: "", type: "Full-time" });
+    };
 
   // Save job (create or update)
-  const handleSave = async () => {
-    if (!formData.title || !formData.department || !formData.location) {
-      toast({
-        title: "Validasi Gagal",
-        description: "Semua field wajib diisi.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    try {
-      setSaving(true);
-
-      if (editingId) {
-        // Update existing job
-        const { error } = await supabase
-          .from("jobs")
-          .update({
+    const handleSave = async () => {
+      if (!formData.title || !formData.department) {
+        toast({
+          title: "Validasi Gagal",
+          description: "Semua field wajib diisi.",
+          variant: "destructive",
+        });
+        return;
+      }
+  
+      try {
+        setSaving(true);
+  
+        if (editingId) {
+          // Update existing job
+          const { error } = await supabase
+            .from("jobs")
+            .update({
+              title: formData.title,
+              department: formData.department,
+              type: formData.type,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("id", editingId);
+  
+          if (error) throw error;
+  
+          toast({
+            title: "Berhasil",
+            description: "Lowongan pekerjaan berhasil diperbarui.",
+          });
+        } else {
+          // Create new job
+          const { error } = await supabase.from("jobs").insert({
             title: formData.title,
             department: formData.department,
-            location: formData.location,
             type: formData.type,
-            updated_at: new Date().toISOString(),
-          })
-          .eq("id", editingId);
-
-        if (error) throw error;
-
+          });
+  
+          if (error) throw error;
+  
+          toast({
+            title: "Berhasil",
+            description: "Lowongan pekerjaan baru ditambahkan.",
+          });
+        }
+  
+        cancelEdit();
+        fetchJobs();
+      } catch (error) {
+        console.error("Error saving job:", error);
         toast({
-          title: "Berhasil",
-          description: "Lowongan pekerjaan berhasil diperbarui.",
+          title: "Gagal",
+          description: "Gagal menyimpan lowongan pekerjaan.",
+          variant: "destructive",
         });
-      } else {
-        // Create new job
-        const { error } = await supabase.from("jobs").insert({
-          title: formData.title,
-          department: formData.department,
-          location: formData.location,
-          type: formData.type,
-        });
-
-        if (error) throw error;
-
-        toast({
-          title: "Berhasil",
-          description: "Lowongan pekerjaan baru ditambahkan.",
-        });
+      } finally {
+        setSaving(false);
       }
-
-      cancelEdit();
-      fetchJobs();
-    } catch (error) {
-      console.error("Error saving job:", error);
-      toast({
-        title: "Gagal",
-        description: "Gagal menyimpan lowongan pekerjaan.",
-        variant: "destructive",
-      });
-    } finally {
-      setSaving(false);
-    }
-  };
+    };
 
   // Delete job
   const handleDelete = async (id: string) => {
@@ -174,10 +169,10 @@ const AdminKarir = () => {
   };
 
   // Reset form for new job
-  const handleNewJob = () => {
-    setEditingId(null);
-    setFormData({ title: "", department: "", location: "", type: "Full-time" });
-  };
+    const handleNewJob = () => {
+      setEditingId(null);
+      setFormData({ title: "", department: "", type: "Full-time" });
+    };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -226,14 +221,6 @@ const AdminKarir = () => {
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label>Lokasi</Label>
-                <Input
-                  placeholder="Contoh: Jakarta, Indonesia"
-                  value={formData.location}
-                  onChange={(e) => handleChange("location", e.target.value)}
-                />
-              </div>
               <div className="space-y-2">
                 <Label>Tipe Pekerjaan</Label>
                 <Select value={formData.type} onValueChange={(value) => handleChange("type", value)}>
@@ -316,10 +303,6 @@ const AdminKarir = () => {
                           <span className="flex items-center gap-1">
                             <Users className="w-3.5 h-3.5" />
                             {job.department}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <span className="w-3.5 h-3.5" />
-                            {job.location}
                           </span>
                         </div>
                       </div>

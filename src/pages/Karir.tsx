@@ -8,7 +8,6 @@ interface Job {
   id: string;
   title: string;
   department: string;
-  location: string;
   type: string;
   created_at: string;
 }
@@ -219,16 +218,15 @@ const Karir = () => {
                       </span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {deptJobs.map((job) => (
-                        <JobCard
-                          key={job.id}
-                          title={job.title}
-                          department={job.department}
-                          location={job.location}
-                          type={job.type}
-                          description="Klik untuk detail lowongan"
-                        />
-                      ))}
+                                          {deptJobs.map((job) => (
+                                            <JobCard
+                                              key={job.id}
+                                              title={job.title}
+                                              department={job.department}
+                                              type={job.type}
+                                              description="Klik untuk detail lowongan"
+                                            />
+                                          ))}
                     </div>
                   </div>
                 );
