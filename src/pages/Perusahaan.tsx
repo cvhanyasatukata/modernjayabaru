@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   RefreshCw,
   Zap,
-  Star,
   MessageSquareText,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -32,22 +31,11 @@ interface Executive {
   sort_order: number;
 }
 
-interface Review {
-  id: string;
-  name: string;
-  location: string;
-  rating: number;
-  review_text: string;
-  image_url: string | null;
-  created_at: string;
-}
-
 const Perusahaan = () => {
   const location = useLocation();
 
   const [companyProfile, setCompanyProfile] = useState<CompanyProfile | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [reviews, setReviews] = useState<Review[]>([]);
+    const [loading, setLoading] = useState(true);
 
   useEffect(() => {
       const fetchData = async () => {
@@ -84,54 +72,8 @@ const Perusahaan = () => {
         supabase.removeChannel(channel);
       };
     }, []);
-  
-    // Fetch Google Reviews with real-time subscription
-    useEffect(() => {
-      const fetchReviews = async () => {
-        try {
-          const { data, error } = await supabase
-            .from("google_reviews")
-            .select("*")
-            .order("created_at", { ascending: false });
-  
-          if (error) throw error;
-          if (data) setReviews(data);
-        } catch (error) {
-          console.error("Error fetching reviews:", error);
-        }
-      };
-  
-      fetchReviews();
-  
-      const channel = supabase
-        .channel("google_reviews-realtime")
-        .on(
-          "postgres_changes",
-          { event: "*", schema: "public", table: "google_reviews" },
-          (payload) => {
-            if (payload.eventType === "DELETE") {
-              setReviews((current) =>
-                current.filter((r) => r.id !== payload.old.id)
-              );
-            } else if (payload.eventType === "INSERT") {
-              setReviews((current) => [payload.new as Review, ...current]);
-            } else if (payload.eventType === "UPDATE") {
-              setReviews((current) =>
-                current.map((r) =>
-                  r.id === payload.new.id ? (payload.new as Review) : r
-                )
-              );
-            }
-          }
-        )
-        .subscribe();
-  
-      return () => {
-        supabase.removeChannel(channel);
-      };
-    }, []);
-
-  useEffect(() => {
+    
+      useEffect(() => {
     if (!loading && location.hash) {
       setTimeout(() => {
         const element = document.querySelector(location.hash);
@@ -367,7 +309,7 @@ const Perusahaan = () => {
         </div>
       </section>
 
-      {/* 3. Google Reviews */}
+      {/* 3. Google Reviews CTA */}
             <section id="google-reviews" className="py-20 bg-gradient-to-b from-orange-50/50 to-white scroll-mt-20">
               <div className="max-w-7xl mx-auto px-6">
                 <div className="text-center max-w-3xl mx-auto mb-16">
@@ -378,102 +320,23 @@ const Perusahaan = () => {
                     Apa Kata Pelanggan?
                   </h2>
                   <p className="text-slate-600 mt-3 text-sm sm:text-base">
-                    Testimoni asli dari pelanggan kami yang telah mempercayakan proyek mereka.
+                    Lihat semua ulasan pelanggan kami di Google Maps.
                   </p>
                 </div>
-      
-                {reviews.length === 0 ? (
-                                  <div className="text-center py-12">
-                                    <div className="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center mx-auto mb-4">
-                                      <MessageSquareText className="w-8 h-8 text-orange-500" />
-                                    </div>
-                                    <h3 className="text-lg font-semibold text-slate-900 mb-2">Belum Ada Ulasan</h3>
-                                    <p className="text-slate-500 text-sm mb-6">Ulasan pelanggan akan muncul di sini setelah ditambahkan melalui panel admin.</p>
-                                    <a
-                                      href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
-                                    >
-                                      Isi Review di Google Maps
-                                      <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M7 17L17 7M17 7H7M17 7V17"></path>
-                                      </svg>
-                                    </a>
-                                  </div>
-                                ) : (
-                                  <div>
-                                    <div className="flex justify-end mb-4">
-                                      <a
-                                        href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 text-sm font-medium"
-                                      >
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                          <path d="M7 17L17 7M17 7H7M17 7V17"></path>
-                                        </svg>
-                                        Lihat Semua Review di Google Maps
-                                      </a>
-                                    </div>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {reviews.map((review) => (
-                      <div
-                        key={review.id}
-                        className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-shadow"
-                      >
-                        <div className="flex items-center gap-2 mb-3">
-                          {[1, 2, 3, 4, 5].map((star) => (
-                            <Star
-                              key={star}
-                              className={star <= review.rating ? "text-orange-400 fill-current" : "text-slate-300"}
-                              size={16}
-                            />
-                          ))}
-                          <span className="text-sm font-semibold text-slate-700 ml-1">
-                            {review.rating}.0
-                          </span>
-                        </div>
-                        <p className="text-slate-700 text-sm leading-relaxed mb-4 whitespace-pre-line">
-                          {review.review_text}
-                        </p>
-                        <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                          <div>
-                            <p className="font-medium text-slate-900 text-sm">{review.name}</p>
-                            <p className="text-xs text-slate-500">{review.location}</p>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <p className="text-xs text-slate-400">
-                              {new Date(review.created_at).toLocaleDateString("id-ID", {
-                                year: "numeric",
-                                month: "short",
-                                day: "numeric",
-                              })}
-                            </p>
-                            <a
-                              href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-xs text-orange-600 hover:text-orange-700 font-medium"
-                            >
-                              Lihat di Google Maps
-                            </a>
-                          </div>
-                        </div>
-                        {review.image_url && (
-                          <div className="mt-4">
-                            <img
-                              src={review.image_url}
-                              alt={`Review by ${review.name}`}
-                              className="max-w-full h-auto rounded-lg border border-slate-200"
-                            />
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                    </div>
-                  </div>
-                )}
+                
+                <div className="text-center">
+                  <a
+                    href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
+                  >
+                    Lihat Semua Review di Google Maps
+                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M7 17L17 7M17 7H7M17 7V17"></path>
+                    </svg>
+                  </a>
+                </div>
               </div>
             </section>
 
