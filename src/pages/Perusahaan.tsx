@@ -128,26 +128,31 @@ const Perusahaan = () => {
     fetchOrganization();
 
     const channel = supabase
-      .channel("company_executives-realtime")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "company_executives" },
-        (payload) => {
-          const newExec = payload.new as Executive;
-          if (payload.eventType === "DELETE") {
-            setOrganization((current) => current.filter((o) => o.name !== newExec.name));
-          } else if (payload.eventType === "INSERT") {
-            setOrganization((current) => [
-              ...current,
-              {
-                name: newExec.name,
-                role: newExec.role,
-                icon: User,
-                color: "from-orange-600 to-amber-600",
-                border: "border-orange-400",
-                bg: "bg-white/20",
-              },
-            ]);
+          .channel("company_executives-realtime")
+          .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "company_executives" },
+            (payload) => {
+              const newExec = payload.new as Executive;
+              if (payload.eventType === "DELETE") {
+                setOrganization((current) => current.filter((o) => o.name !== newExec.name));
+              } else if (payload.eventType === "INSERT") {
+                setOrganization((current) => [
+                  ...current,
+                  {
+                    name: newExec.name,
+                    role: newExec.role,
+                    icon: User,
+                    color: "from-orange-600 to-amber-600",
+                    border: "border-orange-400",
+                    bg: "bg-white/20",
+                  },
+                ]);
+              } else if (payload.eventType === "UPDATE") {
+                setOrganization((current) =>
+                  current.map((o) => (o.name === newExec.name ? { ...o, name: newExec.name, role: newExec.role } : o))
+                );
+              }
           } else {
             setOrganization((current) =>
               current.map((o) => (o.name === newExec.name ? { ...o, name: newExec.name, role: newExec.role } : o))
