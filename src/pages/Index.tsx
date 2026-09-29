@@ -333,35 +333,17 @@ const Index = () => {
               </div>
 
               <button
-                onClick={() => {
-                  if (navigator.geolocation) {
-                    navigator.geolocation.getCurrentPosition(
-                      (position) => {
-                        const { latitude, longitude } = position.coords;
-                        window.open(
-                          `https://www.google.com/maps/dir/?api=1&destination=Jl.+Kampus+UNIDA+Nomor+16,+Gampong+Lamteumen+Timur,+Kecamatan+Jaya+Baru,+Kota+Banda+Aceh,+Aceh+23320&origin=${latitude},${longitude}`,
-                          '_blank'
-                        );
-                      },
-                      () => {
-                        window.open(
-                          'https://www.google.com/maps/place/Jl.+Kampus+UNIDA+Nomor+16,+Gampong+Lamteumen+Timur,+Kecamatan+Jaya+Baru,+Kota+Banda+Aceh,+Aceh+23320',
-                          '_blank'
-                        );
-                      }
-                    );
-                  } else {
-                    window.open(
-                      'https://www.google.com/maps/place/Jl.+Kampus+UNIDA+Nomor+16,+Gampong+Lamteumen+Timur,+Kecamatan+Jaya+Baru,+Kota+Banda+Aceh,+Aceh+23320',
-                      '_blank'
-                    );
-                  }
-                }}
-                className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
-              >
-                <Navigation className="w-4 h-4" />
-                Navigasi ke Kantor
-              </button>
+                              onClick={() => {
+                                window.open(
+                                  'https://maps.app.goo.gl/VrUJiKujKMCitL8KA',
+                                  '_blank'
+                                );
+                              }}
+                              className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
+                            >
+                              <Navigation className="w-4 h-4" />
+                              Lihat Lokasi & Ulasan di Google Maps
+                            </button>
             </div>
 
             {/* Google Maps Embed */}
