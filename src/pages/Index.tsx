@@ -75,26 +75,50 @@ const Index = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchData();
-
-    const profileChannel = supabase
-      .channel("company_profile-realtime-index")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "company_profile" },
-        (payload) => {
-          const newProfile = payload.new as CompanyProfile;
-          if (payload.eventType !== "DELETE") {
-            setCompanyProfile(newProfile);
+      fetchData();
+  
+      // Real-time subscription for company_profile
+      const profileChannel = supabase
+        .channel("company_profile-realtime-index")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "company_profile" },
+          (payload) => {
+            const newProfile = payload.new as CompanyProfile;
+            if (payload.eventType !== "DELETE") {
+              setCompanyProfile(newProfile);
+            }
           }
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(profileChannel);
-    };
-  }, []);
+        )
+        .subscribe();
+  
+      // Real-time subscription for home_sections
+      const sectionsChannel = supabase
+        .channel("home_sections-realtime-index")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "home_sections" },
+          (payload) => {
+            if (payload.eventType === "DELETE") {
+              setSections((current) =>
+                current.filter((s) => s.id !== payload.old.id)
+              );
+            } else if (payload.eventType === "INSERT") {
+              setSections((current) => [...current, payload.new as HomeSection]);
+            } else if (payload.eventType === "UPDATE") {
+              setSections((current) =>
+                current.map((s) => (s.id === payload.new.id ? (payload.new as HomeSection) : s))
+              );
+            }
+          }
+        )
+        .subscribe();
+  
+      return () => {
+        supabase.removeChannel(profileChannel);
+        supabase.removeChannel(sectionsChannel);
+      };
+    }, []);
 
   const fetchData = async () => {
     try {
