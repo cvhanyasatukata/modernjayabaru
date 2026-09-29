@@ -20,7 +20,6 @@ import {
   Network,
   FileText,
   Award,
-  MessageSquareText,
 } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { cn } from "@/lib/utils";
@@ -47,17 +46,16 @@ export const Header = () => {
       isActive: location.pathname === "/",
     },
     {
-          label: "PERUSAHAAN",
-          href: "/perusahaan",
-          hasDropdown: true,
-          isActive: location.pathname.startsWith("/perusahaan"),
-          dropdownItems: [
-                  { label: "Profil Perusahaan", href: "/perusahaan#profil", icon: Building2 },
-                  { label: "Visi & Misi", href: "/perusahaan#visi-misi", icon: Target },
-                  { label: "Struktur Organisasi", href: "/perusahaan#struktur", icon: Network },
-                  { label: "Google Reviews", href: "/perusahaan#google-reviews", icon: MessageSquareText },
-                ],
-        },
+              label: "PERUSAHAAN",
+              href: "/perusahaan",
+              hasDropdown: true,
+              isActive: location.pathname.startsWith("/perusahaan"),
+              dropdownItems: [
+                      { label: "Profil Perusahaan", href: "/perusahaan#profil", icon: Building2 },
+                      { label: "Visi & Misi", href: "/perusahaan#visi-misi", icon: Target },
+                      { label: "Struktur Organisasi", href: "/perusahaan#struktur", icon: Network },
+                    ],
+            },
     {
       label: "PROYEK",
       href: "/proyek",
