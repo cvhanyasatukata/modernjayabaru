@@ -22,6 +22,7 @@ interface CompanyProfile {
   description: string;
   visi: string;
   misi: string;
+  google_maps_url?: string;
 }
 
 interface Executive {
@@ -35,7 +36,9 @@ const Perusahaan = () => {
   const location = useLocation();
 
   const [companyProfile, setCompanyProfile] = useState<CompanyProfile | null>(null);
-    const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [reviews, setReviews] = useState<any[]>([]);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
 
   useEffect(() => {
       const fetchData = async () => {
@@ -53,7 +56,7 @@ const Perusahaan = () => {
       };
  
       fetchData();
- 
+
       const channel = supabase
         .channel("company_profile-realtime")
         .on(
@@ -67,7 +70,52 @@ const Perusahaan = () => {
           }
         )
         .subscribe();
- 
+
+      return () => {
+        supabase.removeChannel(channel);
+      };
+    }, []);
+
+    // Fetch Google Reviews
+    useEffect(() => {
+      const fetchReviews = async () => {
+        try {
+          setReviewsLoading(true);
+          const { data, error } = await supabase
+            .from("google_reviews")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+          if (data) setReviews(data);
+          if (error) console.error("Error fetching reviews:", error);
+        } catch (error) {
+          console.error("Error fetching reviews:", error);
+        } finally {
+          setReviewsLoading(false);
+        }
+      };
+
+      fetchReviews();
+
+      const channel = supabase
+        .channel("google_reviews-realtime")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "google_reviews" },
+          (payload) => {
+            if (payload.eventType === "INSERT") {
+              setReviews((current) => [payload.new as any, ...current]);
+            } else if (payload.eventType === "DELETE") {
+              setReviews((current) => current.filter((r) => r.id !== payload.old.id));
+            } else if (payload.eventType === "UPDATE") {
+              setReviews((current) =>
+                current.map((r) => (r.id === payload.new.id ? (payload.new as any) : r))
+              );
+            }
+          }
+        )
+        .subscribe();
+
       return () => {
         supabase.removeChannel(channel);
       };
@@ -309,7 +357,47 @@ const Perusahaan = () => {
         </div>
       </section>
 
-      {/* 3. Google Reviews CTA */}
+      {/* 3. Google Maps */}
+            <section id="google-maps" className="py-20 bg-white scroll-mt-20">
+              <div className="max-w-7xl mx-auto px-6">
+                <div className="text-center max-w-3xl mx-auto mb-16">
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+                    <Building2 className="w-4 h-4" /> Lokasi Kami
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+                    Temukan Kami
+                  </h2>
+                  <p className="text-slate-600 mt-3 text-sm sm:text-base">
+                    Kunjungi kantor kami di lokasi strategis.
+                  </p>
+                </div>
+                
+                <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-slate-100" style={{ height: '450px' }}>
+                  {companyProfile?.google_maps_url ? (
+                    <iframe
+                      src={companyProfile.google_maps_url.replace('https://maps.app.goo.gl/', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.06875821888!2d95.319042!3d5.550012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMzMnMDguMCJTIDk1crExNCLCVw!5e0!3m2!1sid!2sid!4v1726300800000!5m2!1sid!2sid')}
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title="Lokasi Perusahaan"
+                      className="w-full h-full"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-slate-100">
+                      <div className="text-center">
+                        <Building2 className="w-12 h-12 text-slate-400 mx-auto mb-3" />
+                        <p className="text-slate-500">Peta tidak tersedia</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
+
+      {/* 4. Google Reviews */}
             <section id="google-reviews" className="py-20 bg-gradient-to-b from-orange-50/50 to-white scroll-mt-20">
               <div className="max-w-7xl mx-auto px-6">
                 <div className="text-center max-w-3xl mx-auto mb-16">
@@ -320,13 +408,65 @@ const Perusahaan = () => {
                     Apa Kata Pelanggan?
                   </h2>
                   <p className="text-slate-600 mt-3 text-sm sm:text-base">
-                    Lihat semua ulasan pelanggan kami di Google Maps.
+                    Lihat ulasan pelanggan kami di Google Maps.
                   </p>
                 </div>
                 
+                {reviewsLoading ? (
+                  <div className="text-center py-8">
+                    <div className="inline-flex items-center gap-2">
+                      <RefreshCw className="w-5 h-5 animate-spin text-orange-500" />
+                      <span className="text-slate-600">Memuat ulasan...</span>
+                    </div>
+                  </div>
+                ) : reviews.length > 0 ? (
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    {reviews.map((review) => (
+                      <div key={review.id} className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                        <div className="flex items-start justify-between mb-4">
+                          <div>
+                            <h4 className="font-bold text-slate-900 text-lg">{review.name}</h4>
+                            <p className="text-sm text-slate-600">{review.location}</p>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            {[1, 2, 3, 4, 5].map((star) => (
+                              <span key={star} className={star <= review.rating ? "text-orange-400" : "text-slate-300"}>★</span>
+                            ))}
+                          </div>
+                        </div>
+                        <p className="text-slate-700 text-sm leading-relaxed mb-4">{review.review_text}</p>
+                        {review.image_url && (
+                          <div className="mt-4">
+                            <img
+                              src={review.image_url}
+                              alt="Review image"
+                              className="rounded-lg w-full h-auto max-h-48 object-cover"
+                            />
+                          </div>
+                        )}
+                        <div className="mt-4 pt-4 border-t border-slate-100">
+                          <p className="text-xs text-slate-500">
+                            {new Date(review.created_at).toLocaleDateString('id-ID', {
+                              year: 'numeric',
+                              month: 'long',
+                              day: 'numeric'
+                            })}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-12 bg-white rounded-2xl border border-slate-200">
+                    <MessageSquareText className="w-12 h-12 text-slate-400 mx-auto mb-4" />
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Belum ada ulasan</h3>
+                    <p className="text-slate-600">Belum ada ulasan yang ditambahkan. Admin dapat menambahkan ulasan melalui panel admin.</p>
+                  </div>
+                )}
+                
                 <div className="text-center">
                   <a
-                    href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
+                    href={companyProfile?.google_maps_url || "https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
