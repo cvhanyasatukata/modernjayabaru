@@ -16,7 +16,6 @@ import {
   Network,
   FileText,
   Award,
-  MessageSquareText,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -39,11 +38,10 @@ export const AdminNavigation = () => {
           hasDropdown: true,
           isActive: location.pathname.startsWith("/admin/perusahaan"),
           dropdownItems: [
-                                      { label: "Profil Perusahaan", href: "/admin/perusahaan#profil", icon: Building2 },
-                                      { label: "Visi & Misi", href: "/admin/perusahaan#visi-misi", icon: Target },
-                                      { label: "Struktur Organisasi", href: "/admin/perusahaan#struktur", icon: Network },
-                                      { label: "Google Maps & Reviews", href: "/admin/perusahaan#google-reviews", icon: MessageSquareText },
-                                    ],
+                                                { label: "Profil Perusahaan", href: "/admin/perusahaan#profil", icon: Building2 },
+                                                { label: "Visi & Misi", href: "/admin/perusahaan#visi-misi", icon: Target },
+                                                { label: "Struktur Organisasi", href: "/admin/perusahaan#struktur", icon: Network },
+                                              ],
         },
     {
       label: "PROYEK",
