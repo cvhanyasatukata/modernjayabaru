@@ -45,20 +45,47 @@ const AdminProyek = () => {
     const [previewImage, setPreviewImage] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchProjects();
-  }, []);
-
-  const fetchProjects = async () => {
-    try {
-      const { data, error } = await supabase.from("projects").select("*").order("created_at");
-      if (error) throw error;
-      if (data) setProjects(data);
-    } catch (error) {
-      console.error("Error fetching projects:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+      fetchProjects();
+    }, []);
+  
+    const fetchProjects = async () => {
+      try {
+        const { data, error } = await supabase.from("projects").select("*").order("created_at");
+        if (error) throw error;
+        if (data) setProjects(data);
+      } catch (error) {
+        console.error("Error fetching projects:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+  
+    // Real-time subscription for projects
+    useEffect(() => {
+      const channel = supabase
+        .channel("projects-realtime-admin")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "projects" },
+          (payload) => {
+            const newProject = payload.new as Project;
+            if (payload.eventType === "DELETE") {
+              setProjects((current) => current.filter((p) => p.id !== newProject.id));
+            } else if (payload.eventType === "INSERT") {
+              setProjects((current) => [newProject, ...current]);
+            } else {
+              setProjects((current) =>
+                current.map((p) => (p.id === newProject.id ? newProject : p))
+              );
+            }
+          }
+        )
+        .subscribe();
+  
+      return () => {
+        supabase.removeChannel(channel);
+      };
+    }, []);
 
   const handleSave = async () => {
     try {

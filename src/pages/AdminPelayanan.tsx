@@ -83,35 +83,62 @@ const AdminPelayanan = () => {
   const addFormRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetchServices();
-  }, []);
-
-  // Auto-fill newService when service type is selected (except "Lainnya")
-  useEffect(() => {
-    if (selectedServiceType && selectedServiceType !== "Lainnya") {
-      const preset = servicePresets[selectedServiceType];
-      if (preset) {
-        setNewService(preset);
+      fetchServices();
+    }, []);
+  
+    // Auto-fill newService when service type is selected (except "Lainnya")
+    useEffect(() => {
+      if (selectedServiceType && selectedServiceType !== "Lainnya") {
+        const preset = servicePresets[selectedServiceType];
+        if (preset) {
+          setNewService(preset);
+        }
+      } else if (selectedServiceType === "Lainnya") {
+        setNewService({ title: "", description: "", price: "", tag: "" });
       }
-    } else if (selectedServiceType === "Lainnya") {
-      setNewService({ title: "", description: "", price: "", tag: "" });
-    }
-  }, [selectedServiceType]);
-
-  const fetchServices = async () => {
-    try {
-      const { data, error } = await supabase
-        .from("services")
-        .select("*")
-        .order("created_at", { ascending: true });
-      if (error) throw error;
-      if (data) setServices(data);
-    } catch (error) {
-      console.error("Error fetching services:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    }, [selectedServiceType]);
+  
+    const fetchServices = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("services")
+          .select("*")
+          .order("created_at", { ascending: true });
+        if (error) throw error;
+        if (data) setServices(data);
+      } catch (error) {
+        console.error("Error fetching services:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+  
+    // Real-time subscription for services
+    useEffect(() => {
+      const channel = supabase
+        .channel("services-realtime-admin")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "services" },
+          (payload) => {
+            const newService = payload.new as Service;
+            if (payload.eventType === "DELETE") {
+              setServices((current) => current.filter((s) => s.id !== newService.id));
+            } else if (payload.eventType === "INSERT") {
+              setServices((current) => [...current, newService]);
+            } else {
+              setServices((current) =>
+                current.map((s) => (s.id === newService.id ? newService : s))
+              );
+            }
+          }
+        )
+        .subscribe();
+  
+      return () => {
+        supabase.removeChannel(channel);
+      };
+    }, []);
 
   const handleSave = async () => {
     try {
