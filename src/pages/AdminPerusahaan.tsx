@@ -33,6 +33,7 @@ interface CompanyProfile {
   description: string;
   visi: string;
   misi: string;
+  google_maps_url: string;
 }
 
 interface Executive {
@@ -172,6 +173,7 @@ const AdminPerusahaan = () => {
   const [description, setDescription] = useState("");
   const [visi, setVisi] = useState("");
   const [misi, setMisi] = useState("");
+  const [googleMapsUrl, setGoogleMapsUrl] = useState("");
 
   // Executives state
     const [executives, setExecutives] = useState<Executive[]>([]);
@@ -209,20 +211,21 @@ const AdminPerusahaan = () => {
       setLoading(true);
 
       // 1. Fetch company profile
-      const { data: profileData, error: profileError } = await supabase
-        .from("company_profile")
-        .select("*")
-        .single();
-
-      if (profileData) {
-        setCompanyName(profileData.company_name || "");
-        setFoundedDate(profileData.founded_date || "");
-        setAktaNo(profileData.akta_no || "");
-        setAktaUpdate(profileData.akta_update || "");
-        setDescription(profileData.description || "");
-        setVisi(profileData.visi || "");
-        setMisi(profileData.misi || "");
-      }
+            const { data: profileData, error: profileError } = await supabase
+              .from("company_profile")
+              .select("*")
+              .single();
+      
+            if (profileData) {
+              setCompanyName(profileData.company_name || "");
+              setFoundedDate(profileData.founded_date || "");
+              setAktaNo(profileData.akta_no || "");
+              setAktaUpdate(profileData.akta_update || "");
+              setDescription(profileData.description || "");
+              setVisi(profileData.visi || "");
+              setMisi(profileData.misi || "");
+              setGoogleMapsUrl(profileData.google_maps_url || "");
+            }
 
       // 2. Fetch executives
       const { data: execData, error: execError } = await supabase
@@ -261,18 +264,19 @@ const AdminPerusahaan = () => {
         setSaving(true);
   
         // 1. Save company profile
-        const { error: profileError } = await supabase
-          .from("company_profile")
-          .upsert({
-            company_name: companyName,
-            founded_date: foundedDate,
-            akta_no: aktaNo,
-            akta_update: aktaUpdate,
-            description: description,
-            visi: visi,
-            misi: misi,
-            updated_at: new Date().toISOString(),
-          });
+                const { error: profileError } = await supabase
+                  .from("company_profile")
+                  .upsert({
+                    company_name: companyName,
+                    founded_date: foundedDate,
+                    akta_no: aktaNo,
+                    akta_update: aktaUpdate,
+                    description: description,
+                    visi: visi,
+                    misi: misi,
+                    google_maps_url: googleMapsUrl,
+                    updated_at: new Date().toISOString(),
+                  });
   
         if (profileError) throw profileError;
   
@@ -510,9 +514,17 @@ const AdminPerusahaan = () => {
               </div>
             </div>
             <div className="space-y-2">
-              <Label className="font-semibold text-slate-700">Deskripsi Singkat Profil</Label>
-              <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={4} />
-            </div>
+                          <Label className="font-semibold text-slate-700">Deskripsi Singkat Profil</Label>
+                          <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={4} />
+                        </div>
+                        <div className="space-y-2">
+                          <Label className="font-semibold text-slate-700">URL Google Maps</Label>
+                          <Input
+                            value={googleMapsUrl}
+                            onChange={(e) => setGoogleMapsUrl(e.target.value)}
+                            placeholder="https://maps.app.goo.gl/..."
+                          />
+                        </div>
           </CardContent>
         </Card>
 

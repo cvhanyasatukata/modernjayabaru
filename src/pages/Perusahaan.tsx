@@ -22,6 +22,7 @@ interface CompanyProfile {
   description: string;
   visi: string;
   misi: string;
+  google_maps_url: string;
 }
 
 interface Executive {
@@ -31,49 +32,163 @@ interface Executive {
   sort_order: number;
 }
 
+interface Review {
+  id: string;
+  name: string;
+  location: string;
+  rating: number;
+  review_text: string;
+  image_url: string | null;
+  created_at: string;
+}
+
 const Perusahaan = () => {
   const location = useLocation();
 
   const [companyProfile, setCompanyProfile] = useState<CompanyProfile | null>(null);
-    const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [organization, setOrganization] = useState<
+    Array<{
+      name: string;
+      role: string;
+      icon: React.ComponentType<{ className?: string }>;
+      color: string;
+      border: string;
+      bg: string;
+    }>
+  >([]);
+  const [reviews, setReviews] = useState<Review[]>([]);
 
   useEffect(() => {
-      const fetchData = async () => {
-        try {
-          setLoading(true);
-          const { data, error } = await supabase.from("company_profile").select("*").single();
- 
-          if (data) setCompanyProfile(data);
-          if (error) console.error("Error fetching data:", error);
-        } catch (error) {
-          console.error("Error fetching data:", error);
-        } finally {
-          setLoading(false);
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        
+        // Fetch company profile
+        const { data: profileData, error: profileError } = await supabase
+          .from("company_profile")
+          .select("*")
+          .single();
+
+        if (profileData) setCompanyProfile(profileData);
+        if (profileError) console.error("Error fetching profile:", profileError);
+
+        // Fetch executives
+        const { data: execData, error: execError } = await supabase
+          .from("company_executives")
+          .select("*")
+          .order("sort_order", { ascending: true });
+
+        if (execData) {
+          setOrganization(
+            execData.map((exec: Executive) => ({
+              name: exec.name,
+              role: exec.role,
+              icon: User,
+              color: "from-orange-600 to-amber-600",
+              border: "border-orange-400",
+              bg: "bg-white/20",
+            }))
+          );
         }
-      };
- 
-      fetchData();
- 
-      const channel = supabase
-        .channel("company_profile-realtime")
-        .on(
-          "postgres_changes",
-          { event: "*", schema: "public", table: "company_profile" },
-          (payload) => {
-            const newProfile = payload.new as CompanyProfile;
-            if (payload.eventType !== "DELETE") {
-              setCompanyProfile(newProfile);
-            }
+        if (execError) console.error("Error fetching executives:", execError);
+
+        // Fetch reviews
+        const { data: reviewsData, error: reviewsError } = await supabase
+          .from("google_reviews")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (reviewsData) setReviews(reviewsData);
+        if (reviewsError) console.error("Error fetching reviews:", reviewsError);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+
+    const channel = supabase
+      .channel("company_profile-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "company_profile" },
+        (payload) => {
+          const newProfile = payload.new as CompanyProfile;
+          if (payload.eventType !== "DELETE") {
+            setCompanyProfile(newProfile);
           }
-        )
-        .subscribe();
- 
-      return () => {
-        supabase.removeChannel(channel);
-      };
-    }, []);
-   
-      useEffect(() => {
+        }
+      )
+      .subscribe();
+
+    const execChannel = supabase
+      .channel("company_executives-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "company_executives" },
+        (payload) => {
+          const newExec = payload.new as Executive;
+          if (payload.eventType === "DELETE") {
+            setOrganization((current) => current.filter((o) => o.name !== newExec.name));
+          } else if (payload.eventType === "INSERT") {
+            setOrganization((current) => [
+              ...current,
+              {
+                name: newExec.name,
+                role: newExec.role,
+                icon: User,
+                color: "from-orange-600 to-amber-600",
+                border: "border-orange-400",
+                bg: "bg-white/20",
+              },
+            ]);
+          } else if (payload.eventType === "UPDATE") {
+            setOrganization((current) =>
+              current.map((o) =>
+                o.name === newExec.name
+                  ? { ...o, name: newExec.name, role: newExec.role }
+                  : o
+              )
+            );
+          }
+        }
+      )
+      .subscribe();
+
+    const reviewsChannel = supabase
+      .channel("google_reviews-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "google_reviews" },
+        (payload) => {
+          if (payload.eventType === "DELETE") {
+            setReviews((current) =>
+              current.filter((r) => r.id !== payload.old.id)
+            );
+          } else if (payload.eventType === "INSERT") {
+            setReviews((current) => [payload.new as Review, ...current]);
+          } else if (payload.eventType === "UPDATE") {
+            setReviews((current) =>
+              current.map((r) =>
+                r.id === payload.new.id ? (payload.new as Review) : r
+              )
+            );
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+      supabase.removeChannel(execChannel);
+      supabase.removeChannel(reviewsChannel);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!loading && location.hash) {
       setTimeout(() => {
         const element = document.querySelector(location.hash);
@@ -85,82 +200,6 @@ const Perusahaan = () => {
       window.scrollTo(0, 0);
     }
   }, [loading, location]);
-
-  // Fetch organization from Supabase
-  const [organization, setOrganization] = useState<
-    Array<{
-      name: string;
-      role: string;
-      icon: React.ComponentType<{ className?: string }>;
-      color: string;
-      border: string;
-      bg: string;
-    }>
-  >([]);
-
-  useEffect(() => {
-    const fetchOrganization = async () => {
-      try {
-        const { data, error } = await supabase
-          .from("company_executives")
-          .select("*")
-          .order("sort_order", { ascending: true });
-
-        if (error) throw error;
-
-        if (data) {
-          setOrganization(
-            data.map((exec: Executive) => ({
-              name: exec.name,
-              role: exec.role,
-              icon: User,
-              color: "from-orange-600 to-amber-600",
-              border: "border-orange-400",
-              bg: "bg-white/20",
-            }))
-          );
-        }
-      } catch (error) {
-        console.error("Error fetching organization:", error);
-      }
-    };
-
-    fetchOrganization();
-
-    const channel = supabase
-              .channel("company_executives-realtime")
-              .on(
-                "postgres_changes",
-                { event: "*", schema: "public", table: "company_executives" },
-                (payload) => {
-                  const newExec = payload.new as Executive;
-                  if (payload.eventType === "DELETE") {
-                    setOrganization((current) => current.filter((o) => o.name !== newExec.name));
-                  } else if (payload.eventType === "INSERT") {
-                    setOrganization((current) => [
-                      ...current,
-                      {
-                        name: newExec.name,
-                        role: newExec.role,
-                        icon: User,
-                        color: "from-orange-600 to-amber-600",
-                        border: "border-orange-400",
-                        bg: "bg-white/20",
-                      },
-                    ]);
-                  } else if (payload.eventType === "UPDATE") {
-                    setOrganization((current) =>
-                      current.map((o) => (o.name === newExec.name ? { ...o, name: newExec.name, role: newExec.role } : o))
-                    );
-                  }
-                }
-              )
-              .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, []);
 
   if (loading) {
     return (
@@ -309,38 +348,129 @@ const Perusahaan = () => {
         </div>
       </section>
 
-      {/* 3. Google Reviews CTA */}
-            <section id="google-reviews" className="py-20 bg-gradient-to-b from-orange-50/50 to-white scroll-mt-20">
-              <div className="max-w-7xl mx-auto px-6">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
-                    <MessageSquareText className="w-4 h-4" /> Google Reviews
-                  </span>
-                  <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
-                    Apa Kata Pelanggan?
-                  </h2>
-                  <p className="text-slate-600 mt-3 text-sm sm:text-base">
-                    Lihat semua ulasan pelanggan kami di Google Maps.
-                  </p>
-                </div>
-                
-                <div className="text-center">
-                  <a
-                    href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
-                  >
-                    Lihat Semua Review di Google Maps
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M7 17L17 7M17 7H7M17 7V17"></path>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </section>
+      {/* 3. Google Maps */}
+      <section id="google-maps" className="py-20 bg-white scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+              <Building2 className="w-4 h-4" /> Lokasi Perusahaan
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+              Temukan Kami di Google Maps
+            </h2>
+            <p className="text-slate-600 mt-3 text-sm sm:text-base">
+              Klik tombol di bawah untuk melihat lokasi kami secara langsung di Google Maps
+            </p>
+          </div>
 
-      {/* 4. Struktur Organisasi */}
+          <div className="text-center">
+            {companyProfile?.google_maps_url ? (
+              <a
+                href={companyProfile.google_maps_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
+              >
+                Buka Lokasi di Google Maps
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7 17L17 7M17 7H7M17 7V17"></path>
+                </svg>
+              </a>
+            ) : (
+              <div className="p-6 bg-orange-50 rounded-xl border border-orange-200">
+                <p className="text-slate-600">
+                  URL Google Maps belum diatur. Silakan hubungi administrator untuk menambahkan URL Google Maps di panel admin.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Google Reviews */}
+      <section id="google-reviews" className="py-20 bg-gradient-to-b from-orange-50/50 to-white scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+              <MessageSquareText className="w-4 h-4" /> Google Reviews
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+              Apa Kata Pelanggan?
+            </h2>
+            <p className="text-slate-600 mt-3 text-sm sm:text-base">
+              Lihat semua ulasan pelanggan kami di Google Maps.
+            </p>
+          </div>
+
+          {reviews.length === 0 ? (
+            <div className="text-center py-12">
+              <p className="text-slate-500">
+                Belum ada ulasan Google. Silakan hubungi administrator untuk menambahkan ulasan pertama.
+              </p>
+            </div>
+          ) : (
+            <div className="grid gap-6">
+              {reviews.slice(0, 3).map((review) => (
+                <div
+                  key={review.id}
+                  className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-all"
+                >
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="flex-1">
+                      <h3 className="font-bold text-slate-900">{review.name}</h3>
+                      <p className="text-sm text-slate-600">{review.location}</p>
+                    </div>
+                    <div className="flex items-center space-x-2 text-sm">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <span
+                          key={star}
+                          className={star <= review.rating ? "text-orange-400" : "text-slate-300"}
+                        >
+                          ★
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-slate-700 whitespace-pre-line mb-4">
+                    {review.review_text}
+                  </p>
+                  {review.image_url && (
+                    <div className="mt-4">
+                      <img
+                        src={review.image_url}
+                        alt="Review image"
+                        className="max-w-xs rounded border"
+                      />
+                    </div>
+                  )}
+                  <div className="text-xs text-slate-500 mt-2">
+                    {new Date(review.created_at).toLocaleDateString("id-ID", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </div>
+                </div>
+              ))}
+              <div className="col-span-full text-center">
+                <a
+                  href="https://maps.google.com/?q=CV+Modern+Jaya+Baru+Jakarta"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
+                >
+                  Lihat Semua Review di Google Maps
+                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17L17 7M17 7H7M17 7V17"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 5. Struktur Organisasi */}
       <section id="struktur" className="py-20 bg-white scroll-mt-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
