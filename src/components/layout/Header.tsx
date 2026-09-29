@@ -56,7 +56,6 @@ export const Header = () => {
                   { label: "Visi & Misi", href: "/perusahaan#visi-misi", icon: Target },
                   { label: "Struktur Organisasi", href: "/perusahaan#struktur", icon: Network },
                   { label: "Google Reviews", href: "/perusahaan#google-reviews", icon: MessageSquareText },
-                  { label: "Lokasi Kami", href: "/perusahaan#google-maps", icon: Building2 },
                 ],
         },
     {

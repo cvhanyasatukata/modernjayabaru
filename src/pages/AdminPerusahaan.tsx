@@ -165,14 +165,13 @@ const AdminPerusahaan = () => {
   const { toast } = useToast();
 
   // Company profile state
-    const [companyName, setCompanyName] = useState("");
-    const [foundedDate, setFoundedDate] = useState("");
-    const [aktaNo, setAktaNo] = useState("");
-    const [aktaUpdate, setAktaUpdate] = useState("");
-    const [description, setDescription] = useState("");
-    const [visi, setVisi] = useState("");
-    const [misi, setMisi] = useState("");
-    const [googleMapsUrl, setGoogleMapsUrl] = useState("");
+  const [companyName, setCompanyName] = useState("");
+  const [foundedDate, setFoundedDate] = useState("");
+  const [aktaNo, setAktaNo] = useState("");
+  const [aktaUpdate, setAktaUpdate] = useState("");
+  const [description, setDescription] = useState("");
+  const [visi, setVisi] = useState("");
+  const [misi, setMisi] = useState("");
 
   // Executives state
     const [executives, setExecutives] = useState<Executive[]>([]);
@@ -223,7 +222,6 @@ const AdminPerusahaan = () => {
         setDescription(profileData.description || "");
         setVisi(profileData.visi || "");
         setMisi(profileData.misi || "");
-        setGoogleMapsUrl(profileData.google_maps_url || "");
       }
 
       // 2. Fetch executives
@@ -273,7 +271,6 @@ const AdminPerusahaan = () => {
             description: description,
             visi: visi,
             misi: misi,
-            google_maps_url: googleMapsUrl,
             updated_at: new Date().toISOString(),
           });
   
@@ -515,14 +512,6 @@ const AdminPerusahaan = () => {
             <div className="space-y-2">
               <Label className="font-semibold text-slate-700">Deskripsi Singkat Profil</Label>
               <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={4} />
-            </div>
-            <div className="space-y-2">
-              <Label className="font-semibold text-slate-700">URL Google Maps</Label>
-              <Input
-                value={googleMapsUrl}
-                onChange={(e) => setGoogleMapsUrl(e.target.value)}
-                placeholder="https://maps.app.goo.gl/..."
-              />
             </div>
           </CardContent>
         </Card>
