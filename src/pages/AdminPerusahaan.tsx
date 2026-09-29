@@ -63,115 +63,60 @@ const AdminPerusahaan = () => {
       const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-      fetchData();
-    }, []);
-  
-    // Handle hash scrolling
-    useEffect(() => {
-      if (!loading && location.hash) {
-        const element = document.querySelector(location.hash);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
+    fetchData();
+  }, []);
+
+  // Handle hash scrolling
+  useEffect(() => {
+    if (!loading && location.hash) {
+      const element = document.querySelector(location.hash);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
       }
-    }, [loading, location.hash]);
-  
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-  
-        // 1. Fetch company profile
-              const { data: profileData, error: profileError } = await supabase
-                .from("company_profile")
-                .select("*")
-                .single();
-        
-              if (profileData) {
-                setCompanyName(profileData.company_name || "");
-                setFoundedDate(profileData.founded_date || "");
-                setAktaNo(profileData.akta_no || "");
-                setAktaUpdate(profileData.akta_update || "");
-                setDescription(profileData.description || "");
-                setVisi(profileData.visi || "");
-                setMisi(profileData.misi || "");
-                setGoogleMapsUrl(profileData.google_maps_url || "");
-              }
-  
-        // 2. Fetch executives
-              const { data: execData, error: execError } = await supabase
-                .from("company_executives")
-                .select("*")
-                .order("sort_order", { ascending: true });
-        
-              if (execData) {
-                setExecutives(execData);
-              }
-            } catch (error) {
-        console.error("Error fetching data:", error);
-        toast({
-          title: "Gagal",
-          description: "Gagal memuat data perusahaan.",
-          variant: "destructive",
-        });
-      } finally {
-        setLoading(false);
-      }
-    };
-  
-    // Real-time subscription for company profile
-    useEffect(() => {
-      const profileChannel = supabase
-        .channel("company_profile-realtime-admin")
-        .on(
-          "postgres_changes",
-          { event: "*", schema: "public", table: "company_profile" },
-          (payload) => {
-            const newProfile = payload.new as CompanyProfile;
-            if (payload.eventType !== "DELETE") {
-              setCompanyName(newProfile.company_name || "");
-              setFoundedDate(newProfile.founded_date || "");
-              setAktaNo(newProfile.akta_no || "");
-              setAktaUpdate(newProfile.akta_update || "");
-              setDescription(newProfile.description || "");
-              setVisi(newProfile.visi || "");
-              setMisi(newProfile.misi || "");
-              setGoogleMapsUrl(newProfile.google_maps_url || "");
+    }
+  }, [loading, location.hash]);
+
+  const fetchData = async () => {
+    try {
+      setLoading(true);
+
+      // 1. Fetch company profile
+            const { data: profileData, error: profileError } = await supabase
+              .from("company_profile")
+              .select("*")
+              .single();
+      
+            if (profileData) {
+              setCompanyName(profileData.company_name || "");
+              setFoundedDate(profileData.founded_date || "");
+              setAktaNo(profileData.akta_no || "");
+              setAktaUpdate(profileData.akta_update || "");
+              setDescription(profileData.description || "");
+              setVisi(profileData.visi || "");
+              setMisi(profileData.misi || "");
+              setGoogleMapsUrl(profileData.google_maps_url || "");
             }
-          }
-        )
-        .subscribe();
-  
-      return () => {
-        supabase.removeChannel(profileChannel);
-      };
-    }, []);
-  
-    // Real-time subscription for executives
-    useEffect(() => {
-      const execChannel = supabase
-        .channel("company_executives-realtime-admin")
-        .on(
-          "postgres_changes",
-          { event: "*", schema: "public", table: "company_executives" },
-          (payload) => {
-            const newExec = payload.new as Executive;
-            if (payload.eventType === "DELETE") {
-              setExecutives((current) => current.filter((e) => e.id !== newExec.id));
-            } else if (payload.eventType === "INSERT") {
-              setExecutives((current) => [...current, newExec]);
-            } else if (payload.eventType === "UPDATE") {
-              setExecutives((current) =>
-                current.map((e) => (e.id === newExec.id ? newExec : e))
-              );
+
+      // 2. Fetch executives
+            const { data: execData, error: execError } = await supabase
+              .from("company_executives")
+              .select("*")
+              .order("sort_order", { ascending: true });
+      
+            if (execData) {
+              setExecutives(execData);
             }
-          }
-        )
-        .subscribe();
-  
-      return () => {
-        supabase.removeChannel(execChannel);
-      };
-    }, []);
+          } catch (error) {
+      console.error("Error fetching data:", error);
+      toast({
+        title: "Gagal",
+        description: "Gagal memuat data perusahaan.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleSave = async () => {
       if (saving) return; // Cegah double submit
