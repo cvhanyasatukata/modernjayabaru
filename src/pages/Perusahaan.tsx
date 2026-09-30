@@ -302,46 +302,7 @@ const Perusahaan = () => {
         </div>
       </section>
 
-      {/* 3. Google Maps & Reviews */}
-      <section id="google-maps" className="py-20 bg-gradient-to-b from-orange-50/50 to-white scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Building2 className="w-4 h-4" /> Lokasi & Ulasan Perusahaan
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
-              Lihat Lokasi & Ulasan Kami di Google Maps
-            </h2>
-            <p className="text-slate-600 mt-3 text-sm sm:text-base">
-              Klik tombol di bawah untuk melihat lokasi dan semua ulasan pelanggan kami di Google Maps
-            </p>
-          </div>
-
-          <div className="text-center">
-            {companyProfile?.google_maps_url ? (
-              <a
-                href={companyProfile.google_maps_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
-              >
-                Lihat Lokasi & Ulasan di Google Maps
-                <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M7 17L17 7M17 7H7M17 7V17"></path>
-                </svg>
-              </a>
-            ) : (
-              <div className="p-6 bg-orange-50 rounded-xl border border-orange-200">
-                <p className="text-slate-600">
-                  URL Google Maps belum diatur. Silakan hubungi administrator untuk menambahkan URL Google Maps di panel admin.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Struktur Organisasi */}
+      {/* 4. Struktur Organisasi */}
       <section id="struktur" className="py-20 bg-white scroll-mt-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
