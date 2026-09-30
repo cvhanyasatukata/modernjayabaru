@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { MapPin, Phone, Mail, Clock, ArrowLeft, Save } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, ArrowLeft, Save, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -128,15 +128,15 @@ const AdminKontak = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="text-slate-500">Memuat data...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-white border-b border-border p-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50">
+      <div className="bg-white border-b border-slate-200 p-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="icon" onClick={() => navigate("/admin/dashboard")}>
@@ -153,7 +153,7 @@ const AdminKontak = () => {
       </div>
 
       <div className="max-w-4xl mx-auto p-6 sm:p-8 lg:p-8 space-y-6">
-        <Card className="bg-white rounded-2xl shadow-sm border border-border">
+        <Card className="bg-white rounded-2xl shadow-sm border border-slate-200">
           <CardHeader>
             <CardTitle className="font-black text-slate-900">Daftar Kontak</CardTitle>
             <CardDescription>Kelola informasi kontak CV Modern Jaya Baru</CardDescription>
@@ -165,7 +165,7 @@ const AdminKontak = () => {
                   <div className="flex items-center justify-between mb-3">
                     <div>
                       <h4 className="font-bold text-slate-900">{item.alamat}</h4>
-                      <p className="text-xs text-orange-500">{item.telefon} | {item.email}</p>
+                      <p className="text-xs text-orange-500 mt-1">{item.telefon} | {item.email}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold text-orange-600 bg-orange-100 px-2 py-1 rounded">
@@ -175,11 +175,11 @@ const AdminKontak = () => {
                         onClick={() => handleDelete(item.id)}
                         className="text-orange-500 hover:text-orange-600 text-sm"
                       >
-                        Hapus
+                        <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
-                  <p className="text-sm text-slate-500 line-clamp-2">
+                  <p className="text-sm text-slate-500">
                     Jam Kerja: {item.jam_kerja}
                   </p>
                 </div>
@@ -188,7 +188,7 @@ const AdminKontak = () => {
           </CardContent>
         </Card>
 
-        <Card className="bg-white rounded-2xl shadow-sm border border-border">
+        <Card className="bg-white rounded-2xl shadow-sm border border-slate-200">
           <CardHeader>
             <CardTitle className="font-black text-slate-900">Tambah Data Kontak</CardTitle>
             <CardDescription>Data akan langsung tersinkronisasi ke panel publik setelah disimpan</CardDescription>

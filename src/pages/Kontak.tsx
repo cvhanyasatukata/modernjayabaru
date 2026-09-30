@@ -1,7 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Building2 } from "lucide-react";
 
 interface KontakItem {
   id: string;
@@ -66,13 +66,17 @@ const Kontak = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-b from-primary/5 to-transparent">
+      <section className="relative py-16 md:py-24 bg-gradient-to-b from-orange-50/50 to-transparent">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-primary mb-6">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 text-orange-700 text-sm font-semibold mb-6">
+              <Building2 className="w-4 h-4" />
+              CV Modern Jaya Baru
+            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 mb-4">
               Hubungi Kami
             </h1>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
               Informasi kontak dan alamat CV Modern Jaya Baru. Silakan hubungi kami untuk informasi lebih lanjut.
             </p>
           </div>
@@ -80,71 +84,76 @@ const Kontak = () => {
       </section>
 
       {/* Kontak Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="py-12 md:py-16">
+        <div className="max-w-4xl mx-auto px-6">
           {loading ? (
-            <div className="text-center py-12">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-              <p className="text-gray-600">Memuat informasi kontak...</p>
+            <div className="text-center py-16">
+              <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-orange-500 mx-auto mb-4"></div>
+              <p className="text-slate-500">Memuat informasi kontak...</p>
             </div>
           ) : error ? (
-            <div className="text-center py-12 text-red-500">
+            <div className="text-center py-16 text-red-500">
               <p>Gagal memuat informasi kontak: {error}</p>
             </div>
           ) : kontak.length === 0 ? (
-            <div className="text-center py-12">
-              <MapPin className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-              <p className="text-gray-600 text-lg">Belum ada informasi kontak yang tersedia. Silakan cek kembali nanti.</p>
+            <div className="text-center py-16">
+              <MapPin className="w-14 h-14 text-slate-300 mx-auto mb-4" />
+              <p className="text-slate-500 text-lg">Belum ada informasi kontak yang tersedia.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {kontak.map((item) => (
+            <div className="space-y-6">
+              {kontak.map((item, index) => (
                 <div
                   key={item.id}
-                  className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm hover:shadow-xl hover:border-primary/30 transition-all duration-300"
+                  className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm hover:shadow-lg transition-all duration-300"
                 >
-                  <div className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Alamat */}
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 flex-shrink-0">
-                        <MapPin className="w-6 h-6 stroke-[2]" />
+                        <MapPin className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-gray-900 tracking-wider uppercase mb-1">Alamat</h3>
-                        <p className="text-gray-600">{item.alamat}</p>
+                        <h3 className="text-xs font-bold text-slate-400 tracking-wider uppercase mb-1">Alamat</h3>
+                        <p className="text-slate-700 leading-relaxed">{item.alamat}</p>
+                        {item.kode_pos && (
+                          <span className="inline-block mt-2 px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                            Kode Pos: {item.kode_pos}
+                          </span>
+                        )}
                       </div>
                     </div>
 
                     {/* Telepon */}
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 flex-shrink-0">
-                        <Phone className="w-6 h-6 stroke-[2]" />
+                        <Phone className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-gray-900 tracking-wider uppercase mb-1">Telepon</h3>
-                        <p className="text-gray-600">{item.telefon}</p>
+                        <h3 className="text-xs font-bold text-slate-400 tracking-wider uppercase mb-1">Telepon</h3>
+                        <p className="text-slate-700">{item.telefon}</p>
                       </div>
                     </div>
 
                     {/* Email */}
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 flex-shrink-0">
-                        <Mail className="w-6 h-6 stroke-[2]" />
+                        <Mail className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-gray-900 tracking-wider uppercase mb-1">Email</h3>
-                        <p className="text-gray-600">{item.email}</p>
+                        <h3 className="text-xs font-bold text-slate-400 tracking-wider uppercase mb-1">Email</h3>
+                        <p className="text-slate-700">{item.email}</p>
                       </div>
                     </div>
 
                     {/* Jam Kerja */}
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 flex-shrink-0">
-                        <Clock className="w-6 h-6 stroke-[2]" />
+                        <Clock className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-gray-900 tracking-wider uppercase mb-1">Jam Kerja</h3>
-                        <p className="text-gray-600">{item.jam_kerja}</p>
+                        <h3 className="text-xs font-bold text-slate-400 tracking-wider uppercase mb-1">Jam Kerja</h3>
+                        <p className="text-slate-700">{item.jam_kerja}</p>
                       </div>
                     </div>
                   </div>
