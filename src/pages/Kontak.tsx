@@ -126,7 +126,7 @@ const Kontak = () => {
                       </div>
                       <div>
                         <h3 className="text-xs font-bold text-slate-400 tracking-wider uppercase mb-1">Kode Pos</h3>
-                        <p className="text-slate-700">{item kode_pos || "-"}</p>
+                        <p className="text-slate-700">{item.kode_pos || "-"}</p>
                       </div>
                     </div>
 
