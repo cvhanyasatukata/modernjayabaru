@@ -99,7 +99,12 @@ const AdminPerusahaan = () => {
                 current.filter((exec) => exec.id !== payload.old.id)
               );
             } else if (payload.eventType === "INSERT") {
-              setExecutives((current) => [...current, payload.new as Executive]);
+              setExecutives((current) => {
+                // Cegah duplikat: jangan tambah jika id sudah ada
+                const exists = current.some((exec) => exec.id === payload.new.id);
+                if (exists) return current;
+                return [...current, payload.new as Executive];
+              });
             } else if (payload.eventType === "UPDATE") {
               setExecutives((current) =>
                 current.map((exec) => (exec.id === payload.new.id ? (payload.new as Executive) : exec))
@@ -190,8 +195,7 @@ const AdminPerusahaan = () => {
         if (profileError) throw profileError;
   
         // 2. Save executives - Hapus dulu, lalu insert
-                // First, delete all existing executives
-                const { error: deleteError } = await supabase.from("company_executives").delete().eq("id", "00000000-0000-0000-0000-000000000000");
+                const { error: deleteError } = await supabase.from("company_executives").delete();
                 if (deleteError) throw deleteError;
   
         const validExecs = executives.filter((exec) => exec.name.trim() !== "" && exec.role.trim() !== "");
