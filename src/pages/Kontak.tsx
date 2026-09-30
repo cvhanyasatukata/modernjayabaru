@@ -1,7 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
-import { MapPin, Phone, Mail, Clock, Building2 } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Building2, Hash } from "lucide-react";
 
 interface KontakItem {
   id: string;
@@ -114,13 +114,19 @@ const Kontak = () => {
                         <MapPin className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="text-xs font-bold text-slate-400 tracking-wider uppercase mb-1">Alamat</h3>
+                        <h3 className="text-xs font-bold text-slate-400 tracking-wider uppercase mb-1">alamat</h3>
                         <p className="text-slate-700 leading-relaxed">{item.alamat}</p>
-                        {item.kode_pos && (
-                          <span className="inline-block mt-2 px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
-                            Kode Pos: {item.kode_pos}
-                          </span>
-                        )}
+                      </div>
+                    </div>
+
+                    {/* Kode Pos */}
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 flex-shrink-0">
+                        <Hash className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3 className="text-xs font-bold text-slate-400 tracking-wider uppercase mb-1">Kode Pos</h3>
+                        <p className="text-slate-700">{item kode_pos || "-"}</p>
                       </div>
                     </div>
 
@@ -147,7 +153,7 @@ const Kontak = () => {
                     </div>
 
                     {/* Jam Kerja */}
-                    <div className="flex items-start gap-4">
+                    <div className="flex items-start gap-4 md:col-span-2">
                       <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 flex-shrink-0">
                         <Clock className="w-5 h-5" />
                       </div>

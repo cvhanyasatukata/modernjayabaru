@@ -161,29 +161,30 @@ const AdminKontak = () => {
           <CardContent>
             <div className="space-y-4">
               {kontak.map((item) => (
-                <div key={item.id} className="p-4 rounded-lg bg-orange-50 border border-orange-100">
-                  <div className="flex items-center justify-between mb-3">
-                    <div>
-                      <h4 className="font-bold text-slate-900">{item.alamat}</h4>
-                      <p className="text-xs text-orange-500 mt-1">{item.telefon} | {item.email}</p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-orange-600 bg-orange-100 px-2 py-1 rounded">
-                        {item.kode_pos}
-                      </span>
-                      <button
-                        onClick={() => handleDelete(item.id)}
-                        className="text-orange-500 hover:text-orange-600 text-sm"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                  <p className="text-sm text-slate-500">
-                    Jam Kerja: {item.jam_kerja}
-                  </p>
-                </div>
-              ))}
+                              <div key={item.id} className="p-4 rounded-lg bg-orange-50 border border-orange-100">
+                                <div className="flex items-center justify-between mb-3">
+                                  <div>
+                                    <h4 className="font-bold text-slate-900">{item.alamat}</h4>
+                                    <p className="text-xs text-orange-500 mt-1">{item.telefon} | {item.email}</p>
+                                    <p className="text-xs text-slate-500 mt-1">Kode Pos: {item.kode_pos}</p>
+                                  </div>
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-xs font-bold text-orange-600 bg-orange-100 px-2 py-1 rounded">
+                                      {item.kode_pos}
+                                    </span>
+                                    <button
+                                      onClick={() => handleDelete(item.id)}
+                                      className="text-orange-500 hover:text-orange-600 text-sm"
+                                    >
+                                      <Trash2 className="w-4 h-4" />
+                                    </button>
+                                  </div>
+                                </div>
+                                <p className="text-sm text-slate-500">
+                                  Jam Kerja: {item.jam_kerja}
+                                </p>
+                              </div>
+                            ))}
             </div>
           </CardContent>
         </Card>
