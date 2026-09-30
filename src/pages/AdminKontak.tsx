@@ -45,16 +45,21 @@ const AdminKontak = () => {
   }, []);
 
   const fetchKontak = async () => {
-    try {
-      const { data, error } = await supabase.from("kontak").select("*").order("updated_at", { ascending: false });
-      if (error) throw error;
-      if (data) setKontak(data);
-    } catch (error) {
-      console.error("Error fetching kontak:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+      try {
+        const { data, error } = await supabase.from("kontak").select("*").order("updated_at", { ascending: false });
+        if (error) throw error;
+        if (data) setKontak(data);
+      } catch (error) {
+        console.error("Error fetching kontak:", error);
+        toast({
+          title: "Error",
+          description: "Gagal memuat data kontak: " + (error instanceof Error ? error.message : "Unknown error"),
+          variant: "destructive",
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
 
   const handleSave = async () => {
     try {
@@ -127,14 +132,14 @@ const AdminKontak = () => {
   };
 
   if (loading) {
+      return (
+        <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+          <div className="text-slate-500">Memuat data...</div>
+        </div>
+      );
+    }
+  
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="text-slate-500">Memuat data...</div>
-      </div>
-    );
-  }
-
-  return (
     <div className="min-h-screen bg-slate-50">
       <div className="bg-white border-b border-slate-200 p-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -159,8 +164,13 @@ const AdminKontak = () => {
             <CardDescription>Kelola informasi kontak CV Modern Jaya Baru</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
-              {kontak.map((item) => (
+                      <div className="space-y-4">
+                        {kontak.length === 0 ? (
+                          <div className="text-center py-8 text-slate-500">
+                            Belum ada data kontak. Silakan tambah data kontak pertama.
+                          </div>
+                        ) : (
+                        kontak.map((item) => (
                               <div key={item.id} className="p-4 rounded-lg bg-orange-50 border border-orange-100">
                                 <div className="flex items-center justify-between mb-3">
                                   <div>
@@ -184,10 +194,10 @@ const AdminKontak = () => {
                                   Jam Kerja: {item.jam_kerja}
                                 </p>
                               </div>
-                            ))}
-            </div>
-          </CardContent>
-        </Card>
+                            )}
+                                                    </div>
+                                                  </CardContent>
+                                                </Card>
 
         <Card className="bg-white rounded-2xl shadow-sm border border-slate-200">
           <CardHeader>
