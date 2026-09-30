@@ -2,15 +2,13 @@ import { Layout } from "@/components/layout/Layout";
 import { JobCard } from "@/components/shared/JobCard";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
-import { Briefcase, Loader2, MapPin, Clock, Users } from "lucide-react";
+import { Briefcase, Loader2 } from "lucide-react";
 
 interface Job {
   id: string;
   title: string;
   department: string;
   type: string;
-  location: string;
-  description: string;
   created_at: string;
 }
 
@@ -113,86 +111,94 @@ const Karir = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-b from-orange-50/70 via-white to-white">
+      <section className="relative py-20 bg-gradient-to-b from-primary/5 to-transparent">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Briefcase className="w-4 h-4" /> Karir
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 mb-6">
+          <div className="text-center mb-16">
+            <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-primary mb-6">
               Karir di CV Modern Jaya Baru
             </h1>
-            <p className="text-lg text-slate-600 leading-relaxed">
-              Bergabunglah dengan tim profesional kami yang berpengalaman
-              dalam bidang konstruksi dan proyek bangunan. Wujudkan potensi
-              terbaik Anda bersama kami.
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Bergabunglah dengan tim kami yang profesional dan berpengalaman
+              dalam bidang konstruksi dan proyek bangunan.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-12 bg-slate-900 text-white">
+      {/* Benefits Section */}
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-2xl bg-orange-500/20 border border-orange-400/30 flex items-center justify-center mx-auto mb-4">
-                <Users className="w-8 h-8 text-orange-400" />
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold tracking-tight text-primary mb-4">
+              Manfaat Bergabung
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Kami menawarkan lingkungan kerja yang profesional dengan
+              peluang pengembangan karier yang baik.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="p-6 rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
+              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4">
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8-3.59 8-8 8z" />
+                </svg>
               </div>
-              <h3 className="text-3xl font-black text-white">100+</h3>
-              <p className="text-slate-400 text-sm mt-2">Karyawan Aktif</p>
+              <h3 className="text-lg font-semibold mb-2 text-gray-900">Gaji Kompetitif</h3>
+              <p className="text-gray-600 text-sm">
+                Penghasilan yang sesuai dengan kemampuan dan pengalaman Anda.
+              </p>
             </div>
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center mx-auto mb-4">
-                <Briefcase className="w-8 h-8 text-amber-400" />
+            <div className="p-6 rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
+              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4">
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2L15 5h-1.37l-3.05 3.33L9 18h5.86l-1.22-2.06L3.74 7H1c-1.1 0-2 .9-2 2v10c0 1.1.89 2 2 2h2v2h10v-2h2v-2h-5.86l-1.06 1.83L15 23H9l-3.34-3.66H5c-1.1 0-2-.9-2 2V10h-2V7c0-1.1.89-2 2-2h1.37l3.05-3.33L12 2z" />
+                </svg>
               </div>
-              <h3 className="text-3xl font-black text-white">{jobs.length}</h3>
-              <p className="text-slate-400 text-sm mt-2">Lowongan Tersedia</p>
+              <h3 className="text-lg font-semibold mb-2 text-gray-900">Pelatihan & Sertifikasi</h3>
+              <p className="text-gray-600 text-sm">
+                Pelatihan berkala dan sertifikasi untuk pengembangan kemampuan teknis.
+              </p>
             </div>
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-2xl bg-orange-500/20 border border-orange-400/30 flex items-center justify-center mx-auto mb-4">
-                <Clock className="w-8 h-8 text-orange-400" />
+            <div className="p-6 rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
+              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4">
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8-3.59 8-8 8z" />
+                </svg>
               </div>
-              <h3 className="text-3xl font-black text-white">12+</h3>
-              <p className="text-slate-400 text-sm mt-2">Tahun Pengalaman</p>
+              <h3 className="text-lg font-semibold mb-2 text-gray-900">Asuransi Kesehatan</h3>
+              <p className="text-gray-600 text-sm">
+                Asuransi kesehatan untuk karyawan dan keluarga.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Jobs Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
-              Lowongan
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 mb-4">
-              Posisi yang Tersedia
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold tracking-tight text-primary mb-4">
+              Lowongan Pekerjaan
             </h2>
-            <p className="text-slate-600 leading-relaxed">
+            <p className="text-gray-600 max-w-2xl mx-auto">
               Temukan posisi yang sesuai dengan keahlian dan minat Anda di CV Modern Jaya Baru.
             </p>
           </div>
 
           {loading ? (
-            <div className="text-center py-16">
-              <Loader2 className="w-8 h-8 animate-spin text-orange-500 mx-auto mb-4" />
-              <p className="text-slate-600">Memuat data lowongan...</p>
+            <div className="text-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto mb-4" />
+              <p className="text-gray-600">Memuat data lowongan...</p>
             </div>
           ) : error ? (
-            <div className="text-center py-16 text-red-500">
+            <div className="text-center py-12 text-red-500">
               <p>Gagal memuat data lowongan: {error}</p>
             </div>
           ) : jobs.length === 0 ? (
-            <div className="text-center py-16 bg-orange-50 rounded-2xl border border-orange-200">
-              <Briefcase className="w-12 h-12 text-orange-400 mx-auto mb-4" />
-              <p className="text-slate-600 font-medium">
-                Saat ini tidak ada lowongan pekerjaan yang tersedia.
-              </p>
-              <p className="text-slate-500 text-sm mt-2">
-                Silakan cek kembali nanti atau hubungi kami untuk informasi lebih lanjut.
-              </p>
+            <div className="text-center py-12">
+              <p className="text-gray-600">Saat ini tidak ada lowongan pekerjaan yang tersedia.</p>
             </div>
           ) : (
             <div className="space-y-12">
@@ -202,26 +208,25 @@ const Karir = () => {
 
                 return (
                   <div key={dept}>
-                    <div className="flex items-center gap-4 mb-8 pb-4 border-b border-slate-100">
-                      <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl">
+                    <div className="flex items-center gap-4 mb-8">
+                      <div className={`w-12 h-12 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center text-xl`}>
                         {icon}
                       </div>
-                      <div>
-                        <h3 className="text-xl font-bold text-slate-900">{label}</h3>
-                        <p className="text-sm text-slate-500">{deptJobs.length} lowongan tersedia</p>
-                      </div>
+                      <h3 className="text-2xl font-bold text-primary">{label}</h3>
+                      <span className="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                        {deptJobs.length} lowongan
+                      </span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {deptJobs.map((job) => (
-                        <JobCard
-                          key={job.id}
-                          title={job.title}
-                          department={job.department}
-                          type={job.type}
-                          location={job.location}
-                          description={job.description}
-                        />
-                      ))}
+                                          {deptJobs.map((job) => (
+                                            <JobCard
+                                              key={job.id}
+                                              title={job.title}
+                                              department={job.department}
+                                              type={job.type}
+                                              description="Klik untuk detail lowongan"
+                                            />
+                                          ))}
                     </div>
                   </div>
                 );
