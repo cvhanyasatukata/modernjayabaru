@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 interface HeroProps {
@@ -39,13 +38,21 @@ export const Hero = ({
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
-              <Link
-                to={buttonLink}
+              <button
+                onClick={() => {
+                  if (buttonLink) {
+                    if (buttonLink.startsWith("http")) {
+                      window.open(buttonLink, "_blank", "noopener noreferrer");
+                    } else {
+                      window.location.href = buttonLink;
+                    }
+                  }
+                }}
                 className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold px-7 py-3.5 text-sm uppercase tracking-wider shadow-lg shadow-orange-500/25 transition-all transform hover:-translate-y-0.5"
               >
                 <span>{buttonText}</span>
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </button>
             </div>
           </div>
         </div>
