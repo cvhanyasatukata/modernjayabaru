@@ -64,6 +64,55 @@ const AdminPerusahaan = () => {
 
   useEffect(() => {
       fetchData();
+  
+      // Real-time subscription for company_profile
+      const profileChannel = supabase
+        .channel("company_profile-realtime-admin")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "company_profile" },
+          (payload) => {
+            const newProfile = payload.new as CompanyProfile;
+            if (payload.eventType !== "DELETE") {
+              setCompanyName(newProfile.company_name || "");
+              setFoundedDate(newProfile.founded_date || "");
+              setAktaNo(newProfile.akta_no || "");
+              setAktaUpdate(newProfile.akta_update || "");
+              setDescription(newProfile.description || "");
+              setVisi(newProfile.visi || "");
+              setMisi(newProfile.misi || "");
+              setGoogleMapsUrl(newProfile.google_maps_url || "");
+            }
+          }
+        )
+        .subscribe();
+  
+      // Real-time subscription for company_executives
+      const executivesChannel = supabase
+        .channel("company_executives-realtime-admin")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "company_executives" },
+          (payload) => {
+            if (payload.eventType === "DELETE") {
+              setExecutives((current) =>
+                current.filter((exec) => exec.id !== payload.old.id)
+              );
+            } else if (payload.eventType === "INSERT") {
+              setExecutives((current) => [...current, payload.new as Executive]);
+            } else if (payload.eventType === "UPDATE") {
+              setExecutives((current) =>
+                current.map((exec) => (exec.id === payload.new.id ? (payload.new as Executive) : exec))
+              );
+            }
+          }
+        )
+        .subscribe();
+  
+      return () => {
+        supabase.removeChannel(profileChannel);
+        supabase.removeChannel(executivesChannel);
+      };
     }, []);
   
     // Handle hash scrolling
@@ -159,12 +208,10 @@ const AdminPerusahaan = () => {
         }
   
         toast({
-                  title: "Berhasil!",
-                  description: "Data perusahaan (Profil, Visi & Misi, dan Struktur) sudah disimpan dan tersinkronisasi!",
-                });
-                // Refetch data after successful save to ensure sync
-                await fetchData();
-              } catch (error) {
+          title: "Berhasil!",
+          description: "Data perusahaan (Profil, Visi & Misi, dan Struktur) sudah disimpan dan tersinkronisasi!",
+        });
+      } catch (error) {
         console.error("Error saving data:", error);
       toast({
         title: "Gagal",
