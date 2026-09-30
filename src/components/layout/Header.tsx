@@ -86,6 +86,12 @@ export const Header = () => {
       icon: FileText,
       isActive: location.pathname.startsWith("/pajak"),
     },
+    {
+      label: "KONTAK",
+      href: "/kontak",
+      icon: Phone,
+      isActive: location.pathname.startsWith("/kontak"),
+    },
   ];
 
   return (

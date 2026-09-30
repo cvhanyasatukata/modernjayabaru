@@ -10,6 +10,7 @@ import Pelayanan from "./pages/Pelayanan";
 import Karir from "./pages/Karir";
 import News from "./pages/News";
 import Pajak from "./pages/Pajak";
+import Kontak from "./pages/Kontak";
 import NotFound from "./pages/NotFound";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
@@ -19,6 +20,7 @@ import AdminPelayanan from "./pages/AdminPelayanan";
 import AdminKarir from "./pages/AdminKarir";
 import AdminNews from "./pages/AdminNews";
 import AdminPajak from "./pages/AdminPajak";
+import AdminKontak from "./pages/AdminKontak";
 import AdminPublicLogin from "./pages/AdminPublicLogin";
 
 const queryClient = new QueryClient();
@@ -37,7 +39,8 @@ const App = () => (
           <Route path="/karir" element={<Karir />} />
           <Route path="/news" element={<News />} />
           <Route path="/pajak" element={<Pajak />} />
-          <Route path="/admin/login" element={<AdminLogin />} />
+                    <Route path="/kontak" element={<Kontak />} />
+                    <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/perusahaan" element={<AdminPerusahaan />} />
@@ -46,7 +49,8 @@ const App = () => (
           <Route path="/admin/karir" element={<AdminKarir />} />
           <Route path="/admin/news" element={<AdminNews />} />
           <Route path="/admin/pajak" element={<AdminPajak />} />
-          <Route path="/admin/public-login" element={<AdminPublicLogin />} />
+                    <Route path="/admin/kontak" element={<AdminKontak />} />
+                    <Route path="/admin/public-login" element={<AdminPublicLogin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
