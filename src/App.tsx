@@ -38,6 +38,7 @@ const App = () => (
           <Route path="/news" element={<News />} />
           <Route path="/pajak" element={<Pajak />} />
           <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/perusahaan" element={<AdminPerusahaan />} />
           <Route path="/admin/proyek" element={<AdminProyek />} />
@@ -46,11 +47,9 @@ const App = () => (
           <Route path="/admin/news" element={<AdminNews />} />
           <Route path="/admin/pajak" element={<AdminPajak />} />
           <Route path="/admin/public-login" element={<AdminPublicLogin />} />
-                    <Route path="*" element={<NotFound />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
 );
-
-export default App;

@@ -161,12 +161,9 @@ export const Footer = () => {
                                               </svg>
                                             </a>
                       <span className="hover:text-orange-400 cursor-pointer transition-colors">Kebijakan Privasi</span>
-                      <span className="hover:text-orange-400 cursor-pointer transition-colors">Syarat & Ketentuan</span>
-                      <span className="hover:text-orange-400 cursor-pointer transition-colors">Sertifikasi & K3</span>
-                      <Link to="/admin/login" className="hover:text-orange-400 transition-colors flex items-center gap-2">
-                        <Lock className="w-4 h-4 text-orange-400" /> Login Admin
-                      </Link>
-                    </div>
+                                            <span className="hover:text-orange-400 cursor-pointer transition-colors">Syarat & Ketentuan</span>
+                                            <span className="hover:text-orange-400 cursor-pointer transition-colors">Sertifikasi & K3</span>
+                                          </div>
                   </div>
                 </div>
       </div>
