@@ -16,6 +16,7 @@ import {
   Network,
   FileText,
   Award,
+  MapPin,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -72,6 +73,12 @@ export const AdminNavigation = () => {
           href: "/admin/pajak",
           icon: FileText,
           isActive: location.pathname.startsWith("/admin/pajak"),
+        },
+        {
+          label: "KONTAK",
+          href: "/admin/kontak",
+          icon: MapPin,
+          isActive: location.pathname.startsWith("/admin/kontak"),
         },
       ];
 
