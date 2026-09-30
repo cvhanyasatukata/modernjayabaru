@@ -173,60 +173,101 @@ const AdminPerusahaan = () => {
   };
 
   const handleSave = async () => {
-      if (saving) return; // Cegah double submit
-      try {
-        setSaving(true);
+        if (saving) return; // Cegah double submit
+        try {
+          setSaving(true);
   
-        // 1. Save company profile
-                const { error: profileError } = await supabase
-                  .from("company_profile")
-                  .upsert({
-                    company_name: companyName,
-                    founded_date: foundedDate,
-                    akta_no: aktaNo,
-                    akta_update: aktaUpdate,
-                    description: description,
-                    visi: visi,
-                    misi: misi,
-                    google_maps_url: googleMapsUrl,
-                    updated_at: new Date().toISOString(),
-                  });
+          // 1. Save company profile - fetch existing ID dulu, lalu update atau insert
+                  const { data: existingProfile } = await supabase
+                    .from("company_profile")
+                    .select("id")
+                    .limit(1);
+          
+                  let profileError;
+                  if (existingProfile && existingProfile.length > 0) {
+                    // Update existing profile
+                    const result = await supabase
+                      .from("company_profile")
+                      .update({
+                        company_name: companyName,
+                        founded_date: foundedDate,
+                        akta_no: aktaNo,
+                        akta_update: aktaUpdate,
+                        description: description,
+                        visi: visi,
+                        misi: misi,
+                        google_maps_url: googleMapsUrl,
+                        updated_at: new Date().toISOString(),
+                      })
+                      .eq("id", existingProfile[0].id);
+                    profileError = result.error;
+                  } else {
+                    // Insert new profile
+                    const result = await supabase
+                      .from("company_profile")
+                      .insert({
+                        company_name: companyName,
+                        founded_date: foundedDate,
+                        akta_no: aktaNo,
+                        akta_update: aktaUpdate,
+                        description: description,
+                        visi: visi,
+                        misi: misi,
+                        google_maps_url: googleMapsUrl,
+                      });
+                    profileError = result.error;
+                  }
+          
+                  if (profileError) throw profileError;
   
-        if (profileError) throw profileError;
+          // 2. Save executives - Hapus dulu, lalu insert
+          // Ambil ID existing dulu, lalu delete berdasarkan ID tersebut
+          const { data: existingExecs, error: fetchError } = await supabase
+            .from("company_executives")
+            .select("id");
   
-        // 2. Save executives - Hapus dulu, lalu insert
-                const { error: deleteError } = await supabase.from("company_executives").delete();
-                if (deleteError) throw deleteError;
+          if (fetchError) throw fetchError;
   
-        const validExecs = executives.filter((exec) => exec.name.trim() !== "" && exec.role.trim() !== "");
+          if (existingExecs && existingExecs.length > 0) {
+            const ids = existingExecs.map((e) => e.id);
+            const { error: deleteError } = await supabase
+              .from("company_executives")
+              .delete()
+              .in("id", ids);
+            if (deleteError) throw deleteError;
+          }
   
-        if (validExecs.length > 0) {
-          const { error: execError } = await supabase.from("company_executives").insert(
-            validExecs.map((exec, idx) => ({
-              role: exec.role,
-              name: exec.name,
-              sort_order: idx + 1,
-            }))
+          const validExecs = executives.filter(
+            (exec) => exec.name.trim() !== "" && exec.role.trim() !== ""
           );
   
-          if (execError) throw execError;
-        }
+          if (validExecs.length > 0) {
+            const { error: execError } = await supabase.from("company_executives").insert(
+              validExecs.map((exec, idx) => ({
+                role: exec.role,
+                name: exec.name,
+                sort_order: idx + 1,
+              }))
+            );
   
-        toast({
-          title: "Berhasil!",
-          description: "Data perusahaan (Profil, Visi & Misi, dan Struktur) sudah disimpan dan tersinkronisasi!",
-        });
-      } catch (error) {
-        console.error("Error saving data:", error);
-      toast({
-        title: "Gagal",
-        description: "Gagal menyimpan data perusahaan.",
-        variant: "destructive",
-      });
-    } finally {
-      setSaving(false);
-    }
-  };
+            if (execError) throw execError;
+          }
+  
+          toast({
+            title: "Berhasil!",
+            description: "Data perusahaan (Profil, Visi & Misi, dan Struktur) sudah disimpan dan tersinkronisasi!",
+          });
+        } catch (error: any) {
+          console.error("Error saving data:", error);
+          toast({
+            title: "Gagal",
+            description: error?.message || error?.details || "Gagal menyimpan data perusahaan.",
+            variant: "destructive",
+          });
+        } finally {
+          setSaving(false);
+        }
+    };
   
     // Executive handlers
         const updateExecutiveById = (id: string, field: keyof Executive, value: string) => {
