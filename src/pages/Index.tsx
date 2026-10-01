@@ -31,13 +31,6 @@ interface Philosophy {
   philosophy_value: string;
 }
 
-const STATS = [
-  { number: "250+", label: "Proyek Selesai", sub: "Hunian, Ruko & Gedung" },
-  { number: "100%", label: "Kualitas Bergaransi", sub: "Material & Finishing Prima" },
-  { number: "12+", label: "Tahun Berpengalaman", sub: "Sejak 2012 Melayani Klien" },
-  { number: "99%", label: "Kepuasan Klien", sub: "Rekomendasi & Repeat Order" },
-];
-
 const DEFAULT_ADVANTAGES = [
   { icon: "Award", title: "Material & Cat Kualitas Premium", desc: "Menggunakan material bersertifikasi SNI dan produk cat resmi terpercaya anti pudar serta tahan cuaca ekstrem." },
   { icon: "HardHat", title: "Tenaga Ahli & Tukang Terlatih", desc: "Didukung mandor berpengalaman, arsitek lapangan, dan tim tukang cat profesional dengan standar pengerjaan tinggi." },
@@ -414,20 +407,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {STATS.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-3xl sm:text-4xl font-black text-orange-600 mb-2">{stat.number}</div>
-                <div className="font-bold text-slate-900 text-sm">{stat.label}</div>
-                <div className="text-xs text-slate-500 mt-1">{stat.sub}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </Layout>
   );
 };
