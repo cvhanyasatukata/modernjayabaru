@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { MapPin, Phone, Mail, Clock, ArrowLeft, Save, Trash2 } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, ArrowLeft, Save, Trash2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -29,6 +29,8 @@ interface NewKontakForm {
 const AdminKontak = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [sessionChecked, setSessionChecked] = useState(false);
+  const [isSessionLoading, setIsSessionLoading] = useState(true);
 
   const [kontak, setKontak] = useState<KontakItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -40,9 +42,38 @@ const AdminKontak = () => {
     jam_kerja: "",
   });
 
+  // Check auth session on mount
   useEffect(() => {
-    fetchKontak();
-  }, []);
+    const checkSession = async () => {
+      try {
+        const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+        
+        if (sessionError) {
+          console.error("Session check error:", sessionError);
+        }
+        
+        if (!session) {
+          navigate("/admin/login", { replace: true });
+          return;
+        }
+        
+        setSessionChecked(true);
+      } catch (err) {
+        console.error("Error checking session:", err);
+        navigate("/admin/login", { replace: true });
+      } finally {
+        setIsSessionLoading(false);
+      }
+    };
+    
+    checkSession();
+  }, [navigate]);
+
+  useEffect(() => {
+    if (sessionChecked) {
+      fetchKontak();
+    }
+  }, [sessionChecked]);
 
   const fetchKontak = async () => {
       try {
@@ -131,15 +162,30 @@ const AdminKontak = () => {
     }
   };
 
-  if (loading) {
-      return (
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-          <div className="text-slate-500">Memuat data...</div>
-        </div>
-      );
-    }
-  
+  if (isSessionLoading) {
     return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500 mx-auto mb-4"></div>
+          <p className="text-slate-600">Memeriksa sesi login...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!sessionChecked) {
+    return null;
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="text-slate-500">Memuat data...</div>
+      </div>
+    );
+  }
+
+  return (
     <div className="min-h-screen bg-slate-50">
       <div className="bg-white border-b border-slate-200 p-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
