@@ -381,32 +381,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* 6. Features / Layanan */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-orange-700 font-bold text-xs uppercase tracking-wider mb-3">
-              <Sparkles className="w-3.5 h-3.5" /> {features?.section_label || "Fitur Unggulan"}
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
-              {features?.title || "Layanan Kami"}
-            </h2>
-            <p className="text-slate-600 mt-3 text-sm sm:text-base">
-              {features?.subtitle || "Pelayanan lengkap untuk semua kebutuhan konstruksi Anda"}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((item: { title: string; desc: string }, index: number) => (
-              <div key={index} className="p-6 rounded-2xl bg-white border border-orange-200 shadow-sm hover:shadow-md transition-shadow">
-                <h3 className="font-bold text-base text-slate-900 mb-2">{item.title}</h3>
-                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
     </Layout>
   );
 };
