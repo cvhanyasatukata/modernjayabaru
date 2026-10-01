@@ -38,13 +38,6 @@ const DEFAULT_ADVANTAGES = [
   { icon: "ShieldCheck", title: "Garansi Pemeliharaan Pasca Proyek", desc: "Kami memberikan jaminan garansi perbaikan dan pemeliharaan untuk memastikan kepuasan jangka panjang Anda." },
 ];
 
-const DEFAULT_FEATURES = [
-  { title: "Konstruksi Gedung", desc: "Pembangunan gedung komersial dan hunian dengan standar bangunan kokoh." },
-  { title: "Renovasi Rumah", desc: "Modernisasi ruang hunian sesuai tren terbaru dan kebutuhan keluarga." },
-  { title: "Pengecatan Eksterior", desc: "Cat eksterior tahan lama dengan hasil warna rata dan profesional." },
-  { title: "Pasokan Material", desc: "Penyediaan material berkualitas tinggi sesuai spesifikasi SNI." },
-];
-
 const ICON_MAP: Record<string, React.FC<any>> = {
   Award: (props: any) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/><path d="M12 22V12"/></svg>,
   HardHat: (props: any) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><path d="M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>,
@@ -137,17 +130,12 @@ const Index = () => {
     const section = getSection("advantages");
     return (section?.metadata.items as { icon: string; title: string; desc: string }[]) || DEFAULT_ADVANTAGES;
   };
-  const getFeatures = () => {
-    const section = getSection("features");
-    return (section?.metadata.items as { title: string; desc: string }[]) || DEFAULT_FEATURES;
-  };
 
   const hero = getSection("hero");
   const about = getSection("about");
   const advantages = getAdvantages();
   const cta = getSection("cta");
   const location = getSection("location");
-  const features = getFeatures();
 
   if (loading) {
     return (
@@ -350,17 +338,17 @@ const Index = () => {
               </div>
 
               <button
-                              onClick={() => {
-                                window.open(
-                                  'https://maps.app.goo.gl/VrUJiKujKMCitL8KA',
-                                  '_blank'
-                                );
-                              }}
-                              className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
-                            >
-                              <Navigation className="w-4 h-4" />
-                              Lihat Lokasi & Ulasan di Google Maps
-                            </button>
+                onClick={() => {
+                  window.open(
+                    'https://maps.app.goo.gl/VrUJiKujKMCitL8KA',
+                    '_blank'
+                  );
+                }}
+                className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm uppercase tracking-wide"
+              >
+                <Navigation className="w-4 h-4" />
+                Lihat Lokasi & Ulasan di Google Maps
+              </button>
             </div>
 
             {/* Google Maps Embed */}
