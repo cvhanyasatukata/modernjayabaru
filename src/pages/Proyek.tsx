@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { supabase } from "@/integrations/supabase/client";
@@ -129,16 +130,21 @@ const Proyek = () => {
               </div>
             ) : (
               projects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  title={project.title}
-                  category={project.category}
-                  description={project.description}
-                  image={project.image}
-                  year={project.year}
-                  icon={getIconForCategory(project.category)}
-                />
-              ))
+                              <Link
+                                key={project.id}
+                                to={`/proyek/${project.id}`}
+                                className="hover:no-underline"
+                              >
+                                <ProjectCard
+                                  title={project.title}
+                                  category={project.category}
+                                  description={project.description}
+                                  image={project.image}
+                                  year={project.year}
+                                  icon={getIconForCategory(project.category)}
+                                />
+                              </Link>
+                            ))
             )}
           </div>
         </div>

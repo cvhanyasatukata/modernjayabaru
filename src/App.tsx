@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Perusahaan from "./pages/Perusahaan";
 import Proyek from "./pages/Proyek";
+import ProjectDetail from "./pages/ProjectDetail";
 import Pelayanan from "./pages/Pelayanan";
 import Karir from "./pages/Karir";
 import News from "./pages/News";
@@ -35,6 +36,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/perusahaan" element={<Perusahaan />} />
           <Route path="/proyek" element={<Proyek />} />
+                    <Route path="/proyek/:id" element={<ProjectDetail />} />
           <Route path="/pelayanan" element={<Pelayanan />} />
           <Route path="/karir" element={<Karir />} />
           <Route path="/news" element={<News />} />
