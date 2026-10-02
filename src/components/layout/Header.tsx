@@ -75,11 +75,17 @@ export const Header = () => {
       isActive: location.pathname.startsWith("/karir"),
     },
     {
-      label: "NEWS",
-      href: "/news",
-      icon: Newspaper,
-      isActive: location.pathname.startsWith("/news"),
-    },
+          label: "NEWS",
+          href: "/news",
+          icon: Newspaper,
+          hasDropdown: true,
+          isActive: location.pathname.startsWith("/news"),
+          dropdownItems: [
+            { label: "CSR", href: "/news?category=CSR", icon: Users },
+            { label: "Kegiatan", href: "/news?category=Kegiatan", icon: Newspaper },
+            { label: "Galeri", href: "/news?category=Galeri", icon: Image },
+          ],
+        },
     {
       label: "PAJAK",
       href: "/pajak",
