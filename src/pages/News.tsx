@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -34,19 +34,18 @@ const News = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
-  const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
-  const searchParams = useSearchParams();
-  const categoryFromUrl = searchParams.get("category") || "";
+    const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
+    const location = useLocation();
+    const navigate = useNavigate();
+    const categoryFromUrl = new URLSearchParams(location.search).get("category") || "";
 
   const filteredNews = selectedCategory
     ? news.filter((item) => item.category === selectedCategory)
     : news;
 
   useEffect(() => {
-    // Set selectedCategory from URL query parameter on mount
-    if (categoryFromUrl) {
-      setSelectedCategory(categoryFromUrl);
-    }
+    // Selalu sinkronkan selectedCategory dengan query parameter URL
+    setSelectedCategory(categoryFromUrl);
 
     const fetchNews = async () => {
       try {
@@ -138,15 +137,11 @@ const News = () => {
                     <button
                       key={category.name}
                       onClick={() => {
-                        setSelectedCategory(category.value);
-                        setShowCategoryDropdown(false);
-                        // Update URL without reload using pushState
-                        window.history.pushState(
-                          {},
-                          "",
-                          `/news?category=${category.value}`
-                        );
-                      }}
+                                              setSelectedCategory(category.value);
+                                              setShowCategoryDropdown(false);
+                                              // Update URL using React Router navigate
+                                              navigate(`/news?category=${category.value}`, { replace: true });
+                                            }}
                       className="w-full flex items-center gap-3 px-4 py-2 text-left hover:bg-gray-50 first:rounded-t-xl last:rounded-b-xl transition-colors"
                     >
                       <category.icon className="w-4 h-4 text-orange-500" />
