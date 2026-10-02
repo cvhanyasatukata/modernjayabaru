@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Building2, ArrowLeft, Save, Upload } from "lucide-react";
+import { Building2, ArrowLeft, Save, Upload, Pencil, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,16 +33,17 @@ const AdminProyek = () => {
   const { toast } = useToast();
 
   const [projects, setProjects] = useState<Project[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [newProject, setNewProject] = useState<NewProjectForm>({
-      title: "",
-      category: "",
-      location: "",
-      year: "",
-      image: "",
-      description: "",
-    });
-    const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [newProject, setNewProject] = useState<NewProjectForm>({
+    title: "",
+    category: "",
+    location: "",
+    year: "",
+    image: "",
+    description: "",
+  });
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [editingProject, setEditingProject] = useState<Project | null>(null);
 
   useEffect(() => {
     fetchProjects();
