@@ -13,6 +13,7 @@ import News from "./pages/News";
 import Pajak from "./pages/Pajak";
 import Kontak from "./pages/Kontak";
 import NotFound from "./pages/NotFound";
+import NewsDetail from "./pages/NewsDetail";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminPerusahaan from "./pages/AdminPerusahaan";
@@ -40,6 +41,7 @@ const App = () => (
           <Route path="/pelayanan" element={<Pelayanan />} />
           <Route path="/karir" element={<Karir />} />
           <Route path="/news" element={<News />} />
+          <Route path="/news/:id" element={<NewsDetail />} />
           <Route path="/pajak" element={<Pajak />} />
                     <Route path="/kontak" element={<Kontak />} />
                     <Route path="/admin/login" element={<AdminLogin />} />
