@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -20,7 +20,6 @@ interface NewsItem {
   date: string;
   category: string;
   created_at: string;
-  image_url?: string | null;
 }
 
 const categories = [
@@ -36,12 +35,19 @@ const News = () => {
   const [error, setError] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
   const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
+  const searchParams = useSearchParams();
+  const categoryFromUrl = searchParams.get("category") || "";
 
   const filteredNews = selectedCategory
     ? news.filter((item) => item.category === selectedCategory)
     : news;
 
   useEffect(() => {
+    // Set selectedCategory from URL query parameter on mount
+    if (categoryFromUrl) {
+      setSelectedCategory(categoryFromUrl);
+    }
+
     const fetchNews = async () => {
       try {
         const { data, error } = await supabase
@@ -85,7 +91,7 @@ const News = () => {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, []);
+  }, [categoryFromUrl]);
 
   const getCategoryIcon = (category: string) => {
     const cat = categories.find((c) => c.value === category);
@@ -134,6 +140,12 @@ const News = () => {
                       onClick={() => {
                         setSelectedCategory(category.value);
                         setShowCategoryDropdown(false);
+                        // Update URL without reload using pushState
+                        window.history.pushState(
+                          {},
+                          "",
+                          `/news?category=${category.value}`
+                        );
                       }}
                       className="w-full flex items-center gap-3 px-4 py-2 text-left hover:bg-gray-50 first:rounded-t-xl last:rounded-b-xl transition-colors"
                     >
