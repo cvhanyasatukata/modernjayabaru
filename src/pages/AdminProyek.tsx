@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Building2, ArrowLeft, Save, Upload } from "lucide-react";
+import { Building2, ArrowLeft, Save, Upload, Pencil, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,7 +19,7 @@ interface Project {
   description: string;
 }
 
-interface NewProjectForm {
+interface ProjectForm {
   title: string;
   category: string;
   location: string;
@@ -33,16 +33,17 @@ const AdminProyek = () => {
   const { toast } = useToast();
 
   const [projects, setProjects] = useState<Project[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [newProject, setNewProject] = useState<NewProjectForm>({
-      title: "",
-      category: "",
-      location: "",
-      year: "",
-      image: "",
-      description: "",
-    });
-    const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [projectForm, setProjectForm] = useState<ProjectForm>({
+    title: "",
+    category: "",
+    location: "",
+    year: "",
+    image: "",
+    description: "",
+  });
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   useEffect(() => {
     fetchProjects();
@@ -60,93 +61,161 @@ const AdminProyek = () => {
     }
   };
 
-  const handleSave = async () => {
+  const handleAddProject = async () => {
     try {
-      await supabase.from("projects").upsert(projects);
-      toast({
-        title: "Berhasil!",
-        description: "Proyek berhasil disimpan dan tersinkronisasi dengan panel publik.",
-      });
+      const { data, error } = await supabase
+        .from("projects")
+        .insert({
+          ...projectForm,
+          image: projectForm.image || "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80",
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      if (data) {
+        setProjects([...projects, data as Project]);
+        setProjectForm({
+          title: "",
+          category: "",
+          location: "",
+          year: "",
+          image: "",
+          description: "",
+        });
+        setPreviewImage(null);
+        setEditingId(null);
+        toast({
+          title: "Berhasil!",
+          description: "Proyek baru berhasil ditambahkan dan tersinkronisasi dengan panel publik.",
+        });
+      }
     } catch (error) {
-      console.error("Error saving projects:", error);
+      console.error("Error adding project:", error);
       toast({
         title: "Error",
-        description: "Gagal menyimpan proyek.",
+        description: "Gagal menambahkan proyek.",
         variant: "destructive",
       });
     }
   };
 
-  const handleAddProject = async () => {
-      try {
-        const { data, error } = await supabase
-          .from("projects")
-          .insert({
-            ...newProject,
-            image: newProject.image || "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80",
-          })
-          .select()
-          .single();
-  
-        if (error) throw error;
-  
-        if (data) {
-          setProjects([...projects, data as Project]);
-          setNewProject({
-            title: "",
-            category: "",
-            location: "",
-            year: "",
-            image: "",
-            description: "",
-          });
-          setPreviewImage(null);
-          toast({
-            title: "Berhasil!",
-            description: "Proyek baru berhasil ditambahkan dan tersinkronisasi dengan panel publik.",
-          });
-        }
-      } catch (error) {
-        console.error("Error adding project:", error);
+  const handleUpdateProject = async () => {
+    if (!editingId) return;
+    try {
+      const { data, error } = await supabase
+        .from("projects")
+        .update({
+          ...projectForm,
+          image: projectForm.image || "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80",
+        })
+        .eq("id", editingId)
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      if (data) {
+        setProjects(projects.map((p) => (p.id === editingId ? (data as Project) : p)));
+        setProjectForm({
+          title: "",
+          category: "",
+          location: "",
+          year: "",
+          image: "",
+          description: "",
+        });
+        setPreviewImage(null);
+        setEditingId(null);
         toast({
-          title: "Error",
-          description: "Gagal menambahkan proyek.",
-          variant: "destructive",
+          title: "Berhasil!",
+          description: "Proyek berhasil diperbarui dan tersinkronisasi dengan panel publik.",
         });
       }
-    };
+    } catch (error) {
+      console.error("Error updating project:", error);
+      toast({
+        title: "Error",
+        description: "Gagal memperbarui proyek.",
+        variant: "destructive",
+      });
+    }
+  };
 
   const handleDelete = async (id: string) => {
-      try {
-        const { error } = await supabase.from("projects").delete().eq("id", id);
-        if (error) throw error;
-        setProjects(projects.filter((p) => p.id !== id));
-        toast({
-          title: "Dihapus",
-          description: "Proyek berhasil dihapus dari panel publik.",
+    try {
+      const { error } = await supabase.from("projects").delete().eq("id", id);
+      if (error) throw error;
+      setProjects(projects.filter((p) => p.id !== id));
+      if (editingId === id) {
+        setEditingId(null);
+        setProjectForm({
+          title: "",
+          category: "",
+          location: "",
+          year: "",
+          image: "",
+          description: "",
         });
-      } catch (error) {
-        console.error("Error deleting project:", error);
-        toast({
-          title: "Error",
-          description: "Gagal menghapus proyek.",
-          variant: "destructive",
-        });
+        setPreviewImage(null);
       }
-    };
-  
-    const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-      const file = e.target.files?.[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const result = reader.result as string;
-          setPreviewImage(result);
-          setNewProject({ ...newProject, image: result });
-        };
-        reader.readAsDataURL(file);
-      }
-    };
+      toast({
+        title: "Dihapus",
+        description: "Proyek berhasil dihapus dari panel publik.",
+      });
+    } catch (error) {
+      console.error("Error deleting project:", error);
+      toast({
+        title: "Error",
+        description: "Gagal menghapus proyek.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleEditProject = (project: Project) => {
+    setEditingId(project.id);
+    setProjectForm({
+      title: project.title,
+      category: project.category,
+      location: project.location,
+      year: project.year,
+      image: project.image,
+      description: project.description,
+    });
+    setPreviewImage(project.image);
+    // Scroll to form
+    setTimeout(() => {
+      document.getElementById("project-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  };
+
+  const handleCancelEdit = () => {
+    setEditingId(null);
+    setProjectForm({
+      title: "",
+      category: "",
+      location: "",
+      year: "",
+      image: "",
+      description: "",
+    });
+    setPreviewImage(null);
+  };
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const result = reader.result as string;
+        setPreviewImage(result);
+        setProjectForm({ ...projectForm, image: result });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   if (loading) {
     return (
@@ -167,10 +236,6 @@ const AdminProyek = () => {
             <Building2 className="w-6 h-6 text-orange-500" />
             <span className="text-xl font-black text-slate-900">Kelola Proyek</span>
           </div>
-          <Button onClick={handleSave} className="bg-orange-500 hover:bg-orange-600">
-            <Save className="w-4 h-4 mr-2" />
-            Simpan
-          </Button>
         </div>
       </div>
 
@@ -183,18 +248,33 @@ const AdminProyek = () => {
           <CardContent>
             <div className="space-y-4">
               {projects.map((project) => (
-                <div key={project.id} className="p-4 rounded-lg bg-orange-50 border border-orange-100">
+                <div
+                  key={project.id}
+                  className={`p-4 rounded-lg border transition-colors ${
+                    editingId === project.id
+                      ? "bg-orange-100 border-orange-300"
+                      : "bg-orange-50 border-orange-100"
+                  }`}
+                >
                   <div className="flex items-center justify-between mb-3">
                     <div>
                       <h4 className="font-bold text-slate-900">{project.title}</h4>
                       <p className="text-xs text-orange-500">{project.category}</p>
                     </div>
-                    <button
-                      onClick={() => handleDelete(project.id)}
-                      className="text-orange-500 hover:text-orange-600 text-sm"
-                    >
-                      Hapus
-                    </button>
+                    <div className="flex items-center gap-3">
+                      <button
+                        onClick={() => handleEditProject(project)}
+                        className="text-blue-500 hover:text-blue-600 text-sm flex items-center gap-1"
+                      >
+                        <Pencil className="w-3.5 h-3.5" /> Edit
+                      </button>
+                      <button
+                        onClick={() => handleDelete(project.id)}
+                        className="text-orange-500 hover:text-orange-600 text-sm"
+                      >
+                        Hapus
+                      </button>
+                    </div>
                   </div>
                   <p className="text-sm text-slate-500 line-clamp-2">
                     {project.description}
@@ -212,26 +292,37 @@ const AdminProyek = () => {
           </CardContent>
         </Card>
 
-        <Card className="bg-white rounded-2xl shadow-sm border border-border">
+        <Card
+          id="project-form"
+          className={`bg-white rounded-2xl shadow-sm border ${
+            editingId ? "border-blue-300 ring-2 ring-blue-100" : "border-border"
+          }`}
+        >
           <CardHeader>
-            <CardTitle className="font-black text-slate-900">Tambah Proyek Baru</CardTitle>
-            <CardDescription>Data akan langsung tersinkronisasi ke panel publik setelah disimpan</CardDescription>
+            <CardTitle className="font-black text-slate-900">
+              {editingId ? "Edit Proyek" : "Tambah Proyek Baru"}
+            </CardTitle>
+            <CardDescription>
+              {editingId
+                ? "Perbarui data proyek. Perubahan akan langsung tersinkronisasi ke panel publik."
+                : "Data akan langsung tersinkronisasi ke panel publik setelah disimpan"}
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Title Proyek</Label>
                 <Input
-                  value={newProject.title}
-                  onChange={(e) => setNewProject({ ...newProject, title: e.target.value })}
+                  value={projectForm.title}
+                  onChange={(e) => setProjectForm({ ...projectForm, title: e.target.value })}
                   placeholder="Contoh: Pengecatan Gedung Perkantoran"
                 />
               </div>
               <div className="space-y-2">
                 <Label>Category</Label>
                 <Input
-                  value={newProject.category}
-                  onChange={(e) => setNewProject({ ...newProject, category: e.target.value })}
+                  value={projectForm.category}
+                  onChange={(e) => setProjectForm({ ...projectForm, category: e.target.value })}
                   placeholder="Pengecatan Eksterior / General Contractor"
                 />
               </div>
@@ -240,16 +331,16 @@ const AdminProyek = () => {
               <div className="space-y-2">
                 <Label>Location</Label>
                 <Input
-                  value={newProject.location}
-                  onChange={(e) => setNewProject({ ...newProject, location: e.target.value })}
+                  value={projectForm.location}
+                  onChange={(e) => setProjectForm({ ...projectForm, location: e.target.value })}
                   placeholder="Kawasan Komersial Pusat"
                 />
               </div>
               <div className="space-y-2">
                 <Label>Tahun</Label>
                 <Input
-                  value={newProject.year}
-                  onChange={(e) => setNewProject({ ...newProject, year: e.target.value })}
+                  value={projectForm.year}
+                  onChange={(e) => setProjectForm({ ...projectForm, year: e.target.value })}
                   placeholder="2024"
                 />
               </div>
@@ -280,16 +371,35 @@ const AdminProyek = () => {
             <div className="space-y-2">
               <Label>Description</Label>
               <Textarea
-                value={newProject.description}
-                onChange={(e) => setNewProject({ ...newProject, description: e.target.value })}
+                value={projectForm.description}
+                onChange={(e) => setProjectForm({ ...projectForm, description: e.target.value })}
                 placeholder="Deskripsi proyek..."
                 rows={3}
               />
             </div>
-            <Button onClick={handleAddProject} className="w-full bg-orange-500 hover:bg-orange-600">
-              <Save className="w-4 h-4 mr-2" />
-              Tambah Proyek
-            </Button>
+            <div className="flex gap-3">
+              <Button
+                onClick={editingId ? handleUpdateProject : handleAddProject}
+                className={`flex-1 ${
+                  editingId
+                    ? "bg-blue-500 hover:bg-blue-600"
+                    : "bg-orange-500 hover:bg-orange-600"
+                }`}
+              >
+                <Save className="w-4 h-4 mr-2" />
+                {editingId ? "Simpan Perubahan" : "Tambah Proyek"}
+              </Button>
+              {editingId && (
+                <Button
+                  onClick={handleCancelEdit}
+                  variant="outline"
+                  className="border-slate-300 text-slate-600 hover:bg-slate-100"
+                >
+                  <X className="w-4 h-4 mr-2" />
+                  Batal
+                </Button>
+              )}
+            </div>
           </CardContent>
         </Card>
       </div>
