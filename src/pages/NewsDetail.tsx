@@ -29,6 +29,7 @@ interface NewsItem {
   category: string;
   created_at: string;
   updated_at: string;
+  image_url?: string | null;
 }
 
 const getIconForCategory = (category: string) => {
@@ -352,6 +353,17 @@ const NewsDetail = () => {
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-8">
+              {/* Cover Image */}
+              {news.image_url && (
+                <div className="rounded-2xl overflow-hidden shadow-lg border border-gray-200">
+                  <img
+                    src={news.image_url}
+                    alt={news.title}
+                    className="w-full max-h-[500px] object-cover"
+                  />
+                </div>
+              )}
+
               {/* Excerpt / Description */}
               <div>
                 <h2 className="text-2xl font-bold text-slate-900 mb-4">Ringkasan</h2>

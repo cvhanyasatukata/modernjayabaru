@@ -20,6 +20,7 @@ interface NewsItem {
   date: string;
   category: string;
   created_at: string;
+  image_url?: string | null;
 }
 
 const categories = [
@@ -69,9 +70,9 @@ const News = () => {
           console.log("[News] Realtime event:", payload.eventType, payload.new);
           const newItem = payload.new as NewsItem;
           if (payload.eventType === "DELETE") {
-            setNews((current) => current.filter((n) => n.id !== newItem.id));
+            setNews((current) => current.filter((n) => n.id !== (payload.old as { id: string })?.id));
           } else if (payload.eventType === "INSERT") {
-            setNews((current) => [newItem, ...current]);
+            setNews((current) => [newItem, ...current.filter((n) => n.id !== newItem.id)]);
           } else {
             setNews((current) =>
               current.map((n) => (n.id === newItem.id ? newItem : n))
@@ -176,6 +177,20 @@ const News = () => {
                   className="hover:no-underline"
                 >
                   <article className="group bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/30 transition-all duration-300 flex flex-col">
+                    {/* Image Cover */}
+                    {item.image_url ? (
+                      <div className="w-full h-44 overflow-hidden bg-slate-100">
+                        <img
+                          src={item.image_url}
+                          alt={item.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-full h-44 bg-gradient-to-br from-orange-100 to-amber-50 flex items-center justify-center">
+                        <ImageIcon className="w-12 h-12 text-orange-300" />
+                      </div>
+                    )}
                     <div className="p-6 flex flex-col flex-1">
                       <div className="flex items-center gap-2 mb-3">
                         <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
