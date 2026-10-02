@@ -98,6 +98,7 @@ const NewsDetail = () => {
   const [news, setNews] = useState<NewsItem | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [imageError, setImageError] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [shareUrl] = useState(() => window.location.href);
@@ -159,6 +160,10 @@ const NewsDetail = () => {
       supabase.removeChannel(channel);
     };
   }, [id]);
+
+  const handleImageError = () => {
+    setImageError(true);
+  };
 
   const handleShare = async (option: typeof shareOptions[0]) => {
     if (option.name === "Salin Link") {
@@ -314,34 +319,51 @@ const NewsDetail = () => {
         </div>
       </section>
 
-      {/* News Hero Section */}
-      <section className="relative py-16 bg-gradient-to-br from-orange-50 via-amber-50 to-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full mb-4 shadow-sm border border-orange-100">
-              {getIconForCategory(news.category)}
-              <span className="text-orange-700 font-semibold text-sm">{news.category}</span>
+      {/* News Hero Image Section (like ProjectDetail) */}
+      <section className="relative">
+        <div className="relative h-[400px] md:h-[500px] overflow-hidden">
+          {news.image_url && !imageError ? (
+            <img
+              src={news.image_url}
+              alt={news.title}
+              className="w-full h-full object-cover"
+              onError={handleImageError}
+            />
+          ) : (
+            <div className="w-full h-full bg-gradient-to-br from-orange-50 to-amber-50 flex items-center justify-center">
+              <div className="w-32 h-32 rounded-2xl bg-white/80 border border-orange-200 flex items-center justify-center shadow-lg">
+                {getIconForCategory(news.category)}
+              </div>
             </div>
-            <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-4 leading-tight">{news.title}</h1>
-            <div className="flex items-center justify-center gap-6 text-slate-500 text-sm">
-              <span className="flex items-center gap-2">
-                <Calendar className="w-4 h-4" />
-                {news.date}
-              </span>
-              <span className="flex items-center gap-2">
-                <RefreshCw className="w-4 h-4" />
-                Diperbarui: {formatDate(news.updated_at)}
-              </span>
-            </div>
-            <div className="mt-6 flex items-center justify-center gap-4">
-              <button
-                onClick={() => setShareOpen(true)}
-                className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl font-medium transition-all shadow-lg"
-                aria-label="Bagikan berita"
-              >
-                <Share2 className="w-5 h-5" />
-                <span>Bagikan</span>
-              </button>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 p-8">
+            <div className="max-w-7xl mx-auto">
+              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
+                {getIconForCategory(news.category)}
+                <span className="text-white font-semibold text-sm">{news.category}</span>
+              </div>
+              <div className="flex items-end justify-between gap-4 flex-wrap">
+                <h1 className="text-4xl md:text-5xl font-black text-white mb-2">{news.title}</h1>
+                <button
+                  onClick={() => setShareOpen(true)}
+                  className="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-white text-sm font-medium transition-all whitespace-nowrap"
+                  aria-label="Bagikan berita"
+                >
+                  <Share2 className="w-4 h-4" />
+                  <span className="hidden sm:inline">Bagikan</span>
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-6 text-white/90 text-sm mt-2">
+                <span className="flex items-center gap-2">
+                  <Calendar className="w-4 h-4" />
+                  {news.date}
+                </span>
+                <span className="flex items-center gap-2">
+                  <RefreshCw className="w-4 h-4" />
+                  Diperbarui: {formatDate(news.updated_at)}
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -353,17 +375,6 @@ const NewsDetail = () => {
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-8">
-              {/* Cover Image */}
-              {news.image_url && (
-                <div className="rounded-2xl overflow-hidden shadow-lg border border-gray-200">
-                  <img
-                    src={news.image_url}
-                    alt={news.title}
-                    className="w-full max-h-[500px] object-cover"
-                  />
-                </div>
-              )}
-
               {/* Excerpt / Description */}
               <div>
                 <h2 className="text-2xl font-bold text-slate-900 mb-4">Ringkasan</h2>
@@ -403,14 +414,29 @@ const NewsDetail = () => {
               </div>
             </div>
 
-            {/* Sidebar - Share Card */}
+            {/* Sidebar - Image Card with Share */}
             <div className="space-y-6">
-              {/* Share Card */}
               <div className="sticky top-24">
                 <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+                  <div className="aspect-video relative overflow-hidden">
+                    {news.image_url && !imageError ? (
+                      <img
+                        src={news.image_url}
+                        alt={news.title}
+                        className="w-full h-full object-cover"
+                        onError={handleImageError}
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-orange-50 to-amber-50 flex items-center justify-center">
+                        <div className="w-24 h-24 rounded-2xl bg-white/80 border border-orange-200 flex items-center justify-center shadow-lg">
+                          {getIconForCategory(news.category)}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-bold text-slate-900">Bagikan Berita</h3>
+                      <h3 className="font-bold text-slate-900">Foto Berita</h3>
                       <button
                         onClick={() => setShareOpen(true)}
                         className="flex items-center gap-1 text-orange-500 hover:text-orange-600 text-sm font-medium transition-colors"
@@ -420,22 +446,13 @@ const NewsDetail = () => {
                         <span className="hidden sm:inline">Bagikan</span>
                       </button>
                     </div>
-                    <p className="text-sm text-slate-500 mb-4">
-                      Sebarkan berita ini ke media sosial atau salin tautannya.
+                    <p className="text-sm text-slate-500">
+                      {news.image_url
+                        ? !imageError
+                          ? "Foto berita berhasil dimuat"
+                          : "Foto tidak dapat ditampilkan (format tidak didukung)"
+                        : "Belum ada foto untuk berita ini"}
                     </p>
-                    <div className="grid grid-cols-3 gap-2">
-                      {shareOptions.slice(0, 3).map((option) => (
-                        <button
-                          key={option.name}
-                          onClick={() => handleShare(option)}
-                          className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg text-white text-xs font-medium transition-all ${option.color}`}
-                          disabled={copied && option.name === "Salin Link"}
-                        >
-                          <option.icon className="w-4 h-4" />
-                          <span>{option.name}</span>
-                        </button>
-                      ))}
-                    </div>
                   </div>
                 </div>
               </div>
