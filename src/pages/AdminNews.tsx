@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Newspaper, ArrowLeft, Save } from "lucide-react";
+import { Newspaper, ArrowLeft, Save, Filter, ChevronDown, Users, Image as ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,6 +24,13 @@ interface NewNewsForm {
   category: string;
 }
 
+const categories = [
+  { name: "Semua", value: "", icon: Filter },
+  { name: "CSR", value: "CSR", icon: Users },
+  { name: "Kegiatan", value: "Kegiatan", icon: Newspaper },
+  { name: "Galeri", value: "Galeri", icon: ImageIcon },
+];
+
 const AdminNews = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -36,36 +43,42 @@ const AdminNews = () => {
     date: "",
     category: "",
   });
+  const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
+
+  const filteredNews = selectedCategory
+    ? news.filter((item) => item.category === selectedCategory)
+    : news;
 
   useEffect(() => {
-      fetchNews();
-  
-      // Real-time subscription for admin panel
-      const channel = supabase
-        .channel("admin-news-realtime")
-        .on(
-          "postgres_changes",
-          { event: "*", schema: "public", table: "news" },
-          (payload) => {
-            console.log("[AdminNews] Realtime event:", payload.eventType, payload.new);
-            const newItem = payload.new as NewsItem;
-            if (payload.eventType === "DELETE") {
-              setNews((current) => current.filter((n) => n.id !== newItem.id));
-            } else if (payload.eventType === "INSERT") {
-              setNews((current) => [newItem, ...current]);
-            } else {
-              setNews((current) =>
-                current.map((n) => (n.id === newItem.id ? newItem : n))
-              );
-            }
+    fetchNews();
+
+    // Real-time subscription for admin panel
+    const channel = supabase
+      .channel("admin-news-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "news" },
+        (payload) => {
+          console.log("[AdminNews] Realtime event:", payload.eventType, payload.new);
+          const newItem = payload.new as NewsItem;
+          if (payload.eventType === "DELETE") {
+            setNews((current) => current.filter((n) => n.id !== newItem.id));
+          } else if (payload.eventType === "INSERT") {
+            setNews((current) => [newItem, ...current]);
+          } else {
+            setNews((current) =>
+              current.map((n) => (n.id === newItem.id ? newItem : n))
+            );
           }
-        )
-        .subscribe();
-  
-      return () => {
-        supabase.removeChannel(channel);
-      };
-    }, []);
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, []);
 
   const fetchNews = async () => {
     try {
@@ -167,6 +180,36 @@ const AdminNews = () => {
             <Newspaper className="w-6 h-6 text-orange-500" />
             <span className="text-xl font-black text-slate-900">Kelola Berita</span>
           </div>
+          <div className="relative">
+            <button
+              onClick={() => setShowCategoryDropdown(!showCategoryDropdown)}
+              className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-300 rounded-xl hover:border-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500"
+              aria-label="Pilih kategori berita"
+            >
+              <Filter className="w-4 h-4 text-orange-500" />
+              <span className="font-medium text-slate-700">
+                {selectedCategory || "Semua Kategori"}
+              </span>
+              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+            </button>
+            {showCategoryDropdown && (
+              <div className="absolute top-full right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 min-w-[200px] max-h-[400px] overflow-y-auto">
+                {categories.map((cat) => (
+                  <button
+                    key={cat.name}
+                    onClick={() => {
+                      setSelectedCategory(cat.value);
+                      setShowCategoryDropdown(false);
+                    }}
+                    className="w-full flex items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-gray-50 transition-colors first:rounded-t-xl last:rounded-b-xl"
+                  >
+                    <cat.icon className="w-3 h-3 text-orange-500" />
+                    <span className="text-slate-700">{cat.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <Button onClick={handleSave} className="bg-orange-500 hover:bg-orange-600">
             <Save className="w-4 h-4 mr-2" />
             Simpan
@@ -182,7 +225,7 @@ const AdminNews = () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {news.map((item) => (
+              {filteredNews.map((item) => (
                 <div key={item.id} className="p-4 rounded-lg bg-orange-50 border border-orange-100">
                   <div className="flex items-center justify-between mb-3">
                     <div>
@@ -227,11 +270,16 @@ const AdminNews = () => {
               </div>
               <div className="space-y-2">
                 <Label>Kategori</Label>
-                <Input
+                <select
                   value={newNews.category}
                   onChange={(e) => setNewNews({ ...newNews, category: e.target.value })}
-                  placeholder="Contoh: Penghargaan"
-                />
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm"
+                >
+                  <option value="">Pilih Kategori</option>
+                  <option value="CSR">CSR</option>
+                  <option value="Kegiatan">Kegiatan</option>
+                  <option value="Galeri">Galeri</option>
+                </select>
               </div>
             </div>
             <div className="space-y-2">
