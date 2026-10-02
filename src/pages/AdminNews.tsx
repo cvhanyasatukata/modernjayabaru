@@ -38,8 +38,34 @@ const AdminNews = () => {
   });
 
   useEffect(() => {
-    fetchNews();
-  }, []);
+      fetchNews();
+  
+      // Real-time subscription for admin panel
+      const channel = supabase
+        .channel("admin-news-realtime")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "news" },
+          (payload) => {
+            console.log("[AdminNews] Realtime event:", payload.eventType, payload.new);
+            const newItem = payload.new as NewsItem;
+            if (payload.eventType === "DELETE") {
+              setNews((current) => current.filter((n) => n.id !== newItem.id));
+            } else if (payload.eventType === "INSERT") {
+              setNews((current) => [newItem, ...current]);
+            } else {
+              setNews((current) =>
+                current.map((n) => (n.id === newItem.id ? newItem : n))
+              );
+            }
+          }
+        )
+        .subscribe();
+  
+      return () => {
+        supabase.removeChannel(channel);
+      };
+    }, []);
 
   const fetchNews = async () => {
     try {
