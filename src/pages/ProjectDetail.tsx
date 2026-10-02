@@ -20,6 +20,14 @@ import {
   Paintbrush,
   Compass,
   RefreshCw,
+  Share2,
+  MessageSquare,
+  Facebook,
+  Twitter,
+  Linkedin,
+  Copy,
+  Check,
+  ExternalLink,
 } from "lucide-react";
 
 interface Project {
@@ -67,12 +75,51 @@ const formatDate = (dateString: string) => {
   }
 };
 
+const shareOptions = [
+  {
+    name: "WhatsApp",
+    icon: MessageSquare,
+    color: "bg-green-500 hover:bg-green-600",
+    getUrl: (url: string, title: string) =>
+      `https://wa.me/?text=${encodeURIComponent(`${title}\n${url}`)}`,
+  },
+  {
+    name: "Facebook",
+    icon: Facebook,
+    color: "bg-blue-600 hover:bg-blue-700",
+    getUrl: (url: string) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+  },
+  {
+    name: "Twitter/X",
+    icon: Twitter,
+    color: "bg-sky-500 hover:bg-sky-600",
+    getUrl: (url: string, title: string) =>
+      `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`,
+  },
+  {
+    name: "LinkedIn",
+    icon: Linkedin,
+    color: "bg-blue-700 hover:bg-blue-800",
+    getUrl: (url: string, title: string) =>
+      `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}`,
+  },
+  {
+    name: "Salin Link",
+    icon: Copy,
+    color: "bg-slate-600 hover:bg-slate-700",
+    getUrl: null, // handled separately
+  },
+];
+
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
   const [project, setProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [imageError, setImageError] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [shareUrl] = useState(() => window.location.href);
 
   useEffect(() => {
     if (!id) return;
@@ -132,8 +179,73 @@ const ProjectDetail = () => {
     };
   }, [id]);
 
+  // Show share menu on mount
+  useEffect(() => {
+    if (project) {
+      setShareOpen(true);
+      // Auto-close after 5 seconds
+      const timer = setTimeout(() => setShareOpen(false), 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [project]);
+
   const handleImageError = () => {
     setImageError(true);
+  };
+
+  const handleShare = async (option: typeof shareOptions[0]) => {
+    if (option.name === "Salin Link") {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      } catch {
+        // Fallback for older browsers
+        const textArea = document.createElement("textarea");
+        textArea.value = shareUrl;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }
+    } else if (navigator.share && option.name !== "Salin Link") {
+      // Use native Web Share API if available
+      try {
+        await navigator.share({
+          title: project?.title,
+          text: project?.description,
+          url: shareUrl,
+        });
+      } catch {
+        // User cancelled or error, fallback to opening URL
+        window.open(option.getUrl!(shareUrl, project?.title || ""), "_blank", "noopener,noreferrer");
+      }
+    } else {
+      // Fallback: open in new window
+      if (option.getUrl) {
+        window.open(option.getUrl(shareUrl, project?.title || ""), "_blank", "noopener,noreferrer");
+      }
+    }
+    setShareOpen(false);
+  };
+
+  const handleNativeShare = async () => {
+    if (!project) return;
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: project.title,
+          text: project.description,
+          url: shareUrl,
+        });
+      } else {
+        setShareOpen(true);
+      }
+    } catch {
+      setShareOpen(true);
+    }
   };
 
   if (loading) {
@@ -172,6 +284,56 @@ const ProjectDetail = () => {
 
   return (
     <Layout>
+      {/* Share Modal */}
+      {shareOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+          onClick={() => setShareOpen(false)}
+          role="dialog"
+          aria-label="Bagikan proyek"
+        >
+          <div
+            className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 animate-scale-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold text-slate-900">Bagikan Proyek</h3>
+              <button
+                onClick={() => setShareOpen(false)}
+                className="text-slate-400 hover:text-slate-600 transition-colors"
+                aria-label="Tutup"
+              >
+                <ExternalLink className="w-5 h-5" />
+              </button>
+            </div>
+            <p className="text-sm text-slate-500 mb-4 truncate">{project.title}</p>
+            <div className="grid grid-cols-3 gap-3">
+              {shareOptions.map((option) => (
+                <button
+                  key={option.name}
+                  onClick={() => handleShare(option)}
+                  className={`flex flex-col items-center gap-2 px-4 py-3 rounded-xl text-white text-sm font-medium transition-all ${option.color}`}
+                  disabled={copied && option.name === "Salin Link"}
+                >
+                  <option.icon className="w-5 h-5" />
+                  <span className="text-xs">{option.name}</span>
+                  {copied && option.name === "Salin Link" && <Check className="w-4 h-4" />}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Floating Share Button */}
+      <button
+        onClick={handleNativeShare}
+        className="fixed bottom-6 right-6 z-40 bg-orange-500 hover:bg-orange-600 text-white p-4 rounded-full shadow-lg transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+        aria-label="Bagikan proyek"
+      >
+        <Share2 className="w-6 h-6" />
+      </button>
+
       {/* Breadcrumb & Back Button */}
       <section className="py-6 bg-gray-50 border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6">
@@ -243,7 +405,7 @@ const ProjectDetail = () => {
                 </div>
               </div>
 
-              {/* Additional Info */}
+              {/* Project Info - No Timeline */}
               <div className="grid md:grid-cols-2 gap-6 pt-6 border-t border-gray-200">
                 <div className="space-y-4">
                   <h3 className="font-semibold text-slate-900">Informasi Proyek</h3>
@@ -267,30 +429,6 @@ const ProjectDetail = () => {
                       <div>
                         <p className="text-xs text-slate-500">Tahun</p>
                         <p className="font-medium text-slate-900">{project.year}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <h3 className="font-semibold text-slate-900">Timeline</h3>
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                      <div className="w-5 h-5 text-orange-500 flex-shrink-0">
-                        <Calendar className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-slate-500">Dibuat</p>
-                        <p className="font-medium text-slate-900">{formatDate(project.created_at)}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                      <div className="w-5 h-5 text-orange-500 flex-shrink-0">
-                        <RefreshCw className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-slate-500">Diperbarui</p>
-                        <p className="font-medium text-slate-900">{formatDate(project.updated_at)}</p>
                       </div>
                     </div>
                   </div>
