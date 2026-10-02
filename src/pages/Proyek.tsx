@@ -128,7 +128,6 @@ const Proyek = () => {
                   category={project.category}
                   description={project.description}
                   year={project.year}
-                  image={project.image}
                   icon={getIconForCategory(project.category)}
                 />
               ))
