@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 
 interface ProjectCardProps {
   title: string;
@@ -12,6 +12,12 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard = ({ title, category, description, year, icon, image, className }: ProjectCardProps) => {
+  const [imageError, setImageError] = useState(false);
+
+  const handleImageError = () => {
+    setImageError(true);
+  };
+
   return (
     <div
       className={cn(
@@ -20,11 +26,12 @@ export const ProjectCard = ({ title, category, description, year, icon, image, c
       )}
     >
       <div className="relative h-56 overflow-hidden">
-        {image ? (
+        {image && !imageError ? (
           <img
             src={image}
             alt={title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onError={handleImageError}
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-orange-50 to-amber-50 flex items-center justify-center">

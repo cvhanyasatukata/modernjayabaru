@@ -55,10 +55,14 @@ const Proyek = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const { data } = await supabase.from("projects").select("*").order("created_at");
-        if (data) setProjects(data);
+        const { data, error } = await supabase.from("projects").select("*").order("created_at");
+        if (error) throw error;
+        if (data) {
+          console.log("[Proyek] Fetched projects:", data.length, data.map(p => ({ title: p.title, imageType: p.image?.substring(0, 30) })));
+          setProjects(data);
+        }
       } catch (error) {
-        console.error("Error fetching projects:", error);
+        console.error("[Proyek] Error fetching projects:", error);
       } finally {
         setLoading(false);
       }
@@ -67,11 +71,12 @@ const Proyek = () => {
     fetchData();
 
     const channel = supabase
-      .channel("projects-realtime")
+      .channel("projects-realtime-public")
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "projects" },
         (payload) => {
+          console.log("[Proyek] Realtime event:", payload.eventType, payload.new);
           const newProject = payload.new as Project;
           if (payload.eventType === "DELETE") {
             setProjects((current) => current.filter((p) => p.id !== newProject.id));
@@ -84,7 +89,9 @@ const Proyek = () => {
           }
         }
       )
-      .subscribe();
+      .subscribe((status) => {
+        console.log("[Proyek] Realtime subscription status:", status);
+      });
 
     return () => {
       supabase.removeChannel(channel);
@@ -122,16 +129,16 @@ const Proyek = () => {
               </div>
             ) : (
               projects.map((project) => (
-                              <ProjectCard
-                                key={project.id}
-                                title={project.title}
-                                category={project.category}
-                                description={project.description}
-                                image={project.image}
-                                year={project.year}
-                                icon={getIconForCategory(project.category)}
-                              />
-                            ))
+                <ProjectCard
+                  key={project.id}
+                  title={project.title}
+                  category={project.category}
+                  description={project.description}
+                  image={project.image}
+                  year={project.year}
+                  icon={getIconForCategory(project.category)}
+                />
+              ))
             )}
           </div>
         </div>
