@@ -20,6 +20,7 @@ import {
   Network,
   FileText,
   Award,
+  Image,
 } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { cn } from "@/lib/utils";
