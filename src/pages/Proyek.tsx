@@ -122,15 +122,16 @@ const Proyek = () => {
               </div>
             ) : (
               projects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  title={project.title}
-                  category={project.category}
-                  description={project.description}
-                  year={project.year}
-                  icon={getIconForCategory(project.category)}
-                />
-              ))
+                              <ProjectCard
+                                key={project.id}
+                                title={project.title}
+                                category={project.category}
+                                description={project.description}
+                                image={project.image}
+                                year={project.year}
+                                icon={getIconForCategory(project.category)}
+                              />
+                            ))
             )}
           </div>
         </div>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Hero } from "@/components/layout/Hero";
+import { ProjectCard } from "@/components/shared/ProjectCard";
 import {
   ArrowRight,
   Clock,
@@ -12,6 +13,16 @@ import {
   Building,
   CheckCircle2,
   Sparkles,
+  Hospital,
+  School,
+  Building2,
+  Home,
+  Wrench,
+  Hammer,
+  Shield,
+  Truck,
+  Paintbrush,
+  Compass,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { HomeSection } from "@/types/home";
