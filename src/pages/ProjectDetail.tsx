@@ -178,18 +178,8 @@ const ProjectDetail = () => {
       supabase.removeChannel(channel);
     };
   }, [id]);
-
-  // Show share menu on mount
-  useEffect(() => {
-    if (project) {
-      setShareOpen(true);
-      // Auto-close after 5 seconds
-      const timer = setTimeout(() => setShareOpen(false), 5000);
-      return () => clearTimeout(timer);
-    }
-  }, [project]);
-
-  const handleImageError = () => {
+  
+    const handleImageError = () => {
     setImageError(true);
   };
 
@@ -283,113 +273,114 @@ const ProjectDetail = () => {
   }
 
   return (
-    <Layout>
-      {/* Share Modal */}
-      {shareOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-          onClick={() => setShareOpen(false)}
-          role="dialog"
-          aria-label="Bagikan proyek"
-        >
+      <Layout>
+        {/* Share Modal */}
+        {shareOpen && (
           <div
-            className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 animate-scale-in"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+            onClick={() => setShareOpen(false)}
+            role="dialog"
+            aria-label="Bagikan proyek"
           >
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-slate-900">Bagikan Proyek</h3>
-              <button
-                onClick={() => setShareOpen(false)}
-                className="text-slate-400 hover:text-slate-600 transition-colors"
-                aria-label="Tutup"
-              >
-                <ExternalLink className="w-5 h-5" />
-              </button>
-            </div>
-            <p className="text-sm text-slate-500 mb-4 truncate">{project.title}</p>
-            <div className="grid grid-cols-3 gap-3">
-              {shareOptions.map((option) => (
-                <button
-                  key={option.name}
-                  onClick={() => handleShare(option)}
-                  className={`flex flex-col items-center gap-2 px-4 py-3 rounded-xl text-white text-sm font-medium transition-all ${option.color}`}
-                  disabled={copied && option.name === "Salin Link"}
-                >
-                  <option.icon className="w-5 h-5" />
-                  <span className="text-xs">{option.name}</span>
-                  {copied && option.name === "Salin Link" && <Check className="w-4 h-4" />}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Floating Share Button */}
-      <button
-        onClick={handleNativeShare}
-        className="fixed bottom-6 right-6 z-40 bg-orange-500 hover:bg-orange-600 text-white p-4 rounded-full shadow-lg transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
-        aria-label="Bagikan proyek"
-      >
-        <Share2 className="w-6 h-6" />
-      </button>
-
-      {/* Breadcrumb & Back Button */}
-      <section className="py-6 bg-gray-50 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center gap-4">
-            <Link
-              to="/proyek"
-              className="inline-flex items-center gap-2 text-slate-500 hover:text-slate-700 transition-colors"
+            <div
+              className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 animate-scale-in"
+              onClick={(e) => e.stopPropagation()}
             >
-              <ArrowLeft className="w-4 h-4" />
-              Kembali ke Proyek
-            </Link>
-            <span className="text-slate-400">/</span>
-            <span className="font-medium text-slate-900 truncate max-w-md">{project.title}</span>
-          </div>
-        </div>
-      </section>
-
-      {/* Project Hero Image */}
-      <section className="relative">
-        <div className="relative h-[500px] md:h-[600px] overflow-hidden">
-          {project.image && !imageError ? (
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-full object-cover"
-              onError={handleImageError}
-            />
-          ) : (
-            <div className="w-full h-full bg-gradient-to-br from-orange-50 to-amber-50 flex items-center justify-center">
-              <div className="w-32 h-32 rounded-2xl bg-white/80 border border-orange-200 flex items-center justify-center shadow-lg">
-                {getIconForCategory(project.category)}
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-bold text-slate-900">Bagikan Proyek</h3>
+                <button
+                  onClick={() => setShareOpen(false)}
+                  className="text-slate-400 hover:text-slate-600 transition-colors"
+                  aria-label="Tutup"
+                >
+                  <ExternalLink className="w-5 h-5" />
+                </button>
               </div>
-            </div>
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-8">
-            <div className="max-w-7xl mx-auto">
-              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
-                {getIconForCategory(project.category)}
-                <span className="text-white font-semibold text-sm">{project.category}</span>
-              </div>
-              <h1 className="text-4xl md:text-5xl font-black text-white mb-2">{project.title}</h1>
-              <div className="flex flex-wrap items-center gap-6 text-white/90 text-sm">
-                <span className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4" />
-                  {project.location}
-                </span>
-                <span className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4" />
-                  {project.year}
-                </span>
+              <p className="text-sm text-slate-500 mb-4 truncate">{project.title}</p>
+              <div className="grid grid-cols-3 gap-3">
+                {shareOptions.map((option) => (
+                  <button
+                    key={option.name}
+                    onClick={() => handleShare(option)}
+                    className={`flex flex-col items-center gap-2 px-4 py-3 rounded-xl text-white text-sm font-medium transition-all ${option.color}`}
+                    disabled={copied && option.name === "Salin Link"}
+                  >
+                    <option.icon className="w-5 h-5" />
+                    <span className="text-xs">{option.name}</span>
+                    {copied && option.name === "Salin Link" && <Check className="w-4 h-4" />}
+                  </button>
+                ))}
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        )}
+  
+        {/* Breadcrumb & Back Button */}
+        <section className="py-6 bg-gray-50 border-b border-gray-200">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="flex items-center gap-4">
+              <Link
+                to="/proyek"
+                className="inline-flex items-center gap-2 text-slate-500 hover:text-slate-700 transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                Kembali ke Proyek
+              </Link>
+              <span className="text-slate-400">/</span>
+              <span className="font-medium text-slate-900 truncate max-w-md">{project.title}</span>
+            </div>
+          </div>
+        </section>
+  
+        {/* Project Hero Image */}
+        <section className="relative">
+          <div className="relative h-[500px] md:h-[600px] overflow-hidden">
+            {project.image && !imageError ? (
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-full object-cover"
+                onError={handleImageError}
+              />
+            ) : (
+              <div className="w-full h-full bg-gradient-to-br from-orange-50 to-amber-50 flex items-center justify-center">
+                <div className="w-32 h-32 rounded-2xl bg-white/80 border border-orange-200 flex items-center justify-center shadow-lg">
+                  {getIconForCategory(project.category)}
+                </div>
+              </div>
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 p-8">
+              <div className="max-w-7xl mx-auto">
+                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
+                  {getIconForCategory(project.category)}
+                  <span className="text-white font-semibold text-sm">{project.category}</span>
+                </div>
+                <div className="flex items-end justify-between gap-4 flex-wrap">
+                  <h1 className="text-4xl md:text-5xl font-black text-white mb-2">{project.title}</h1>
+                  <button
+                    onClick={() => setShareOpen(true)}
+                    className="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-white text-sm font-medium transition-all whitespace-nowrap"
+                    aria-label="Bagikan proyek"
+                  >
+                    <Share2 className="w-4 h-4" />
+                    <span className="hidden sm:inline">Bagikan</span>
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-6 text-white/90 text-sm mt-2">
+                  <span className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4" />
+                    {project.location}
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4" />
+                    {project.year}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
       {/* Project Details */}
       <section className="py-16 bg-white">
@@ -458,7 +449,17 @@ const ProjectDetail = () => {
                     )}
                   </div>
                   <div className="p-6">
-                    <h3 className="font-bold text-slate-900 mb-4">Gambar Proyek</h3>
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-bold text-slate-900">Gambar Proyek</h3>
+                      <button
+                        onClick={() => setShareOpen(true)}
+                        className="flex items-center gap-1 text-orange-500 hover:text-orange-600 text-sm font-medium transition-colors"
+                        aria-label="Bagikan proyek"
+                      >
+                        <Share2 className="w-4 h-4" />
+                        <span className="hidden sm:inline">Bagikan</span>
+                      </button>
+                    </div>
                     <p className="text-sm text-slate-500">
                       {project.image
                         ? !imageError
