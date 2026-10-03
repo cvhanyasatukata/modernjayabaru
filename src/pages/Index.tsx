@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { HomeSection } from "@/types/home";
+import { StructuredData } from "@/components/seo/StructuredData";
 
 interface CompanyProfile {
   company_name: string;
