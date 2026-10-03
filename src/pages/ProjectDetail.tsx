@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { supabase } from "@/integrations/supabase/client";
+import { useSEO } from "@/hooks/useSEO";
 import {
   ArrowLeft,
   Calendar,
@@ -120,6 +121,15 @@ const ProjectDetail = () => {
   const [shareOpen, setShareOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [shareUrl] = useState(() => window.location.href);
+
+  // Dynamic SEO / Open Graph meta tags for social media sharing
+  useSEO({
+    title: project?.title || "Detail Proyek",
+    description: project?.description || "Detail proyek CV Modern Jaya Baru",
+    image: project?.image,
+    url: shareUrl,
+    type: "article",
+  });
 
   useEffect(() => {
     if (!id) return;
