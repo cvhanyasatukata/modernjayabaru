@@ -3,6 +3,10 @@ import dyadComponentTagger from "@dyad-sh/react-vite-component-tagger";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import fs from "fs";
+import crypto from "crypto";
+
+const SUPABASE_URL = "https://jwjzgxrinndfhtvkaeev.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3kIv0AJy5CepVJJ9MrjYtQ__mf6V5UX";
 
 // After the build, read the built index.html and write it into a TS module so
 // the Vercel serverless function (api/proyek/[id].ts) can serve the same HTML
@@ -36,12 +40,101 @@ function seoHtmlTemplate(): Plugin {
   };
 }
 
+// Dev server middleware that serves /proyek-image/:id and /news-image/:id.
+// This is needed because social link previews (WhatsApp, Facebook, etc.)
+// cannot use data: URIs as og:image. We decode the base64 image on the fly
+// so the browser can fetch a real image URL.
+function imageServerMiddleware(): Plugin {
+  return {
+    name: "image-server-middleware",
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = req.url || "";
+
+        // Match /proyek-image/:id or /news-image/:id
+        const match = url.match(/^\/(proyek-image|news-image)\/([^/?]+)/);
+        if (!match) return next();
+
+        const [, type, id] = match;
+        const table = type === "proyek-image" ? "projects" : "news";
+        const imageField = type === "proyek-image" ? "image" : "image_url";
+
+        try {
+          const fetchUrl = `${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}&select=${imageField}`;
+          const fetchRes = await fetch(fetchUrl, {
+            headers: {
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${SUPABASE_KEY}`,
+            },
+          });
+
+          if (!fetchRes.ok) {
+            res.writeHead(404, { "Content-Type": "text/plain" });
+            res.end("Not Found");
+            return;
+          }
+
+          const data = await fetchRes.json();
+          if (!Array.isArray(data) || data.length === 0 || !data[0][imageField]) {
+            res.writeHead(404, { "Content-Type": "text/plain" });
+            res.end("Not Found");
+            return;
+          }
+
+          const image = data[0][imageField] as string;
+
+          // If it's a URL, redirect to it
+          if (image.startsWith("http://") || image.startsWith("https://")) {
+            res.writeHead(302, { Location: image });
+            res.end();
+            return;
+          }
+
+          // If it's a data URI, decode and serve
+          if (image.startsWith("data:")) {
+            const commaIndex = image.indexOf(",");
+            if (commaIndex === -1) {
+              res.writeHead(400, { "Content-Type": "text/plain" });
+              res.end("Invalid image format");
+              return;
+            }
+            const header = image.slice(0, commaIndex);
+            const dataPart = image.slice(commaIndex + 1);
+            const contentType = header.split(":")[1]?.split(";")[0] || "image/jpeg";
+            const isBase64 = /;base64/i.test(header);
+            let buffer: Buffer;
+            if (isBase64) {
+              buffer = Buffer.from(dataPart, "base64");
+            } else {
+              buffer = Buffer.from(decodeURIComponent(dataPart), "utf-8");
+            }
+            res.writeHead(200, {
+              "Content-Type": contentType,
+              "Content-Length": String(buffer.length),
+              "Cache-Control": "public, max-age=3600",
+            });
+            res.end(buffer);
+            return;
+          }
+
+          res.writeHead(400, { "Content-Type": "text/plain" });
+          res.end("Invalid image format");
+        } catch (err) {
+          console.error("[image-server-middleware] Error:", err);
+          res.writeHead(500, { "Content-Type": "text/plain" });
+          res.end("Internal Server Error");
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig(() => ({
   server: {
     host: "::",
     port: 8080,
   },
-  plugins: [dyadComponentTagger(), react(), seoHtmlTemplate()],
+  plugins: [dyadComponentTagger(), react(), seoHtmlTemplate(), imageServerMiddleware()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

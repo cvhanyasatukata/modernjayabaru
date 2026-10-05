@@ -112,15 +112,24 @@ const shareOptions = [
   },
 ];
 
+const DEFAULT_IMAGE = "https://cvmodernjayabaru.co.id/logo-cv-modern-jaya-baru.png";
+
+function getSeoImageUrl(image: string | undefined, id: string, type: "proyek" | "news"): string {
+  if (!image) return DEFAULT_IMAGE;
+  if (image.startsWith("http://") || image.startsWith("https://")) return image;
+  // For data URIs, use the image server endpoint so social crawlers can fetch it
+  return `${window.location.origin}/${type}-image/${id}`;
+}
+
 const ProjectDetail = () => {
-const { id } = useParams<{ id: string }>();
-const [project, setProject] = useState<Project | null>(null);
-const [loading, setLoading] = useState(true);
-const [error, setError] = useState<string | null>(null);
-const [imageError, setImageError] = useState(false);
-const [shareOpen, setShareOpen] = useState(false);
-const [copied, setCopied] = useState(false);
-const [shareUrl] = useState(() => window.location.href);
+  const { id } = useParams<{ id: string }>();
+  const [project, setProject] = useState<Project | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [imageError, setImageError] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [shareUrl] = useState(() => window.location.href);
 
   useEffect(() => {
     if (!id) return;
@@ -276,15 +285,15 @@ const [shareUrl] = useState(() => window.location.href);
   return (
     <Layout>
       {/* SEO - only render when project data is available */}
-      {project && (
-        <SEO
-          title={project.title}
-          description={project.description}
-          image={project.image}
-          url={shareUrl}
-          type="article"
-        />
-      )}
+            {project && (
+              <SEO
+                title={project.title}
+                description={project.description}
+                image={getSeoImageUrl(project.image, project.id, "proyek")}
+                url={shareUrl}
+                type="article"
+              />
+            )}
       {/* Share Modal */}
       {shareOpen && (
         <div

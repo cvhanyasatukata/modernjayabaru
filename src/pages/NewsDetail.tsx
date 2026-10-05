@@ -58,6 +58,15 @@ const formatDate = (dateString: string) => {
   }
 };
 
+const DEFAULT_IMAGE = "https://cvmodernjayabaru.co.id/logo-cv-modern-jaya-baru.png";
+
+function getSeoImageUrl(image: string | undefined, id: string): string {
+  if (!image) return DEFAULT_IMAGE;
+  if (image.startsWith("http://") || image.startsWith("https://")) return image;
+  // For data URIs, use the image server endpoint so social crawlers can fetch it
+  return `${window.location.origin}/news-image/${id}`;
+}
+
 const shareOptions = [
   {
     name: "WhatsApp",
@@ -258,7 +267,7 @@ const NewsDetail = () => {
         <SEO
           title={news.title}
           description={news.excerpt}
-          image={news.image_url}
+          image={getSeoImageUrl(news.image_url, news.id)}
           url={shareUrl}
           type="article"
         />
