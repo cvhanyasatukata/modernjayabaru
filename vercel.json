@@ -6,24 +6,8 @@
       "destination": "https://jwjzgxrinndfhtvkaeev.supabase.co/functions/v1/sitemap"
     },
     {
-      "source": "/proyek/:id",
-      "destination": "/api/proyek/:id"
-    },
-    {
-      "source": "/proyek-image/:id",
-      "destination": "/api/proyek-image/:id"
-    },
-    {
-      "source": "/news/:id",
-      "destination": "/api/news/:id"
-    },
-    {
-      "source": "/news-image/:id",
-      "destination": "/api/news-image/:id"
-    },
-    {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/api/_render/$1"
     }
   ]
 }
