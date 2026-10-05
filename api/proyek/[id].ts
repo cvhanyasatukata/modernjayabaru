@@ -55,49 +55,49 @@ serve(async (req) => {
     // og:image - gunakan URL gambar dari proyek
     const imageUrl = `${req.headers.get("origin")}/api/proyek-image/${data.id}`;
     html = html.replace(
-      /<meta property="og:image" content="[^"]*"\s*\/?>/,
+      /<meta property="og:image" content="[^"]*"\/?>/,
       `<meta property="og:image" content="${imageUrl}" />`,
     );
 
     // og:title - gunakan title proyek
     html = html.replace(
-      /<meta property="og:title" content="[^"]*"\s*\/?>/,
+      /<meta property="og:title" content="[^"]*"\/?>/,
       `<meta property="og:title" content="${data.title}" />`,
     );
 
     // description - gunakan deskripsi proyek
     html = html.replace(
-      /<meta name="description" content="[^"]*"\s*\/?>/,
+      /<meta name="description" content="[^"]*"\/?>/,
       `<meta name="description" content="${data.description}" />`,
     );
 
     // og:description - gunakan deskripsi proyek
     html = html.replace(
-      /<meta property="og:description" content="[^"]*"\s*\/?>/,
+      /<meta property="og:description" content="[^"]*"\/?>/,
       `<meta property="og:description" content="${data.description}" />`,
     );
 
     // twitter:title
     html = html.replace(
-      /<meta name="twitter:title" content="[^"]*"\s*\/?>/,
+      /<meta name="twitter:title" content="[^"]*"\/?>/,
       `<meta name="twitter:title" content="${data.title}" />`,
     );
 
     // twitter:description
     html = html.replace(
-      /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
+      /<meta name="twitter:description" content="[^"]*"\/?>/,
       `<meta name="twitter:description" content="${data.description}" />`,
     );
 
     // twitter:image
     html = html.replace(
-      /<meta name="twitter:image" content="[^"]*"\s*\/?>/,
+      /<meta name="twitter:image" content="[^"]*"\/?>/,
       `<meta name="twitter:image" content="${imageUrl}" />`,
     );
 
     // og:url - gunakan URL yang sama
     html = html.replace(
-      /<meta property="og:url" content="[^"]*"\s*\/?>/,
+      /<meta property="og:url" content="[^"]*"\/?>/,
       `<meta property="og:url" content="${req.headers.get("origin")}/proyek/${data.id}" />`,
     );
 
