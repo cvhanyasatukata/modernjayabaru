@@ -386,7 +386,6 @@ const ProjectDetail = () => {
               </div>
             </div>
           ) : (
-            {/* Fallback when no image */}
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 bg-orange-50 px-3 py-1 rounded-full text-xs font-medium">
                 {getIconForCategory(project.category)}
