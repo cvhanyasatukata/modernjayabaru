@@ -117,8 +117,8 @@ const DEFAULT_IMAGE = "https://cvmodernjayabaru.co.id/logo-cv-modern-jaya-baru.p
 function getSeoImageUrl(image: string | undefined, id: string, type: "proyek" | "news"): string {
   if (!image) return DEFAULT_IMAGE;
   if (image.startsWith("http://") || image.startsWith("https://")) return image;
-  // For data URIs, use the image server endpoint so social crawlers can fetch it
-  return `${window.location.origin}/${type}-image/${id}`;
+  // For data URIs, use the API image server endpoint so social crawlers can fetch it
+  return `${window.location.origin}/api/${type}-image/${id}`;
 }
 
 const ProjectDetail = () => {
