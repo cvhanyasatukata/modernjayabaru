@@ -35,6 +35,8 @@ function setCanonical(url: string) {
 
 function toAbsoluteUrl(input?: string): string {
   if (!input) return DEFAULT_IMAGE;
+  // Data URLs (base64 images) should be returned as-is
+  if (input.startsWith("data:")) return input;
   if (input.startsWith("http://") || input.startsWith("https://")) return input;
   if (input.startsWith("//")) return `https:${input}`;
   return `${window.location.origin}${input.startsWith("/") ? "" : "/"}${input}`;
