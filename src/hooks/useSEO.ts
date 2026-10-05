@@ -9,7 +9,7 @@ interface SEOOptions {
 }
 
 const SITE_NAME = "CV Modern Jaya Baru";
-const DEFAULT_IMAGE = "https://www.cvmodernjayabaru.co.id/logo-cv-modern-jaya-baru.png";
+const DEFAULT_IMAGE = "https://cvmodernjayabaru.co.id/logo-cv-modern-jaya-baru.png";
 
 function setMetaTag(attr: "name" | "property", key: string, content: string) {
   let tag = document.head.querySelector<HTMLMetaElement>(
@@ -39,10 +39,6 @@ function toAbsoluteUrl(input?: string): string {
   if (input.startsWith("data:")) return input;
   if (input.startsWith("http://") || input.startsWith("https://")) return input;
   if (input.startsWith("//")) return `https:${input}`;
-  // Gunakan domain publik tetap untuk gambar proyek/news agar konsisten
-  if (input.startsWith("/proyek-image/") || input.startsWith("/news-image/")) {
-    return `https://www.cvmodernjayabaru.co.id${input}`;
-  }
   return `${window.location.origin}${input.startsWith("/") ? "" : "/"}${input}`;
 }
 
