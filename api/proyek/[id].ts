@@ -52,8 +52,13 @@ serve(async (req) => {
     let html = HTML_TEMPLATE;
 
     // Replace OG tags with project-specific data
+    // Ambil protocol/host dari request header (lebih reliable daripada origin)
+    const protocol = req.headers.get("x-forwarded-proto") || req.headers.get("protocol") || "https";
+    const host = req.headers.get("host") || "cvmodernjayabaru.co.id";
+    const origin = `${protocol}://${host}`;
+
     // og:image - gunakan URL gambar dari proyek
-    const imageUrl = `${req.headers.get("origin")}/api/proyek-image/${data.id}`;
+    const imageUrl = `${origin}/api/proyek-image/${data.id}`;
     html = html.replace(
       /<meta property="og:image" content="[^"]*"\/?>/,
       `<meta property="og:image" content="${imageUrl}" />`,
@@ -98,7 +103,7 @@ serve(async (req) => {
     // og:url - gunakan URL yang sama
     html = html.replace(
       /<meta property="og:url" content="[^"]*"\/?>/,
-      `<meta property="og:url" content="${req.headers.get("origin")}/proyek/${data.id}" />`,
+      `<meta property="og:url" content="${origin}/proyek/${data.id}" />`,
     );
 
     return new Response(html, {

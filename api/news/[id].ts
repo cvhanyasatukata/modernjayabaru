@@ -47,7 +47,12 @@ serve(async (req) => {
     let html = HTML_TEMPLATE;
 
     // Replace OG tags with news-specific data
-    const imageUrl = `${req.headers.get("origin")}/api/news-image/${data.id}`;
+    // Ambil protocol/host dari request header (lebih reliable daripada origin)
+    const protocol = req.headers.get("x-forwarded-proto") || req.headers.get("protocol") || "https";
+    const host = req.headers.get("host") || "cvmodernjayabaru.co.id";
+    const origin = `${protocol}://${host}`;
+
+    const imageUrl = `${origin}/api/news-image/${data.id}`;
     html = html.replace(
       /<meta property="og:image" content="[^"]*"\/?>/,
       `<meta property="og:image" content="${imageUrl}" />`,
@@ -78,7 +83,7 @@ serve(async (req) => {
     );
     html = html.replace(
       /<meta property="og:url" content="[^"]*"\/?>/,
-      `<meta property="og:url" content="${req.headers.get("origin")}/news/${data.id}" />`,
+      `<meta property="og:url" content="${origin}/news/${data.id}" />`,
     );
 
     return new Response(html, {
