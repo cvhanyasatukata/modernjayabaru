@@ -383,9 +383,11 @@ const ProjectDetail = () => {
                     <Share2 className="w-4 h-4" />
                     <span className="hidden sm:inline">Bagikan</span>
                   </button>
-                </div>
-              </div>
-            ) : (
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          ) : (
               {/* Fallback when no image */}
               <div className="space-y-6">
                 <div className="inline-flex items-center gap-2 bg-orange-50 px-3 py-1 rounded-full text-xs font-medium">
