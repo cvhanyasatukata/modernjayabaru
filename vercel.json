@@ -14,6 +14,10 @@
       "destination": "/api/proyek-image/:id"
     },
     {
+      "source": "/news-image/:id",
+      "destination": "/api/news-image/:id"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
