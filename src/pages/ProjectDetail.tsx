@@ -112,13 +112,14 @@ const shareOptions = [
   },
 ];
 
-const DEFAULT_IMAGE = "https://cvmodernjayabaru.co.id/logo-cv-modern-jaya-baru.png";
+const DEFAULT_IMAGE = "https://www.cvmodernjayabaru.co.id/logo-cv-modern-jaya-baru.png";
 
 function getSeoImageUrl(image: string | undefined, id: string, type: "proyek" | "news"): string {
   if (!image) return DEFAULT_IMAGE;
   if (image.startsWith("http://") || image.startsWith("https://")) return image;
   // For data URIs, use the image server endpoint so social crawlers can fetch it
-  return `${window.location.origin}/${type}-image/${id}`;
+  // Gunakan domain publik tetap untuk konsistensi
+  return `https://www.cvmodernjayabaru.co.id/${type}-image/${id}`;
 }
 
 const ProjectDetail = () => {

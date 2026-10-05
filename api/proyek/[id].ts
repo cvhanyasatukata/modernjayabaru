@@ -51,58 +51,55 @@ serve(async (req) => {
 
     let html = HTML_TEMPLATE;
 
-    // Replace OG tags with project-specific data
-    // Ambil protocol/host dari request header (lebih reliable daripada origin)
-    const protocol = req.headers.get("x-forwarded-proto") || req.headers.get("protocol") || "https";
-    const host = req.headers.get("host") || "cvmodernjayabaru.co.id";
-    const origin = `${protocol}://${host}`;
+    // Gunakan domain publik tetap untuk og:image agar konsisten
+    const origin = "https://www.cvmodernjayabaru.co.id";
 
     // og:image - gunakan URL gambar dari proyek
     const imageUrl = `${origin}/api/proyek-image/${data.id}`;
     html = html.replace(
-      /<meta property="og:image" content="[^"]*"\/?>/,
+      /<meta property="og:image" content="[^"]*"\/?>/gm,
       `<meta property="og:image" content="${imageUrl}" />`,
     );
 
     // og:title - gunakan title proyek
     html = html.replace(
-      /<meta property="og:title" content="[^"]*"\/?>/,
+      /<meta property="og:title" content="[^"]*"\/?>/gm,
       `<meta property="og:title" content="${data.title}" />`,
     );
 
     // description - gunakan deskripsi proyek
     html = html.replace(
-      /<meta name="description" content="[^"]*"\/?>/,
+      /<meta name="description" content="[^"]*"\/?>/gm,
       `<meta name="description" content="${data.description}" />`,
     );
 
     // og:description - gunakan deskripsi proyek
     html = html.replace(
-      /<meta property="og:description" content="[^"]*"\/?>/,
+      /<meta property="og:description" content="[^"]*"\/?>/gm,
       `<meta property="og:description" content="${data.description}" />`,
     );
 
     // twitter:title
     html = html.replace(
-      /<meta name="twitter:title" content="[^"]*"\/?>/,
+      /<meta name="twitter:title" content="[^"]*"\/?>/gm,
       `<meta name="twitter:title" content="${data.title}" />`,
     );
 
     // twitter:description
     html = html.replace(
-      /<meta name="twitter:description" content="[^"]*"\/?>/,
+      /<meta name="twitter:description" content="[^"]*"\/?>/gm,
       `<meta name="twitter:description" content="${data.description}" />`,
     );
 
     // twitter:image
     html = html.replace(
-      /<meta name="twitter:image" content="[^"]*"\/?>/,
+      /<meta name="twitter:image" content="[^"]*"\/?>/gm,
       `<meta name="twitter:image" content="${imageUrl}" />`,
     );
 
     // og:url - gunakan URL yang sama
     html = html.replace(
-      /<meta property="og:url" content="[^"]*"\/?>/,
+      /<meta property="og:url" content="[^"]*"\/?>/gm,
       `<meta property="og:url" content="${origin}/proyek/${data.id}" />`,
     );
 
