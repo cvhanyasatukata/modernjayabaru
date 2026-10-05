@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
-import { Head } from "@/components/Head";
 import { supabase } from "@/integrations/supabase/client";
 import { SEO } from "@/components/SEO";
 import {
@@ -114,23 +113,14 @@ const shareOptions = [
 ];
 
 const ProjectDetail = () => {
-  const { id } = useParams<{ id: string }>();
-  const [project, setProject] = useState<Project | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [imageError, setImageError] = useState(false);
-  const [shareOpen, setShareOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [shareUrl] = useState(() => window.location.href);
-
-  // Dynamic SEO / Open Graph meta tags for social media sharing
-  useSEO({
-    title: project?.title || "Detail Proyek",
-    description: project?.description || "Detail proyek CV Modern Jaya Baru",
-    image: project?.image,
-    url: shareUrl,
-    type: "article",
-  });
+const { id } = useParams<{ id: string }>();
+const [project, setProject] = useState<Project | null>(null);
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState<string | null>(null);
+const [imageError, setImageError] = useState(false);
+const [shareOpen, setShareOpen] = useState(false);
+const [copied, setCopied] = useState(false);
+const [shareUrl] = useState(() => window.location.href);
 
   useEffect(() => {
     if (!id) return;
@@ -285,6 +275,16 @@ const ProjectDetail = () => {
 
   return (
     <Layout>
+      {/* SEO - only render when project data is available */}
+      {project && (
+        <SEO
+          title={project.title}
+          description={project.description}
+          image={project.image}
+          url={shareUrl}
+          type="article"
+        />
+      )}
       {/* Share Modal */}
       {shareOpen && (
         <div
