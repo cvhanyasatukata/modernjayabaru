@@ -50,6 +50,7 @@ function imageServerMiddleware(): Plugin {
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const url = req.url || "";
+        console.log(`[image-server-middleware] Request received: ${url}`);
 
         // Match /proyek-image/:id or /news-image/:id
         const match = url.match(/^\/(proyek-image|news-image)\/([^/?]+)/);
