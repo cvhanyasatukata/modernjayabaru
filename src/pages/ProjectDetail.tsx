@@ -324,7 +324,7 @@ const ProjectDetail = () => {
             </div>
           </div>
         )}
-  
+ 
         {/* Breadcrumb & Back Button */}
         <section className="py-6 bg-gray-50 border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-6">
@@ -341,54 +341,88 @@ const ProjectDetail = () => {
             </div>
           </div>
         </section>
-  
-        {/* Project Hero Image */}
-        <section className="relative">
-          <div className="relative h-[500px] md:h-[600px] overflow-hidden">
+ 
+        {/* Project Hero with Image Next to Title */}
+        <section className="relative bg-white">
+          <div className="relative max-w-7xl mx-auto px-6 py-12">
             {project.image && !imageError ? (
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover"
-                onError={handleImageError}
-              />
-            ) : (
-              <div className="w-full h-full bg-gradient-to-br from-orange-50 to-amber-50 flex items-center justify-center">
-                <div className="w-32 h-32 rounded-2xl bg-white/80 border border-orange-200 flex items-center justify-center shadow-lg">
-                  {getIconForCategory(project.category)}
+              <div className="grid md:grid-cols-[300px_1fr] gap-8 items-start">
+                {/* Project Image */}
+                <div className="relative h-[300px] w-full rounded-2xl overflow-hidden shadow-xl">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover"
+                    onError={handleImageError}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent" />
                 </div>
-              </div>
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-8">
-              <div className="max-w-7xl mx-auto">
-                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
-                  {getIconForCategory(project.category)}
-                  <span className="text-white font-semibold text-sm">{project.category}</span>
-                </div>
-                <div className="flex items-end justify-between gap-4 flex-wrap">
-                  <h1 className="text-4xl md:text-5xl font-black text-white mb-2">{project.title}</h1>
+                {/* Project Info */}
+                <div className="space-y-6">
+                  <div className="inline-flex items-center gap-2 bg-orange-50 px-3 py-1 rounded-full text-xs font-medium">
+                    {getIconForCategory(project.category)}
+                    <span className="text-orange-600">{project.category}</span>
+                  </div>
+                  <h1 className="text-3xl md:text-4xl font-black text-slate-900 mb-2">{project.title}</h1>
+                  <div className="flex flex-wrap items-center gap-4 text-slate-600 text-sm">
+                    <span className="flex items-center gap-2">
+                      <MapPin className="w-4 h-4 text-orange-500" />
+                      {project.location}
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-orange-500" />
+                      {project.year}
+                    </span>
+                  </div>
                   <button
                     onClick={() => setShareOpen(true)}
-                    className="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-white text-sm font-medium transition-all whitespace-nowrap"
+                    className="flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-medium px-5 py-2 rounded-xl transition-all"
                     aria-label="Bagikan proyek"
                   >
                     <Share2 className="w-4 h-4" />
                     <span className="hidden sm:inline">Bagikan</span>
                   </button>
                 </div>
-                <div className="flex flex-wrap items-center gap-6 text-white/90 text-sm mt-2">
+              </div>
+            ) : (
+              {/* Fallback when no image */}
+              <div className="space-y-6">
+                <div className="inline-flex items-center gap-2 bg-orange-50 px-3 py-1 rounded-full text-xs font-medium">
+                  {getIconForCategory(project.category)}
+                  <span className="text-orange-600">{project.category}</span>
+                </div>
+                <h1 className="text-3xl md:text-4xl font-black text-slate-900 mb-2">{project.title}</h1>
+                <div className="flex flex-wrap items-center gap-4 text-slate-600 text-sm">
                   <span className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4" />
+                    <MapPin className="w-4 h-4 text-orange-500" />
                     {project.location}
                   </span>
                   <span className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4" />
+                    <Calendar className="w-4 h-4 text-orange-500" />
                     {project.year}
                   </span>
                 </div>
+                <button
+                  onClick={() => setShareOpen(true)}
+                  className="flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-medium px-5 py-2 rounded-xl transition-all"
+                  aria-label="Bagikan proyek"
+                >
+                  <Share2 className="w-4 h-4" />
+                  <span className="hidden sm:inline">Bagikan</span>
+                </button>
+                <div className="mt-4 p-4 bg-orange-50 rounded-xl">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-orange-200 rounded-xl flex items-center justify-center">
+                      <ImageIcon className="w-5 h-5 text-orange-500" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-orange-500">Gambar proyek</p>
+                      <p className="font-medium text-orange-600">Tidak tersedia</p>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </section>
 
