@@ -114,7 +114,14 @@ const shareOptions = [
 
 const DEFAULT_IMAGE = "https://cvmodernjayabaru.co.id/logo-cv-modern-jaya-baru.png";
 
+// Always use the company logo as the OG image for project pages
+// This ensures consistent branding when sharing project links on social media
+const PROJECT_SEO_IMAGE = DEFAULT_IMAGE;
+
 function getSeoImageUrl(image: string | undefined, id: string, type: "proyek" | "news"): string {
+  // For project pages, always use the company logo for consistent branding
+  if (type === "proyek") return PROJECT_SEO_IMAGE;
+  
   if (!image) return DEFAULT_IMAGE;
   if (image.startsWith("http://") || image.startsWith("https://")) return image;
   // For data URIs, use the image server endpoint so social crawlers can fetch it
