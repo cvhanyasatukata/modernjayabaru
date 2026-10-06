@@ -60,8 +60,18 @@ const formatDate = (dateString: string) => {
 
 const DEFAULT_IMAGE = "https://cvmodernjayabaru.co.id/logo-cv-modern-jaya-baru.png";
 
-function getSeoImageUrl(image: string | undefined, id: string): string {
-  if (!image) return DEFAULT_IMAGE;
+function getPlaceholderImageForCategory(category: string): string {
+  // Using placehold.co for reliable placeholder images with text
+  const safeCategory = category || "Berita";
+  const encodedCategory = encodeURIComponent(safeCategory);
+  return `https://placehold.co/800x600/orange/white?text=${encodedCategory}`;
+}
+
+function getSeoImageUrl(image: string | undefined, id: string, category: string): string {
+  if (!image) {
+    // Return placeholder based on category when no image is available
+    return getPlaceholderImageForCategory(category);
+  }
   if (image.startsWith("http://") || image.startsWith("https://")) return image;
   // For data URIs, use the image server endpoint so social crawlers can fetch it
   return `${window.location.origin}/news-image/${id}`;
@@ -267,7 +277,7 @@ const NewsDetail = () => {
         <SEO
           title={news.title}
           description={news.excerpt}
-          image={getSeoImageUrl(news.image_url, news.id)}
+          image={getSeoImageUrl(news.image_url, news.id, news.category)}
           url={shareUrl}
           type="article"
         />

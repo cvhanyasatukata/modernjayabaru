@@ -114,8 +114,17 @@ const shareOptions = [
 
 const DEFAULT_IMAGE = "https://cvmodernjayabaru.co.id/logo-cv-modern-jaya-baru.png";
 
-function getSeoImageUrl(image: string | undefined, id: string, type: "proyek" | "news"): string {
-  if (!image) return DEFAULT_IMAGE;
+function getPlaceholderImageForCategory(category: string): string {
+  // Using placehold.co for reliable placeholder images with text
+  const encodedCategory = encodeURIComponent(category);
+  return `https://placehold.co/800x600/orange/white?text=${encodedCategory}`;
+}
+
+function getSeoImageUrl(image: string | undefined, id: string, category: string, type: "proyek" | "news"): string {
+  if (!image) {
+    // Return placeholder based on category when no image is available
+    return getPlaceholderImageForCategory(category);
+  }
   if (image.startsWith("http://") || image.startsWith("https://")) return image;
   // For data URIs, return the relative path to the image endpoint
   // The useSEO hook will make this absolute using the page's origin
@@ -289,7 +298,7 @@ const ProjectDetail = () => {
               <SEO
                 title={project.title}
                 description={project.description}
-                image={getSeoImageUrl(project.image, project.id, "proyek")}
+                image={getSeoImageUrl(project.image, project.id, project.category, "proyek")}
                 url={window.location.href}
                 type="article"
               />
