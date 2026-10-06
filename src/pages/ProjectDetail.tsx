@@ -117,8 +117,9 @@ const DEFAULT_IMAGE = "https://cvmodernjayabaru.co.id/logo-cv-modern-jaya-baru.p
 function getSeoImageUrl(image: string | undefined, id: string, type: "proyek" | "news"): string {
   if (!image) return DEFAULT_IMAGE;
   if (image.startsWith("http://") || image.startsWith("https://")) return image;
-  // For data URIs, use the image server endpoint so social crawlers can fetch it
-  return `${window.location.origin}/${type}-image/${id}`;
+  // For data URIs, return the relative path to the image endpoint
+  // The useSEO hook will make this absolute using the page's origin
+  return `/${type}-image/${id}`;
 }
 
 const ProjectDetail = () => {
@@ -129,7 +130,6 @@ const ProjectDetail = () => {
   const [imageError, setImageError] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [shareUrl] = useState(() => window.location.href);
 
   useEffect(() => {
     if (!id) return;
@@ -196,13 +196,13 @@ const ProjectDetail = () => {
   const handleShare = async (option: typeof shareOptions[0]) => {
     if (option.name === "Salin Link") {
       try {
-        await navigator.clipboard.writeText(shareUrl);
+        await navigator.clipboard.writeText(window.location.href);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       } catch {
         // Fallback for older browsers
         const textArea = document.createElement("textarea");
-        textArea.value = shareUrl;
+        textArea.value = window.location.href;
         document.body.appendChild(textArea);
         textArea.select();
         document.execCommand("copy");
@@ -216,16 +216,16 @@ const ProjectDetail = () => {
         await navigator.share({
           title: project?.title,
           text: project?.description,
-          url: shareUrl,
+          url: window.location.href,
         });
       } catch {
         // User cancelled or error, fallback to opening URL
-        window.open(option.getUrl!(shareUrl, project?.title || ""), "_blank", "noopener,noreferrer");
+        window.open(option.getUrl!(window.location.href, project?.title || ""), "_blank", "noopener,noreferrer");
       }
     } else {
       // Fallback: open in new window
       if (option.getUrl) {
-        window.open(option.getUrl(shareUrl, project?.title || ""), "_blank", "noopener,noreferrer");
+        window.open(option.getUrl(window.location.href, project?.title || ""), "_blank", "noopener,noreferrer");
       }
     }
     setShareOpen(false);
@@ -238,7 +238,7 @@ const ProjectDetail = () => {
         await navigator.share({
           title: project.title,
           text: project.description,
-          url: shareUrl,
+          url: window.location.href,
         });
       } else {
         setShareOpen(true);
@@ -290,7 +290,7 @@ const ProjectDetail = () => {
                 title={project.title}
                 description={project.description}
                 image={getSeoImageUrl(project.image, project.id, "proyek")}
-                url={shareUrl}
+                url={window.location.href}
                 type="article"
               />
             )}
@@ -458,21 +458,21 @@ const ProjectDetail = () => {
                       <Tag className="w-5 h-5 text-orange-500 flex-shrink-0" />
                       <div>
                         <p className="text-xs text-slate-500">Kategori</p>
-                        <p className="font-medium text-slate-900">{project.category}</p>
+                        <p className="font-medium text-slate-900>{project.category}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
                       <MapPin className="w-5 h-5 text-orange-500 flex-shrink-0" />
                       <div>
                         <p className="text-xs text-slate-500">Lokasi</p>
-                        <p className="font-medium text-slate-900">{project.location}</p>
+                        <p className="font-medium text-slate-900>{project.location}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
                       <Calendar className="w-5 h-5 text-orange-500 flex-shrink-0" />
                       <div>
                         <p className="text-xs text-slate-500">Tahun</p>
-                        <p className="font-medium text-slate-900">{project.year}</p>
+                        <p className="font-medium text-slate-900>{project.year}</p>
                       </div>
                     </div>
                   </div>
